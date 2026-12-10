@@ -2,146 +2,53 @@ package de.ubuntix.android.birthdayreminder.util;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.SortedMap;
-import java.util.TreeMap;
 
 import android.database.Cursor;
 import android.util.Log;
 
-public class DatabaseUtils {
+public final class DatabaseUtils {
+
+	private static final String TAG = "DatabaseUtils";
+
+	private DatabaseUtils() {
+	}
 
 	/**
-	 * Returns a list of objects of the specified class. The database cursor is used for retrieving the objects. The
-	 * default constructor is needed for instantiation. The fields will be filled with the help of reflection.
-	 * 
-	 * @param clazz
-	 *            class of the result objects
+	 * Returns a list of objects of the specified class, filled from the cursor:
+	 * each column is written into the field of the same name (by reflection).
+	 * The default constructor is needed for instantiation. The cursor is
+	 * always closed.
+	 *
 	 * @param cursor
-	 *            cursor for the result set
-	 * @return list of objects
+	 *            may be null (e.g. no contacts provider on the device): an
+	 *            empty list is returned
 	 */
 	public static <T> List<T> createList(Class<T> clazz, Cursor cursor) {
 		List<T> list = new ArrayList<T>();
+		if (cursor == null) {
+			return list;
+		}
 
-		try {
-			cursor.moveToFirst();
-			while (!cursor.isAfterLast()) {
-				T instance = clazz.newInstance();
+		try (Cursor c = cursor) {
+			while (c.moveToNext()) {
+				T instance = clazz.getDeclaredConstructor().newInstance();
 
-				for (int i = 0; i < cursor.getColumnCount(); i++) {
-					if (!cursor.isNull(i)) {
-						Field field = clazz.getDeclaredField(cursor.getColumnName(i));
+				for (int i = 0; i < c.getColumnCount(); i++) {
+					if (!c.isNull(i)) {
+						Field field = clazz.getDeclaredField(c.getColumnName(i));
 						field.setAccessible(true);
-
-						field.set(instance, castType(field.getType(), cursor, i));
+						field.set(instance, castType(field.getType(), c, i));
 					}
 				}
 				list.add(instance);
-				cursor.moveToNext();
 			}
-			cursor.close();
-		} catch (Exception e) {
-			Log.e(e.getClass().getSimpleName(), e.getLocalizedMessage());
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			// the throwable overload never fails, even for an exception without message
+			Log.e(TAG, "Reading " + clazz.getSimpleName() + " failed", e);
 		}
 
 		return list;
-	}
-
-	/**
-	 * Returns a sorted map of objects of the specified class. The database cursor is used for retrieving the objects.
-	 * The default constructor is needed for instantiation. The fields will be filled with the help of reflection.
-	 * 
-	 * @param clazz
-	 *            class of the result objects
-	 * @param sortColumn
-	 *            column name for map key
-	 * @param cursor
-	 *            cursor for the result set
-	 * @return sorted map of objects
-	 */
-	@SuppressWarnings("unchecked")
-	public static <T, U> SortedMap<T, U> createSortedMap(Class<U> clazz, String sortColumn, Cursor cursor) {
-		SortedMap<T, U> sortedMap = new TreeMap<T, U>();
-
-		try {
-			cursor.moveToFirst();
-			while (!cursor.isAfterLast()) {
-				U instance = clazz.newInstance();
-				T key = null;
-
-				for (int i = 0; i < cursor.getColumnCount(); i++) {
-					if (!cursor.isNull(i)) {
-						String columnName = cursor.getColumnName(i);
-						Field field = clazz.getDeclaredField(columnName);
-						field.setAccessible(true);
-
-						Object attribute = castType(field.getType(), cursor, i);
-						field.set(instance, attribute);
-
-						if (columnName.equals(sortColumn)) {
-							key = (T) attribute;
-						}
-					}
-				}
-				sortedMap.put(key, instance);
-				cursor.moveToNext();
-			}
-			cursor.close();
-		} catch (Exception e) {
-			Log.e(e.getClass().getSimpleName(), e.getLocalizedMessage());
-		}
-
-		return sortedMap;
-	}
-
-	/**
-	 * Returns an indexed map of objects of the specified class. The database cursor is used for retrieving the objects.
-	 * The default constructor is needed for instantiation. The fields will be filled with the help of reflection.
-	 * 
-	 * @param clazz
-	 *            class of the result objects
-	 * @param indexColumn
-	 *            column name for map key
-	 * @param cursor
-	 *            cursor for the result set
-	 * @return indexed map of objects
-	 */
-	@SuppressWarnings("unchecked")
-	public static <T, U> Map<T, U> createIndexedMap(Class<U> clazz, String indexColumn, Cursor cursor) {
-		Map<T, U> indexedMap = new LinkedHashMap<T, U>();
-
-		try {
-			cursor.moveToFirst();
-			while (!cursor.isAfterLast()) {
-				U instance = clazz.newInstance();
-				T key = null;
-
-				for (int i = 0; i < cursor.getColumnCount(); i++) {
-					if (!cursor.isNull(i)) {
-						String columnName = cursor.getColumnName(i);
-						Field field = clazz.getDeclaredField(columnName);
-						field.setAccessible(true);
-
-						Object attribute = castType(field.getType(), cursor, i);
-						field.set(instance, attribute);
-
-						if (columnName.equals(indexColumn)) {
-							key = (T) attribute;
-						}
-					}
-				}
-				indexedMap.put(key, instance);
-				cursor.moveToNext();
-			}
-			cursor.close();
-		} catch (Exception e) {
-			Log.e(e.getClass().getSimpleName(), e.getLocalizedMessage());
-		}
-
-		return indexedMap;
 	}
 
 	private static Object castType(Class<?> paramClazz, Cursor cursor, int colNumber) {

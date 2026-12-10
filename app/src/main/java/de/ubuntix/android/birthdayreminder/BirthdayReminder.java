@@ -2,203 +2,414 @@ package de.ubuntix.android.birthdayreminder;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.ListActivity;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
-import android.view.Menu;
-import android.view.MenuInflater;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
+import android.text.format.DateFormat;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import android.widget.Toast;
+import android.widget.TextView;
 
-import java.text.DateFormatSymbols;
+import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SearchView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.button.MaterialButton;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
+import de.ubuntix.android.birthdayreminder.congratulate.CongratulateSheet;
+import de.ubuntix.android.birthdayreminder.congratulate.Congratulation;
 import de.ubuntix.android.birthdayreminder.database.Database;
 import de.ubuntix.android.birthdayreminder.database.Preferences;
-import de.ubuntix.android.birthdayreminder.model.Contact;
-import de.ubuntix.android.birthdayreminder.model.DateOfBirth;
 import de.ubuntix.android.birthdayreminder.service.BirthdayBroadcastReceiver;
-import de.ubuntix.android.birthdayreminder.view.adapter.BirthContactAdapter;
-import de.ubuntix.android.birthdayreminder.view.adapter.CategoryAdapter;
-import de.ubuntix.android.birthdayreminder.view.adapter.MultiListAdapter;
+import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
+import de.ubuntix.android.birthdayreminder.util.StringUtils;
+import de.ubuntix.android.birthdayreminder.util.Transitions;
+import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
+import de.ubuntix.android.birthdayreminder.view.ContactPhotoLoader;
+import de.ubuntix.android.birthdayreminder.view.adapter.BirthdayListAdapter;
 import de.ubuntix.android.birthdayreminder.view.comparator.BirthContactBirthdayComparator;
 import de.ubuntix.android.birthdayreminder.view.comparator.BirthContactNameComparator;
 import de.ubuntix.android.birthdayreminder.view.helper.BirthContact;
 import de.ubuntix.android.birthdayreminder.view.helper.BirthContactHelper;
 
-public class BirthdayReminder extends ListActivity {
-	// TODO: call/write message on birthday
-	// TODO: hideNotificationPref
+/**
+ * Main screen: list of all contacts, ordered by their next birthday.
+ * The class name must stay, it is the launcher activity (home screen shortcuts).
+ */
+public class BirthdayReminder extends AppCompatActivity {
 
-	private static final int PERMISSIONS_REQUEST_READ_CONTACTS = 1;
-	private final DateFormatSymbols dateSymbols = new DateFormatSymbols();
+	private static final int PERMISSIONS_REQUEST = 1;
 
-	public static final String CHANNEL_ID = BirthdayReminder.class.getName();
+	private final ExecutorService executor = Executors.newSingleThreadExecutor();
+	private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
 	private Database db;
+	private BirthdayListAdapter adapter;
+
+	private RecyclerView list;
+	private View progress;
+	private View emptyState;
+	private TextView emptyTitle;
+	private TextView emptyMessage;
+	private MaterialButton emptyAction;
+
+	private static final String STATE_UNKNOWN_EXPANDED = "unknownExpanded";
+
+	private boolean dynamicColors;
+	private boolean loadedOnce = false;
+	private boolean permissionAsked = false;
+
+	// last loaded data, the visible list is built from it (search, collapsing)
+	private List<BirthContact> knownBirthdays = new ArrayList<BirthContact>();
+	private List<BirthContact> unknownBirthdays = new ArrayList<BirthContact>();
+	private Map<Integer, String> phoneNumbers = new HashMap<Integer, String>();
+	private boolean unknownExpanded = false;
+	private ContactPhotoLoader photoLoader;
+	private String query = "";
 
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
+		Transitions.setup(this);
+		EdgeToEdge.enable(this);
 		super.onCreate(savedInstanceState);
-		createNotificationChannel();
-		getListView().setFastScrollEnabled(true);
+		setContentView(R.layout.activity_main);
+		this.dynamicColors = Preferences.getInstance(this).getDynamicColors();
+		if (savedInstanceState != null) {
+			this.unknownExpanded = savedInstanceState.getBoolean(STATE_UNKNOWN_EXPANDED);
+		}
 
+		MaterialToolbar toolbar = findViewById(R.id.toolbar);
+		toolbar.inflateMenu(R.menu.menu);
+		toolbar.setOnMenuItemClickListener(item -> {
+			if (item.getItemId() == R.id.preferences) {
+				Transitions.start(this, new Intent(this, SettingsActivity.class));
+				return true;
+			}
+			return false;
+		});
+		setupSearch(toolbar.getMenu().findItem(R.id.search));
 
+		this.list = findViewById(R.id.list);
+		this.progress = findViewById(R.id.progress);
+		this.emptyState = findViewById(R.id.empty_state);
+		this.emptyTitle = findViewById(R.id.empty_title);
+		this.emptyMessage = findViewById(R.id.empty_message);
+		this.emptyAction = findViewById(R.id.empty_action);
+
+		this.photoLoader = new ContactPhotoLoader(getContentResolver());
+		this.adapter = new BirthdayListAdapter(new BirthdayListAdapter.Listener() {
+			@Override
+			public void onContactClick(BirthContact birthContact) {
+				openEditor(birthContact);
+			}
+
+			@Override
+			public void onCongratulate(BirthContact birthContact) {
+				CongratulateSheet.show(BirthdayReminder.this, birthContact.getContact().getName(),
+						BirthdayReminder.this.phoneNumbers.get(birthContact.getContact().getId()));
+			}
+
+			@Override
+			public void onToggleUnknown() {
+				BirthdayReminder.this.unknownExpanded = !BirthdayReminder.this.unknownExpanded;
+				showItems();
+			}
+		}, this.photoLoader);
+		this.list.setLayoutManager(new LinearLayoutManager(this));
+		this.list.setAdapter(this.adapter);
+		WindowInsetsHelper.padForSystemBars(this.list);
+		WindowInsetsHelper.padForSystemBars(this.emptyState);
 
 		this.db = new Database(getContentResolver());
 
-		// debug code
-		// Debug.logDatabase(this);
+		// without address book there is nothing to remind of and nothing to ask for
+		if (!Database.isAddressBookAvailable(this)) {
+			BirthdayBroadcastReceiver.stop(getApplicationContext());
+			return;
+		}
 
 		// start BirthdayBroadcastReceiver if it is activated
-		Preferences prefs = Preferences.getInstance(getApplicationContext());
-		if (prefs.getActivateService()) {
+		if (Preferences.getInstance(this).getActivateService()) {
 			BirthdayBroadcastReceiver.restart(getApplicationContext());
 		}
 
-		// request runtime permission
-		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-			if (!isContactsPermissionGranted()) {
-				requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, PERMISSIONS_REQUEST_READ_CONTACTS);
-			}
-		}
+		requestMissingPermissions();
 	}
 
-	private void createNotificationChannel() {
-		if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-			CharSequence name = getString(R.string.notificationChannelName);
-			String description = getString(R.string.notificationDescription);
-			int importance = NotificationManager.IMPORTANCE_HIGH;
+	@Override
+	protected void onSaveInstanceState(@NonNull Bundle outState) {
+		super.onSaveInstanceState(outState);
+		outState.putBoolean(STATE_UNKNOWN_EXPANDED, this.unknownExpanded);
+	}
 
-			NotificationChannel notificationChannel = new NotificationChannel(
-					CHANNEL_ID,
-					name,
-					importance);
-			notificationChannel.setDescription(description);
+	private void setupSearch(MenuItem searchItem) {
+		SearchView searchView = (SearchView) searchItem.getActionView();
+		searchView.setQueryHint(getString(R.string.search_hint));
+		searchView.setMaxWidth(Integer.MAX_VALUE);
+		searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+			@Override
+			public boolean onQueryTextSubmit(String text) {
+				searchView.clearFocus();
+				return true;
+			}
 
-			NotificationManager notificationManager = getSystemService(NotificationManager.class);
-			assert notificationManager != null;
-			notificationManager.createNotificationChannel(notificationChannel);
+			@Override
+			public boolean onQueryTextChange(String text) {
+				BirthdayReminder.this.query = text == null ? "" : text.trim();
+				if (BirthdayReminder.this.loadedOnce) {
+					showItems();
+				}
+				return true;
+			}
+		});
+	}
+
+	@Override
+	protected void onDestroy() {
+		this.executor.shutdownNow();
+		if (this.photoLoader != null) {
+			this.photoLoader.shutdown();
+		}
+		super.onDestroy();
+	}
+
+	private void requestMissingPermissions() {
+		List<String> missingPermissions = new ArrayList<String>();
+		if (!isContactsPermissionGranted()) {
+			missingPermissions.add(Manifest.permission.READ_CONTACTS);
+		}
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+				&& checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+			missingPermissions.add(Manifest.permission.POST_NOTIFICATIONS);
+		}
+		if (!missingPermissions.isEmpty()) {
+			this.permissionAsked = true;
+			requestPermissions(missingPermissions.toArray(new String[0]), PERMISSIONS_REQUEST);
 		}
 	}
 
 	private boolean isContactsPermissionGranted() {
-		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-			return true;
-		}
-
 		return checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED;
 	}
 
 	@Override
 	protected void onResume() {
 		super.onResume();
-		if (isContactsPermissionGranted()) {
-			updateView();
+
+		// the color setting was changed in the settings screen
+		if (this.dynamicColors != Preferences.getInstance(this).getDynamicColors()) {
+			recreate();
+			return;
+		}
+
+		if (!Database.isAddressBookAvailable(this)) {
+			showMessageState(R.string.no_address_book_title, R.string.no_address_book_message);
+		} else if (isContactsPermissionGranted()) {
+			loadBirthdays();
+		} else {
+			showPermissionState();
 		}
 	}
 
 	@Override
-	public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-		if (requestCode == PERMISSIONS_REQUEST_READ_CONTACTS) {
+	public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
+			@NonNull int[] grantResults) {
+		super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+		if (requestCode == PERMISSIONS_REQUEST) {
 			if (isContactsPermissionGranted()) {
-				updateView();
+				loadBirthdays();
 			} else {
-				Toast.makeText(this, R.string.no_contacts_permission, Toast.LENGTH_LONG).show();
+				showPermissionState();
 			}
 		}
 	}
 
-	private void updateView() {
-		// create new list adapter
-		Log.d("updateView", "true");
-		MultiListAdapter listAdapter = new MultiListAdapter();
-
-		List<ListAdapter> adapterList = listAdapter.getListAdapters();
-
-		// load birthday and contact information
-		List<Contact> contacts = this.db.getAllContacts();
-		List<BirthContact> birthContacts = BirthContactHelper.createBirthContactList(contacts);
-
-		// group all contacts by known and unknown birthday
-		SortedSet<BirthContact> knownBirthdays = new TreeSet<BirthContact>(new BirthContactBirthdayComparator());
-		SortedSet<BirthContact> unknownBirthdays = new TreeSet<BirthContact>(new BirthContactNameComparator());
-
-		for (BirthContact birthContact : birthContacts) {
-			DateOfBirth dateOfBirth = birthContact.getDateOfBirth();
-
-			if (dateOfBirth != null) {
-				knownBirthdays.add(birthContact);
-			} else {
-				unknownBirthdays.add(birthContact);
-			}
-		}
-
-		Integer currentMonth = null;
-		BirthContactAdapter currentBirthContactAdapter = null;
-		String[] monthStrs = this.dateSymbols.getMonths();
-		for (BirthContact birthContact : knownBirthdays) {
-			int month = birthContact.getDateOfBirth().getDate().get(Calendar.MONTH);
-
-			if (currentMonth == null || currentMonth != month) {
-				currentMonth = month;
-
-				currentBirthContactAdapter = new BirthContactAdapter(this);
-				adapterList.add(new CategoryAdapter(this, monthStrs[currentMonth]));
-				adapterList.add(currentBirthContactAdapter);
-			}
-
-			currentBirthContactAdapter.add(birthContact);
-		}
-
-		adapterList.add(new CategoryAdapter(this, getResources().getString(R.string.unknownBirthdays)));
-		adapterList.add(new BirthContactAdapter(this, unknownBirthdays));
-
-		setListAdapter(listAdapter);
+	/**
+	 * Replaces the list by a centered message, without action button.
+	 */
+	private void showMessageState(int title, int message) {
+		this.progress.setVisibility(View.GONE);
+		this.list.setVisibility(View.GONE);
+		this.emptyState.setVisibility(View.VISIBLE);
+		this.emptyTitle.setText(title);
+		this.emptyMessage.setText(message);
+		this.emptyAction.setVisibility(View.GONE);
 	}
 
-	@Override
-	protected void onListItemClick(ListView l, View v, int position, long id) {
-		BirthContact birthContact = (BirthContact) l.getAdapter().getItem(position);
+	private void showPermissionState() {
+		showMessageState(R.string.permission_title, R.string.permission_message);
+		this.emptyAction.setVisibility(View.VISIBLE);
 
+		// after "deny" without rationale Android does not show the dialog again
+		boolean dialogBlocked = this.permissionAsked
+				&& !shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS);
+		if (dialogBlocked) {
+			this.emptyAction.setText(R.string.permission_settings);
+			this.emptyAction.setOnClickListener(v -> startActivity(new Intent(
+					Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null))));
+		} else {
+			this.emptyAction.setText(R.string.permission_grant);
+			this.emptyAction.setOnClickListener(v -> requestMissingPermissions());
+		}
+	}
+
+	private void loadBirthdays() {
+		if (!this.loadedOnce) {
+			this.progress.setVisibility(View.VISIBLE);
+		}
+
+		this.executor.execute(() -> {
+			// reading the address book can take a while: not on the UI thread
+			List<BirthContact> birthContacts = BirthContactHelper.createBirthContactList(this.db.getAllContacts());
+
+			SortedSet<BirthContact> known = new TreeSet<BirthContact>(new BirthContactBirthdayComparator());
+			SortedSet<BirthContact> unknown = new TreeSet<BirthContact>(new BirthContactNameComparator());
+			for (BirthContact birthContact : birthContacts) {
+				if (birthContact.getDateOfBirth() != null) {
+					known.add(birthContact);
+				} else {
+					unknown.add(birthContact);
+				}
+			}
+
+			// phone numbers for the "congratulate" button of today's birthdays
+			Calendar today = CalendarUtils.todaysCalendar();
+			Map<Integer, String> numbers = new HashMap<Integer, String>();
+			for (BirthContact birthContact : known) {
+				if (CalendarUtils.timeSpanToNextBirthday(today, birthContact.getDateOfBirth().getDate()) > 0) {
+					break; // sorted by next birthday
+				}
+				int id = birthContact.getContact().getId();
+				numbers.put(id, Congratulation.findPhoneNumber(getContentResolver(), id));
+			}
+
+			this.mainHandler.post(() -> {
+				if (isDestroyed()) {
+					return;
+				}
+				this.knownBirthdays = new ArrayList<BirthContact>(known);
+				this.unknownBirthdays = new ArrayList<BirthContact>(unknown);
+				this.phoneNumbers = numbers;
+				if (!this.loadedOnce) {
+					this.list.scheduleLayoutAnimation();
+				}
+				this.loadedOnce = true;
+				showItems();
+			});
+		});
+	}
+
+	private void showItems() {
+		List<BirthdayListAdapter.Item> items = buildItems();
+		this.progress.setVisibility(View.GONE);
+		this.adapter.setItems(items);
+
+		if (items.isEmpty() && !this.query.isEmpty()) {
+			showMessageState(R.string.empty_title, R.string.empty_message);
+			this.emptyTitle.setText(getString(R.string.search_no_results, this.query));
+			this.emptyMessage.setText(null);
+		} else if (items.isEmpty()) {
+			showMessageState(R.string.empty_title, R.string.empty_message);
+		} else {
+			this.list.setVisibility(View.VISIBLE);
+			this.emptyState.setVisibility(View.GONE);
+		}
+	}
+
+	@SuppressLint("SimpleDateFormat") // the patterns are localized by getBestDateTimePattern
+	private List<BirthdayListAdapter.Item> buildItems() {
+		List<BirthdayListAdapter.Item> items = new ArrayList<BirthdayListAdapter.Item>();
+		boolean searching = !this.query.isEmpty();
+		String normalizedQuery = StringUtils.normalizeForSearch(this.query);
+
+		Calendar today = CalendarUtils.todaysCalendar();
+		Locale locale = Locale.getDefault();
+		SimpleDateFormat monthFormat = new SimpleDateFormat(DateFormat.getBestDateTimePattern(locale, "LLLL"), locale);
+		SimpleDateFormat monthYearFormat = new SimpleDateFormat(DateFormat.getBestDateTimePattern(locale, "LLLLyyyy"),
+				locale);
+
+		// today's birthdays get their own card at the top (not while searching)
+		List<BirthContact> todays = new ArrayList<BirthContact>();
+		String currentHeader = null;
+		for (BirthContact birthContact : this.knownBirthdays) {
+			if (searching && !matches(birthContact, normalizedQuery)) {
+				continue;
+			}
+			Calendar nextBirthday = CalendarUtils.nextBirthday(today, birthContact.getDateOfBirth().getDate());
+			if (!searching && CalendarUtils.timeSpanInDays(today, nextBirthday) == 0) {
+				todays.add(birthContact);
+				continue;
+			}
+
+			// one header per month, with year if it is not the current one
+			SimpleDateFormat format = nextBirthday.get(Calendar.YEAR) == today.get(Calendar.YEAR) ? monthFormat
+					: monthYearFormat;
+			String header = format.format(nextBirthday.getTime());
+			if (!header.equals(currentHeader)) {
+				currentHeader = header;
+				items.add(new BirthdayListAdapter.HeaderItem(header));
+			}
+			items.add(new BirthdayListAdapter.ContactItem(birthContact));
+		}
+		if (!todays.isEmpty()) {
+			items.add(0, new BirthdayListAdapter.TodayItem(todays));
+		}
+
+		// contacts without birthday: collapsed at the end, all matches while searching
+		if (searching) {
+			List<BirthContact> matching = new ArrayList<BirthContact>();
+			for (BirthContact birthContact : this.unknownBirthdays) {
+				if (matches(birthContact, normalizedQuery)) {
+					matching.add(birthContact);
+				}
+			}
+			if (!matching.isEmpty()) {
+				items.add(new BirthdayListAdapter.HeaderItem(getString(R.string.unknownBirthdays)));
+				for (BirthContact birthContact : matching) {
+					items.add(new BirthdayListAdapter.ContactItem(birthContact));
+				}
+			}
+		} else if (!this.unknownBirthdays.isEmpty() && Preferences.getInstance(this).getShowUnknown()) {
+			items.add(new BirthdayListAdapter.ToggleItem(this.unknownBirthdays.size(), this.unknownExpanded));
+			if (this.unknownExpanded) {
+				for (BirthContact birthContact : this.unknownBirthdays) {
+					items.add(new BirthdayListAdapter.ContactItem(birthContact));
+				}
+			}
+		}
+
+		return items;
+	}
+
+	private static boolean matches(BirthContact birthContact, String normalizedQuery) {
+		return StringUtils.normalizeForSearch(birthContact.getContact().getName()).contains(normalizedQuery);
+	}
+
+
+	private void openEditor(BirthContact birthContact) {
 		Intent editorIntent = new Intent(this, BirthdayEditor.class);
 		editorIntent.putExtra(BirthdayEditor.CONTACT_ID, birthContact.getContact().getId());
-		startActivity(editorIntent);
-	}
-
-	@Override
-	@SuppressLint("ResourceType")
-	public boolean onCreateOptionsMenu(Menu menu) {
-		MenuInflater inflater = getMenuInflater();
-		inflater.inflate(R.menu.menu, menu);
-		return true;
-	}
-
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		// Handle item selection
-		int itemId = item.getItemId();
-
-		if (itemId == R.id.preferences) {
-			startActivity(new Intent(this, PreferenceWindow.class));
-			return true;
-		}
-		if (itemId == R.id.quit) {
-			finish();
-			return true;
-		}
-
-		return super.onOptionsItemSelected(item);
+		Transitions.start(this, editorIntent);
 	}
 }

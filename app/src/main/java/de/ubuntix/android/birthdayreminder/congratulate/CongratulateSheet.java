@@ -1,0 +1,27 @@
+package de.ubuntix.android.birthdayreminder.congratulate;
+
+import android.app.Activity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import de.ubuntix.android.birthdayreminder.R;
+import de.ubuntix.android.birthdayreminder.view.ActionSheet;
+
+/**
+ * Bottom sheet with the ways to congratulate a contact.
+ */
+public final class CongratulateSheet {
+
+	private CongratulateSheet() {
+	}
+
+	public static void show(Activity activity, String contactName, String phoneNumber) {
+		List<ActionSheet.Action> actions = new ArrayList<ActionSheet.Action>();
+		for (Congratulation.Option option : Congratulation.options(activity, contactName, phoneNumber)) {
+			actions.add(new ActionSheet.Action(activity.getString(option.label), option.icon, option.intent));
+		}
+		ActionSheet.show(activity, activity.getString(R.string.congratulate_title, contactName),
+				Congratulation.message(activity, contactName), actions);
+	}
+}

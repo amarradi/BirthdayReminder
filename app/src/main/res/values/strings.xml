@@ -2,46 +2,130 @@
 <resources>
 
     <string name="app_name" translatable="false">Birthday Reminder</string>
-    <string name="preferences_name">Birthday Reminder Preferences</string>
-    <string name="title">%s</string>
-    <string name="knownBirthdays">Next birthdays</string>
-    <string name="unknownBirthdays">Birthdays unknown</string>
-    <string name="contextMenuTitle">Date of birth</string>
-    <string name="contextMenu_create">create</string>
-    <string name="contextMenu_edit">edit</string>
-    <string name="contextMenu_delete">delete</string>
-    <string name="dialogTitle">Date of birth</string>
-    <string name="summary_today">turns %d today</string>
-    <string name="summary_tomorrow">turns %d tomorrow</string>
-    <string name="summary_other">turns %2$d in %1$d days</string>
+
+    <!-- birthday list -->
+    <string name="unknownBirthdays">Birthday unknown</string>
+    <!-- quantity: the new age -->
+    <plurals name="summary_today">
+        <item quantity="one">turns %d today</item>
+        <item quantity="other">turns %d today</item>
+    </plurals>
+    <plurals name="summary_tomorrow">
+        <item quantity="one">turns %d tomorrow</item>
+        <item quantity="other">turns %d tomorrow</item>
+    </plurals>
+    <!-- quantity: the new age; %1$d is the number of days (always 2 or more) -->
+    <plurals name="summary_other">
+        <item quantity="one">turns %2$d in %1$d days</item>
+        <item quantity="other">turns %2$d in %1$d days</item>
+    </plurals>
+    <string name="summary_today_noyear">has birthday today</string>
+    <string name="summary_tomorrow_noyear">has birthday tomorrow</string>
+    <plurals name="summary_other_noyear">
+        <item quantity="one">has birthday in %d day</item>
+        <item quantity="other">has birthday in %d days</item>
+    </plurals>
+    <string name="summary_unknown">No birthday saved – tap to add</string>
+    <string name="badge_today">Today</string>
+    <string name="badge_tomorrow">Tomorrow</string>
+    <string name="badge_round">Round birthday</string>
+    <string name="unknown_toggle">Contacts without birthday (%d)</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Search contacts</string>
+    <string name="search_no_results">No contact found for “%s”</string>
+    <string name="today_title">Birthday today</string>
+    <plurals name="today_age">
+        <item quantity="one">turns %d</item>
+        <item quantity="other">turns %d</item>
+    </plurals>
+    <string name="today_no_age">has birthday</string>
+    <string name="congratulate">Congratulate</string>
+    <string name="congratulate_title">Congratulate %s</string>
+    <string name="congratulation_message">Happy birthday, %s! 🎂</string>
+    <string name="action_call">Call</string>
+    <string name="action_sms">SMS</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_share">Other app</string>
+    <string name="no_app_found">No app found for this action</string>
+    <string name="notification_round">%1$s (%2$d 🎉)</string>
+    <string name="empty_title">No contacts yet</string>
+    <string name="empty_message">Birthdays from your address book will appear here.</string>
+    <string name="permission_title">Access to contacts needed</string>
+    <string name="permission_message">Birthday Reminder reads the birthdays from your address book. Your data stays on your phone.</string>
+    <string name="permission_grant">Grant access</string>
+    <string name="permission_settings">Open settings</string>
+    <string name="no_address_book_title">No address book on this device</string>
+    <string name="no_address_book_message">Birthday Reminder reads the birthdays from the system address book, but this Android version does not have one. Reminders are switched off.</string>
+
+    <!-- editor -->
+    <string name="editor_phone">Phone</string>
+    <string name="add_date_of_birth">Add birthday</string>
+    <string name="delete_birthday">Delete birthday</string>
+    <string name="delete_birthday_message">Delete the birthday on %s?</string>
+    <string name="delete">Delete</string>
+    <string name="no_birthday_in_account">No birthday saved</string>
+    <plurals name="age_years">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <string name="year_unknown">Year unknown</string>
+    <string name="no_contacts_permission">No permission to change contacts</string>
+    <string name="save_failed">The address book did not accept the change</string>
+    <string name="navigate_up">Back</string>
+
+    <!-- dialogs -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- notification -->
     <string name="notificationText_today">today: %s</string>
     <string name="notificationText_tomorrow">tomorrow: %s</string>
-    <string name="notificationText_other">in %1$d days: %2$s</string>
-
+    <plurals name="notificationText_other">
+        <item quantity="one">in %1$d day: %2$s</item>
+        <item quantity="other">in %1$d days: %2$s</item>
+    </plurals>
     <plurals name="notificationTitle">
         <item quantity="one">%d Birthday</item>
         <item quantity="other">%d Birthdays</item>
     </plurals>
+    <string name="notificationChannelName">Upcoming birthdays</string>
+    <string name="notificationDescription">Reminds you of upcoming birthdays</string>
 
+    <!-- settings -->
     <string name="preferences">Settings</string>
-    <string name="quit">Quit service</string>
-    <string name="activate_reminder_service">Activate reminder service</string>
-    <string name="ok">OK</string>
-    <string name="cancel">Cancel</string>
-    <string name="account_icon" translatable="false">account icon</string>
-    <string name="add_date_of_birth">add date of birth</string>
-    <string name="new_birthday">+</string>
-    <string name="editor_phone">Phone</string>
-    <string name="no_contacts_permission">No permission to read and write contacts</string>
-
-
-    <string name="notificationChannelName" translatable="false">Birthday Reminder notification</string>
-    <string name="notificationDescription" translatable="false">Notification to show the next birthdays</string>
-    <string name="daysbefore">Days before reminder</string>
-    <string name="hideNotification">Hide notification after confirmation</string>
-    <string name="notificationTime">Notification time</string>
-    <string name="activate_summaryOff">The reminder service is inactive</string>
-    <string name="activate_summaryOn">The reminder service is active</string>
-    <string name="hideNotification_summaryOff"><![CDATA[The notification won&apos;t be hidden after confirmation]]></string>
-    <string name="hideNotification_summaryOn">The notification will be hidden after confirmation</string>
+    <string name="category_reminder">Reminder</string>
+    <string name="category_about">About</string>
+    <string name="category_appearance">Appearance</string>
+    <string name="dynamic_colors">Use system colors</string>
+    <string name="dynamic_colors_summary">Colors matching your wallpaper and system theme. Off: the app\'s own green.</string>
+    <string name="activate_reminder_service">Birthday reminders</string>
+    <string name="activate_summaryOn">You will be reminded of upcoming birthdays</string>
+    <string name="activate_summaryOff">Reminders are switched off</string>
+    <string name="daysbefore">Remind in advance</string>
+    <plurals name="daysbefore_summary">
+        <item quantity="one">%d day before the birthday</item>
+        <item quantity="other">%d days before the birthday</item>
+    </plurals>
+    <string name="daysbefore_sameday">Only on the birthday itself</string>
+    <string name="daysbefore_invalid">Please enter a number between 0 and 365</string>
+    <string name="notificationTime">Time of the reminder</string>
+    <string name="notificationTime_summary">Daily at %s</string>
+    <string name="hideNotification">Dismiss on tap</string>
+    <string name="hideNotification_summaryOn">The reminder disappears when you tap it</string>
+    <string name="hideNotification_summaryOff">The reminder stays until you swipe it away</string>
+    <string name="notification_settings">Notification settings</string>
+    <string name="notification_settings_summary">Sound, vibration and more</string>
+    <string name="version">Version</string>
+    <string name="show_unknown">Contacts without birthday</string>
+    <string name="show_unknown_summary">Show them at the end of the list</string>
+    <string name="action_message">Message</string>
+    <string name="action_voice_call">Voice call</string>
+    <string name="action_video_call">Video call</string>
+    <string name="account_all_actions">Show calls and more</string>
+    <string name="notificationDay_today">Today</string>
+    <string name="notificationDay_tomorrow">Tomorrow</string>
+    <plurals name="notificationDay_other">
+        <item quantity="one">In %d day</item>
+        <item quantity="other">In %d days</item>
+    </plurals>
 </resources>
