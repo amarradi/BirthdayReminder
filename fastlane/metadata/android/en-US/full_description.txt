@@ -4,6 +4,7 @@
 <li><b>All birthdays at a glance:</b> sorted by the next birthday and grouped by month, with contact photo (or initials) and the age they are turning.</li>
 <li><b>Today first:</b> today's birthdays get their own card at the top.</li>
 <li><b>Congratulate in one tap:</b> call, send an SMS, write on WhatsApp or share with any other app, with a prepared message.</li>
+<li><b>Missed a birthday?</b> "Recent birthdays" shows the birthdays of the last 3, 7, 14 or 30 days, so you can still congratulate belatedly.</li>
 <li><b>Daily reminder:</b> a notification at the time you choose lists the birthdays of the next days. If one person has their birthday today, congratulate right from the notification.</li>
 <li><b>Round birthdays</b> (18th, 30th, 40th, …) are highlighted.</li>
 <li><b>Edit birthdays</b> (also without a year) directly in your address book, for every account of a contact.</li>
