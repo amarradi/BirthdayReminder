@@ -16,6 +16,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 import androidx.preference.EditTextPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
@@ -33,7 +34,10 @@ import de.ubuntix.android.birthdayreminder.service.BirthdayBroadcastReceiver;
 import de.ubuntix.android.birthdayreminder.util.Transitions;
 import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
 
-public class SettingsActivity extends AppCompatActivity {
+public class SettingsActivity extends AppCompatActivity
+		implements PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
+
+	private MaterialToolbar toolbar;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -42,14 +46,48 @@ public class SettingsActivity extends AppCompatActivity {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_settings);
 
-		MaterialToolbar toolbar = findViewById(R.id.toolbar);
-		toolbar.setNavigationOnClickListener(v -> finishAfterTransition());
+		this.toolbar = findViewById(R.id.toolbar);
+		toolbar.setNavigationOnClickListener(v -> {
+			if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+				getSupportFragmentManager().popBackStack();
+			} else {
+				finishAfterTransition();
+			}
+		});
 
 		if (savedInstanceState == null) {
 			getSupportFragmentManager().beginTransaction()
 					.replace(R.id.settings_container, new SettingsFragment())
 					.commit();
 		}
+
+		// sub screens (licenses) show their title in the toolbar
+		getSupportFragmentManager().addOnBackStackChangedListener(this::updateTitle);
+	}
+
+	@Override
+	protected void onPostCreate(@Nullable Bundle savedInstanceState) {
+		super.onPostCreate(savedInstanceState);
+		updateTitle();
+	}
+
+	private void updateTitle() {
+		Fragment current = getSupportFragmentManager().findFragmentById(R.id.settings_container);
+		toolbar.setTitle(current instanceof LicensesFragment ? R.string.licenses : R.string.preferences);
+	}
+
+	@Override
+	public boolean onPreferenceStartFragment(@NonNull PreferenceFragmentCompat caller,
+			@NonNull Preference pref) {
+		Fragment fragment = getSupportFragmentManager().getFragmentFactory()
+				.instantiate(getClassLoader(), pref.getFragment());
+		fragment.setArguments(pref.getExtras());
+		getSupportFragmentManager().beginTransaction()
+				.setReorderingAllowed(true)
+				.replace(R.id.settings_container, fragment)
+				.addToBackStack(pref.getKey())
+				.commit();
+		return true;
 	}
 
 	public static class SettingsFragment extends PreferenceFragmentCompat
