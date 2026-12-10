@@ -1,24 +1,31 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
 
 android {
-    compileSdkVersion 33
     namespace 'de.ubuntix.android.birthdayreminder'
+    compileSdk 37
 
     defaultConfig {
         applicationId "de.ubuntix.android.birthdayreminder"
         // last version released on Google Play: versionCode 9 / "1.0.0"
         versionCode 10
-        versionName "1.0.1"
+        versionName "1.1.0"
 
-        minSdkVersion 14
-        targetSdkVersion 33
+        minSdk 23
+        targetSdk 36
     }
 
     buildTypes {
         release {
+            // no minification: DatabaseUtils maps cursor columns to fields by reflection
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
         }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     lint {
@@ -26,15 +33,13 @@ android {
     }
 }
 
-allprojects {
-    tasks.withType(JavaCompile) {
-        options.compilerArgs << "-Xlint:deprecation"
-    }
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << "-Xlint:deprecation"
 }
 
 dependencies {
-    implementation 'androidx.core:core:1.6.0'
-    implementation 'androidx.preference:preference:1.2.0'
+    implementation 'androidx.core:core:1.19.1'
+    implementation 'androidx.preference:preference:1.2.1'
 
     testImplementation 'junit:junit:4.13.2'
 }

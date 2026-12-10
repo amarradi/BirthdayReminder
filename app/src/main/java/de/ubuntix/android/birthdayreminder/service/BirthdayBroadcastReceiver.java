@@ -17,8 +17,11 @@ import androidx.core.content.ContextCompat;
 
 import java.sql.Time;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
@@ -37,8 +40,32 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 
 	private static final String TIMED = "timed";
 
+	private static final Set<String> RESCHEDULE_ACTIONS = new HashSet<String>(Arrays.asList(
+			Intent.ACTION_BOOT_COMPLETED,
+			Intent.ACTION_MY_PACKAGE_REPLACED,
+			Intent.ACTION_TIME_CHANGED,
+			Intent.ACTION_TIMEZONE_CHANGED));
+
+	/**
+	 * Without the exact alarm permission (Play policy restricts it to alarm
+	 * and calendar apps) the shortest allowed window is 10 minutes. This is
+	 * much better than the default inexact alarm, which can be an hour late.
+	 */
+	private static final long ALARM_WINDOW_MILLIS = 10 * 60 * 1000L;
+
 	@Override
 	public void onReceive(Context context, Intent intent) {
+		// only our own alarm (no action) and the system broadcasts from the manifest
+		String action = intent.getAction();
+		if (action != null && !RESCHEDULE_ACTIONS.contains(action)) {
+			return;
+		}
+
+		// respect the "activate reminder" setting, e.g. after a reboot
+		if (!Preferences.getInstance(context.getApplicationContext()).getActivateService()) {
+			return;
+		}
+
 		if (intent.getBooleanExtra(TIMED, false)) {
 			notifyBirthdays(context);
 		}
@@ -69,7 +96,8 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 			wakeUpCal.add(Calendar.DAY_OF_MONTH, 1);
 		}
 
-		alarmManager.set(AlarmManager.RTC_WAKEUP, wakeUpCal.getTimeInMillis(), pendingIntent);
+		alarmManager.setWindow(AlarmManager.RTC_WAKEUP, wakeUpCal.getTimeInMillis(), ALARM_WINDOW_MILLIS,
+				pendingIntent);
 	}
 
 	public static void stop(Context context) {

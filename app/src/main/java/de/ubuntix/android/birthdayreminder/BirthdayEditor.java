@@ -7,7 +7,6 @@ import android.app.Activity;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.ContextMenu.ContextMenuInfo;
@@ -30,6 +29,7 @@ import de.ubuntix.android.birthdayreminder.database.Database;
 import de.ubuntix.android.birthdayreminder.model.Contact;
 import de.ubuntix.android.birthdayreminder.model.DateOfBirth;
 import de.ubuntix.android.birthdayreminder.model.RawContact;
+import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
 import de.ubuntix.android.birthdayreminder.view.DateOfBirthEditDialog;
 import de.ubuntix.android.birthdayreminder.view.adapter.AccountDatesOfBirthAdapter;
 import de.ubuntix.android.birthdayreminder.view.adapter.MultiListAdapter;
@@ -57,6 +57,7 @@ public class BirthdayEditor extends Activity implements OnItemClickListener {
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.editor);
+		WindowInsetsHelper.applySystemBarPadding(this);
 
 		// bind GUI components
 		this.name = (TextView) findViewById(R.id.editor_name);
@@ -86,18 +87,12 @@ public class BirthdayEditor extends Activity implements OnItemClickListener {
 		this.list.setOnCreateContextMenuListener(this);
 
 		// request runtime permission
-		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-			if (!isContactsPermissionGranted()) {
-				requestPermissions(new String[]{Manifest.permission.WRITE_CONTACTS}, PERMISSIONS_REQUEST_WRITE_CONTACTS);
-			}
+		if (!isContactsPermissionGranted()) {
+			requestPermissions(new String[]{Manifest.permission.WRITE_CONTACTS}, PERMISSIONS_REQUEST_WRITE_CONTACTS);
 		}
 	}
 
 	private boolean isContactsPermissionGranted() {
-		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-			return true;
-		}
-
 		return checkSelfPermission(Manifest.permission.WRITE_CONTACTS) == PackageManager.PERMISSION_GRANTED;
 	}
 

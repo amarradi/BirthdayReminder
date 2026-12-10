@@ -30,6 +30,7 @@ import de.ubuntix.android.birthdayreminder.database.Preferences;
 import de.ubuntix.android.birthdayreminder.model.Contact;
 import de.ubuntix.android.birthdayreminder.model.DateOfBirth;
 import de.ubuntix.android.birthdayreminder.service.BirthdayBroadcastReceiver;
+import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
 import de.ubuntix.android.birthdayreminder.view.adapter.BirthContactAdapter;
 import de.ubuntix.android.birthdayreminder.view.adapter.CategoryAdapter;
 import de.ubuntix.android.birthdayreminder.view.adapter.MultiListAdapter;
@@ -54,6 +55,7 @@ public class BirthdayReminder extends ListActivity {
 		super.onCreate(savedInstanceState);
 		createNotificationChannel();
 		getListView().setFastScrollEnabled(true);
+		WindowInsetsHelper.applySystemBarPadding(this);
 
 
 
@@ -69,18 +71,16 @@ public class BirthdayReminder extends ListActivity {
 		}
 
 		// request runtime permissions
-		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-			List<String> missingPermissions = new ArrayList<String>();
-			if (!isContactsPermissionGranted()) {
-				missingPermissions.add(Manifest.permission.READ_CONTACTS);
-			}
-			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-					&& checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-				missingPermissions.add(Manifest.permission.POST_NOTIFICATIONS);
-			}
-			if (!missingPermissions.isEmpty()) {
-				requestPermissions(missingPermissions.toArray(new String[0]), PERMISSIONS_REQUEST);
-			}
+		List<String> missingPermissions = new ArrayList<String>();
+		if (!isContactsPermissionGranted()) {
+			missingPermissions.add(Manifest.permission.READ_CONTACTS);
+		}
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+				&& checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+			missingPermissions.add(Manifest.permission.POST_NOTIFICATIONS);
+		}
+		if (!missingPermissions.isEmpty()) {
+			requestPermissions(missingPermissions.toArray(new String[0]), PERMISSIONS_REQUEST);
 		}
 	}
 
@@ -103,10 +103,6 @@ public class BirthdayReminder extends ListActivity {
 	}
 
 	private boolean isContactsPermissionGranted() {
-		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-			return true;
-		}
-
 		return checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED;
 	}
 
