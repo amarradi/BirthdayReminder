@@ -124,4 +124,25 @@
         <item quantity="one">In %d Tag</item>
         <item quantity="other">In %d Tagen</item>
     </plurals>
+    <!-- vergangene Geburtstage -->
+    <string name="past_birthdays">Vergangene Geburtstage</string>
+    <plurals name="past_days_chip">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <string name="past_yesterday">gestern</string>
+    <plurals name="past_ago">
+        <item quantity="one">vor %d Tag</item>
+        <item quantity="other">vor %d Tagen</item>
+    </plurals>
+    <plurals name="past_turned">
+        <item quantity="one">wurde %d Jahr alt</item>
+        <item quantity="other">wurde %d Jahre alt</item>
+    </plurals>
+    <string name="past_info">%1$s · %2$s</string>
+    <plurals name="past_empty">
+        <item quantity="one">Kein Geburtstag am letzten Tag</item>
+        <item quantity="other">Keine Geburtstage in den letzten %d Tagen</item>
+    </plurals>
+    <string name="congratulation_message_belated">Alles Gute nachträglich zum Geburtstag, %s! 🎂</string>
 </resources>

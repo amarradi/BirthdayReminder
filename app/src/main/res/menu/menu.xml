@@ -10,6 +10,12 @@
         app:showAsAction="ifRoom|collapseActionView" />
 
     <item
+        android:id="@+id/past_birthdays"
+        android:icon="@drawable/ic_history"
+        android:title="@string/past_birthdays"
+        app:showAsAction="ifRoom" />
+
+    <item
         android:id="@+id/preferences"
         android:icon="@drawable/ic_settings"
         android:title="@string/preferences"

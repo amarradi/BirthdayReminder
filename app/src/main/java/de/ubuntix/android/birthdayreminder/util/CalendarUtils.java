@@ -52,6 +52,32 @@ public class CalendarUtils {
 		return dayOfBirth.get(Calendar.YEAR) != NO_YEAR;
 	}
 
+	/**
+	 * The last birthday, today included.
+	 */
+	public static Calendar lastBirthday(Calendar today, Calendar dayOfBirth) {
+		Calendar lastBirthday = (Calendar) dayOfBirth.clone();
+		lastBirthday.set(Calendar.YEAR, today.get(Calendar.YEAR));
+		if (lastBirthday.after(today)) {
+			lastBirthday.add(Calendar.YEAR, -1);
+		}
+		return lastBirthday;
+	}
+
+	public static int daysSinceLastBirthday(Calendar today, Calendar dayOfBirth) {
+		return timeSpanInDays(lastBirthday(today, dayOfBirth), today);
+	}
+
+	/**
+	 * @return the age reached on the last birthday, -1 without year of birth
+	 */
+	public static int ageOnLastBirthday(Calendar today, Calendar dayOfBirth) {
+		if (!hasYear(dayOfBirth)) {
+			return -1;
+		}
+		return lastBirthday(today, dayOfBirth).get(Calendar.YEAR) - dayOfBirth.get(Calendar.YEAR);
+	}
+
 	public static Calendar nextBirthday(Calendar today, Calendar dayOfBirth) {
 		Calendar nextBirthday = (Calendar) dayOfBirth.clone();
 		nextBirthday.set(Calendar.YEAR, today.get(Calendar.YEAR));

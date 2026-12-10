@@ -76,7 +76,15 @@ public final class Congratulation {
 	}
 
 	public static String message(Context context, String contactName) {
-		return context.getString(R.string.congratulation_message, firstName(contactName));
+		return message(context, contactName, false);
+	}
+
+	/**
+	 * @param belated the birthday is already over
+	 */
+	public static String message(Context context, String contactName, boolean belated) {
+		return context.getString(belated ? R.string.congratulation_message_belated : R.string.congratulation_message,
+				firstName(contactName));
 	}
 
 	static String firstName(String name) {
@@ -90,7 +98,11 @@ public final class Congratulation {
 	 * All ways available for this contact, best first.
 	 */
 	public static List<Option> options(Context context, String contactName, String phoneNumber) {
-		String text = message(context, contactName);
+		return options(context, contactName, phoneNumber, false);
+	}
+
+	public static List<Option> options(Context context, String contactName, String phoneNumber, boolean belated) {
+		String text = message(context, contactName, belated);
 		List<Option> options = new ArrayList<Option>();
 
 		if (phoneNumber != null) {

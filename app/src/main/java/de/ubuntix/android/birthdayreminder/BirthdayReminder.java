@@ -47,6 +47,7 @@ import de.ubuntix.android.birthdayreminder.util.StringUtils;
 import de.ubuntix.android.birthdayreminder.util.Transitions;
 import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
 import de.ubuntix.android.birthdayreminder.view.ContactPhotoLoader;
+import de.ubuntix.android.birthdayreminder.view.PastBirthdaysSheet;
 import de.ubuntix.android.birthdayreminder.view.adapter.BirthdayListAdapter;
 import de.ubuntix.android.birthdayreminder.view.comparator.BirthContactBirthdayComparator;
 import de.ubuntix.android.birthdayreminder.view.comparator.BirthContactNameComparator;
@@ -102,6 +103,10 @@ public class BirthdayReminder extends AppCompatActivity {
 		MaterialToolbar toolbar = findViewById(R.id.toolbar);
 		toolbar.inflateMenu(R.menu.menu);
 		toolbar.setOnMenuItemClickListener(item -> {
+			if (item.getItemId() == R.id.past_birthdays) {
+				showPastBirthdays();
+				return true;
+			}
 			if (item.getItemId() == R.id.preferences) {
 				Transitions.start(this, new Intent(this, SettingsActivity.class));
 				return true;
@@ -161,6 +166,33 @@ public class BirthdayReminder extends AppCompatActivity {
 	protected void onSaveInstanceState(@NonNull Bundle outState) {
 		super.onSaveInstanceState(outState);
 		outState.putBoolean(STATE_UNKNOWN_EXPANDED, this.unknownExpanded);
+	}
+
+	private void showPastBirthdays() {
+		if (!this.loadedOnce) {
+			return;
+		}
+		PastBirthdaysSheet.show(this, this.knownBirthdays, this.photoLoader, new PastBirthdaysSheet.Listener() {
+			@Override
+			public void onCongratulate(BirthContact birthContact) {
+				// the phone number is only loaded for today's birthdays: look it up now
+				int contactId = birthContact.getContact().getId();
+				String name = birthContact.getContact().getName();
+				BirthdayReminder.this.executor.execute(() -> {
+					String phoneNumber = Congratulation.findPhoneNumber(getContentResolver(), contactId);
+					BirthdayReminder.this.mainHandler.post(() -> {
+						if (!isDestroyed()) {
+							CongratulateSheet.show(BirthdayReminder.this, name, phoneNumber, true);
+						}
+					});
+				});
+			}
+
+			@Override
+			public void onContactClick(BirthContact birthContact) {
+				openEditor(birthContact);
+			}
+		});
 	}
 
 	private void setupSearch(MenuItem searchItem) {
