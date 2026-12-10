@@ -4,6 +4,17 @@ import java.util.Iterator;
 
 public class StringUtils {
 
+	/**
+	 * For searching: lower case without accents, so that "jose" finds "José".
+	 */
+	public static String normalizeForSearch(String text) {
+		if (text == null) {
+			return "";
+		}
+		return java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "")
+				.toLowerCase(java.util.Locale.getDefault());
+	}
+
 	public static String[] split(String str, char sep) {
 		int count = 1;
 		for (int i = 0; i < str.length(); i++) {

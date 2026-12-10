@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- themed icon (Android 13+): one color, the launcher tints it.
+     The balloons do not overlap here, so they stay distinguishable. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M33,66 Q42,76 54,84 M75,66 Q66,76 54,84 M54,63 Q51.5,73 54,84"
+        android:strokeWidth="1.6"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,39 a9,12.5 0 1,1 0,25 a9,12.5 0 1,1 0,-25z M33,63.5 l-2,3 h4z M75,39 a9,12.5 0 1,1 0,25 a9,12.5 0 1,1 0,-25z M75,63.5 l-2,3 h4z M54,29 a10.5,15 0 1,1 0,30 a10.5,15 0 1,1 0,-30z M54,58.5 l-2.3,4 h4.6z" />
+</vector>

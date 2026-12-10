@@ -24,6 +24,26 @@
     <string name="summary_unknown">Kein Geburtstag gespeichert – antippen zum Hinzufügen</string>
     <string name="badge_today">Heute</string>
     <string name="badge_tomorrow">Morgen</string>
+    <string name="badge_round">Runder Geburtstag</string>
+    <string name="unknown_toggle">Kontakte ohne Geburtstag (%d)</string>
+    <string name="search">Suchen</string>
+    <string name="search_hint">Kontakte suchen</string>
+    <string name="search_no_results">Kein Kontakt gefunden für „%s“</string>
+    <string name="today_title">Heute hat Geburtstag</string>
+    <plurals name="today_age">
+        <item quantity="one">wird %d Jahr alt</item>
+        <item quantity="other">wird %d Jahre alt</item>
+    </plurals>
+    <string name="today_no_age">hat Geburtstag</string>
+    <string name="congratulate">Gratulieren</string>
+    <string name="congratulate_title">%s gratulieren</string>
+    <string name="congratulation_message">Alles Gute zum Geburtstag, %s! 🎂</string>
+    <string name="action_call">Anrufen</string>
+    <string name="action_sms">SMS</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_share">Andere App</string>
+    <string name="no_app_found">Keine App für diese Aktion gefunden</string>
+    <string name="notification_round">%1$s (%2$d 🎉)</string>
     <string name="empty_title">Noch keine Kontakte</string>
     <string name="empty_message">Hier erscheinen die Geburtstage aus deinem Adressbuch.</string>
     <string name="permission_title">Zugriff auf Kontakte nötig</string>
@@ -92,4 +112,6 @@
     <string name="notification_settings">Benachrichtigungseinstellungen</string>
     <string name="notification_settings_summary">Ton, Vibration und mehr</string>
     <string name="version">Version</string>
+    <string name="show_unknown">Kontakte ohne Geburtstag</string>
+    <string name="show_unknown_summary">Am Ende der Liste anzeigen</string>
 </resources>

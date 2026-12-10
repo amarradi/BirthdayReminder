@@ -13,6 +13,7 @@ public class Preferences {
 	public static final String DAYS_BEFORE_REMINDER = "daysBeforeReminder";
 	public static final String ACTIVATE_SERVICE = "activateService";
 	public static final String DYNAMIC_COLORS = "dynamicColors";
+	public static final String SHOW_UNKNOWN = "showUnknown";
 
 	public static final int MAX_DAYS_BEFORE_REMINDER = 365;
 	private static final String DEFAULT_DAYS_BEFORE_REMINDER = "3";
@@ -55,6 +56,10 @@ public class Preferences {
 		} catch (NumberFormatException | NullPointerException e) {
 			return null;
 		}
+	}
+
+	public boolean getShowUnknown() {
+		return this.sharedPreferences.getBoolean(SHOW_UNKNOWN, true);
 	}
 
 	public boolean getDynamicColors() {

@@ -31,6 +31,23 @@ public class CalendarUtils {
 		return (int) Math.round(Math.abs(cal1.getTimeInMillis() - cal2.getTimeInMillis()) / (double) MILLIS_PER_DAY);
 	}
 
+	/**
+	 * 18 and every full decade (10, 20, 30, ...) count as round birthday.
+	 */
+	public static boolean isRoundBirthday(int age) {
+		return age == 18 || (age > 0 && age % 10 == 0);
+	}
+
+	/**
+	 * @return the age on the next birthday, or -1 if the year is unknown
+	 */
+	public static int ageOnNextBirthday(Calendar today, Calendar dayOfBirth) {
+		if (!hasYear(dayOfBirth)) {
+			return -1;
+		}
+		return nextBirthday(today, dayOfBirth).get(Calendar.YEAR) - dayOfBirth.get(Calendar.YEAR);
+	}
+
 	public static boolean hasYear(Calendar dayOfBirth) {
 		return dayOfBirth.get(Calendar.YEAR) != NO_YEAR;
 	}

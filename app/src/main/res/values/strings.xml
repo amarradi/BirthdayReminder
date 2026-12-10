@@ -28,6 +28,26 @@
     <string name="summary_unknown">No birthday saved – tap to add</string>
     <string name="badge_today">Today</string>
     <string name="badge_tomorrow">Tomorrow</string>
+    <string name="badge_round">Round birthday</string>
+    <string name="unknown_toggle">Contacts without birthday (%d)</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Search contacts</string>
+    <string name="search_no_results">No contact found for “%s”</string>
+    <string name="today_title">Birthday today</string>
+    <plurals name="today_age">
+        <item quantity="one">turns %d</item>
+        <item quantity="other">turns %d</item>
+    </plurals>
+    <string name="today_no_age">has birthday</string>
+    <string name="congratulate">Congratulate</string>
+    <string name="congratulate_title">Congratulate %s</string>
+    <string name="congratulation_message">Happy birthday, %s! 🎂</string>
+    <string name="action_call">Call</string>
+    <string name="action_sms">SMS</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_share">Other app</string>
+    <string name="no_app_found">No app found for this action</string>
+    <string name="notification_round">%1$s (%2$d 🎉)</string>
     <string name="empty_title">No contacts yet</string>
     <string name="empty_message">Birthdays from your address book will appear here.</string>
     <string name="permission_title">Access to contacts needed</string>
@@ -96,4 +116,6 @@
     <string name="notification_settings">Notification settings</string>
     <string name="notification_settings_summary">Sound, vibration and more</string>
     <string name="version">Version</string>
+    <string name="show_unknown">Contacts without birthday</string>
+    <string name="show_unknown_summary">Show them at the end of the list</string>
 </resources>

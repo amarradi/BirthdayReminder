@@ -35,6 +35,7 @@ import de.ubuntix.android.birthdayreminder.model.Contact;
 import de.ubuntix.android.birthdayreminder.model.DateOfBirth;
 import de.ubuntix.android.birthdayreminder.model.RawContact;
 import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
+import de.ubuntix.android.birthdayreminder.util.Transitions;
 import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
 import de.ubuntix.android.birthdayreminder.view.DateOfBirthEditDialog;
 
@@ -59,12 +60,13 @@ public class BirthdayEditor extends AppCompatActivity {
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
+		Transitions.setup(this);
 		EdgeToEdge.enable(this);
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_editor);
 
 		MaterialToolbar toolbar = findViewById(R.id.toolbar);
-		toolbar.setNavigationOnClickListener(v -> finish());
+		toolbar.setNavigationOnClickListener(v -> finishAfterTransition());
 		this.accounts = findViewById(R.id.accounts);
 		WindowInsetsHelper.padForSystemBars(this.accounts);
 
@@ -145,7 +147,7 @@ public class BirthdayEditor extends AppCompatActivity {
 		if (accountIcon != null) {
 			icon.setImageDrawable(accountIcon);
 		} else {
-			icon.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_phone));
+			icon.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_call));
 		}
 
 		((TextView) card.findViewById(R.id.account_type)).setText(accountType);

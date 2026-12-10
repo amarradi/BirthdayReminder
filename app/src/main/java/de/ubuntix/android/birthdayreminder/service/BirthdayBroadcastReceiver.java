@@ -28,6 +28,7 @@ import java.util.TreeMap;
 import de.ubuntix.android.birthdayreminder.BirthdayApp;
 import de.ubuntix.android.birthdayreminder.BirthdayReminder;
 import de.ubuntix.android.birthdayreminder.R;
+import de.ubuntix.android.birthdayreminder.congratulate.Congratulation;
 import de.ubuntix.android.birthdayreminder.database.Database;
 import de.ubuntix.android.birthdayreminder.database.Preferences;
 import de.ubuntix.android.birthdayreminder.model.Contact;
@@ -136,14 +137,17 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 
 		// calculate next birthdays
 		SortedMap<Integer, List<String>> nextBirthdays = new TreeMap<Integer, List<String>>();
+		List<Contact> todaysContacts = new ArrayList<Contact>();
 		for (Contact contact : contacts) {
 			Integer timeSpanToNextBirthday = null;
+			DateOfBirth nextDateOfBirth = null;
 			for (RawContact rawContact : contact.getRawContacts()) {
 				for (DateOfBirth dateOfBirth : rawContact.getDatesOfBirth()) {
 					int timeSpan = CalendarUtils.timeSpanToNextBirthday(today, dateOfBirth.getDate());
 
 					if (timeSpanToNextBirthday == null || timeSpanToNextBirthday > timeSpan) {
 						timeSpanToNextBirthday = timeSpan;
+						nextDateOfBirth = dateOfBirth;
 					}
 				}
 			}
@@ -154,7 +158,16 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 					infoNames = new ArrayList<String>();
 					nextBirthdays.put(timeSpanToNextBirthday, infoNames);
 				}
-				infoNames.add(contact.getName());
+
+				// mark round birthdays: "Heike (50 🎉)"
+				int age = CalendarUtils.ageOnNextBirthday(today, nextDateOfBirth.getDate());
+				String name = contact.getName();
+				infoNames.add(CalendarUtils.isRoundBirthday(age) ? res.getString(R.string.notification_round, name, age)
+						: name);
+
+				if (timeSpanToNextBirthday == 0) {
+					todaysContacts.add(contact);
+				}
 			}
 		}
 
@@ -199,11 +212,31 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 				builder.setNumber(countBirthdays);
 			}
 
+			// exactly one birthday today: congratulate right from the notification
+			if (todaysContacts.size() == 1) {
+				addCongratulateActions(context, builder, todaysContacts.get(0));
+			}
+
 			Notification notification = builder.build();
 			notificationManager.notify(1, notification);
 		}
 	}
 
+
+	private static final int MAX_NOTIFICATION_ACTIONS = 3;
+
+	private void addCongratulateActions(Context context, NotificationCompat.Builder builder, Contact contact) {
+		String phoneNumber = Congratulation.findPhoneNumber(context.getContentResolver(), contact.getId());
+		List<Congratulation.Option> options = Congratulation.options(context, contact.getName(), phoneNumber);
+
+		for (int i = 0; i < options.size() && i < MAX_NOTIFICATION_ACTIONS; i++) {
+			Congratulation.Option option = options.get(i);
+			Intent intent = new Intent(option.intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+			PendingIntent pendingIntent = PendingIntent.getActivity(context, i + 1, intent,
+					PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+			builder.addAction(option.icon, context.getString(option.label), pendingIntent);
+		}
+	}
 
 	private String getBirthdayText(Resources res, int days, String names) {
 		String text;

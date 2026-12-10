@@ -30,18 +30,20 @@ import java.util.Calendar;
 
 import de.ubuntix.android.birthdayreminder.database.Preferences;
 import de.ubuntix.android.birthdayreminder.service.BirthdayBroadcastReceiver;
+import de.ubuntix.android.birthdayreminder.util.Transitions;
 import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
 
 public class SettingsActivity extends AppCompatActivity {
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
+		Transitions.setup(this);
 		EdgeToEdge.enable(this);
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_settings);
 
 		MaterialToolbar toolbar = findViewById(R.id.toolbar);
-		toolbar.setNavigationOnClickListener(v -> finish());
+		toolbar.setNavigationOnClickListener(v -> finishAfterTransition());
 
 		if (savedInstanceState == null) {
 			getSupportFragmentManager().beginTransaction()
