@@ -75,3 +75,7 @@ All fame and honor go to sealor.
 ## License
 
 [MIT License](LICENSE), Copyright (c) 2017 Stefan Richter
+
+The licenses of the app and of all libraries it uses (Apache License 2.0)
+can also be viewed in the app under
+*Settings › About › Open source licenses*.
