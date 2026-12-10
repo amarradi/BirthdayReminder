@@ -4,6 +4,7 @@
 <li><b>Alle Geburtstage auf einen Blick:</b> sortiert nach dem nächsten Geburtstag und nach Monaten gruppiert, mit Kontaktfoto (oder Anfangsbuchstaben) und dem neuen Alter.</li>
 <li><b>Heute zuerst:</b> Wer heute Geburtstag hat, steht in einer eigenen Karte ganz oben.</li>
 <li><b>Gratulieren mit einem Tipp:</b> anrufen, eine SMS schicken, per WhatsApp schreiben oder mit einer anderen App teilen, mit vorbereitetem Glückwunsch.</li>
+<li><b>Geburtstag verpasst?</b> „Vergangene Geburtstage“ zeigt die Geburtstage der letzten 3, 7, 14 oder 30 Tage, damit du noch nachträglich gratulieren kannst.</li>
 <li><b>Tägliche Erinnerung:</b> Eine Benachrichtigung zur gewünschten Uhrzeit zeigt die Geburtstage der nächsten Tage. Hat heute genau eine Person Geburtstag, gratulierst du direkt aus der Benachrichtigung.</li>
 <li><b>Runde Geburtstage</b> (18, 30, 40, …) werden hervorgehoben.</li>
 <li><b>Geburtstage bearbeiten</b> (auch ohne Jahr) direkt im Adressbuch, für jedes Konto eines Kontakts.</li>

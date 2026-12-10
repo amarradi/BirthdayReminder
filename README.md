@@ -20,6 +20,10 @@ from your address book, so you never miss one again.
 - **Congratulate in one tap:** call, send an SMS, write on WhatsApp or share
   with any other app, with a prepared message like
   *"Happy birthday, Emma! 🎂"*.
+- **Missed a birthday?** The *Recent birthdays* button in the toolbar shows
+  the birthdays of the last 3, 7, 14 or 30 days (your choice is remembered),
+  so you can still send a belated congratulation like
+  *"Happy belated birthday, Emma! 🎂"*.
 - **Daily reminder:** a notification at the time you choose lists all
   birthdays of the next days, one name per line. If exactly one person has
   their birthday today, you can congratulate right from the notification.

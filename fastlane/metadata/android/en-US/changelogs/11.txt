@@ -1,6 +1,7 @@
 • New app icon
 • "Birthday today" card with congratulate via call, SMS, WhatsApp or other apps
 • Congratulate right from the notification
+• Recent birthdays: see missed ones and congratulate belatedly
 • Round birthdays highlighted
 • Search
 • Contact photos in list, editor and notification
