@@ -14,6 +14,9 @@
     <string name="summary_today">wird heute %d Jahre alt</string>
     <string name="summary_tomorrow">wird morgen %d Jahre alt</string>
     <string name="summary_other">wird in %1$d Tagen %2$d Jahre alt</string>
+    <string name="summary_today_noyear">hat heute Geburtstag</string>
+    <string name="summary_tomorrow_noyear">hat morgen Geburtstag</string>
+    <string name="summary_other_noyear">hat in %d Tagen Geburtstag</string>
     <string name="notificationText_today">heute: %s</string>
     <string name="notificationText_tomorrow">morgen: %s</string>
     <string name="notificationText_other">in %1$d Tagen: %2$s</string>

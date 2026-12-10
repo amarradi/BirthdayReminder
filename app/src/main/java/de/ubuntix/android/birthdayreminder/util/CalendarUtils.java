@@ -10,13 +10,27 @@ public class CalendarUtils {
 
 	private static final DateFormat androidDateformat = new SimpleDateFormat("yyyy-MM-dd");
 
+	private static final long MILLIS_PER_DAY = 1000L * 60 * 60 * 24;
+
+	/**
+	 * Placeholder year for birthdays stored without a year ("--MM-dd"). It is a
+	 * leap year, so that February 29 stays a valid date.
+	 */
+	public static final int NO_YEAR = 1600;
+
 	public static int timeSpanToNextBirthday(Calendar today, Calendar dayOfBirth) {
 		Calendar nextBirthday = nextBirthday(today, dayOfBirth);
 		return timeSpanInDays(today, nextBirthday);
 	}
 
 	public static int timeSpanInDays(Calendar cal1, Calendar cal2) {
-		return (int) ((Math.abs(cal1.getTimeInMillis() - cal2.getTimeInMillis())) / (1000 * 60 * 60 * 24));
+		// round instead of truncate: across a daylight saving time change a day
+		// has 23 or 25 hours, which would otherwise lose a whole day
+		return (int) Math.round(Math.abs(cal1.getTimeInMillis() - cal2.getTimeInMillis()) / (double) MILLIS_PER_DAY);
+	}
+
+	public static boolean hasYear(Calendar dayOfBirth) {
+		return dayOfBirth.get(Calendar.YEAR) != NO_YEAR;
 	}
 
 	public static Calendar nextBirthday(Calendar today, Calendar dayOfBirth) {
@@ -52,6 +66,11 @@ public class CalendarUtils {
 			calendarString = "19" + calendarString;
 		}
 
+		// birthdays without year (e.g. Google contacts): "--MM-dd"
+		if (calendarString.matches("--[0-9]{2}-[0-9]{2}")) {
+			calendarString = NO_YEAR + calendarString.substring(1);
+		}
+
 		Date tmpDate;
 		try {
 			tmpDate = androidDateformat.parse(calendarString);
@@ -66,6 +85,11 @@ public class CalendarUtils {
 	}
 
 	public static String formatCalendar(Calendar calendar) {
-		return androidDateformat.format(calendar.getTime());
+		String formatted = androidDateformat.format(calendar.getTime());
+		if (!hasYear(calendar)) {
+			// keep the "no year" format of the address book
+			return "-" + formatted.substring(4);
+		}
+		return formatted;
 	}
 }

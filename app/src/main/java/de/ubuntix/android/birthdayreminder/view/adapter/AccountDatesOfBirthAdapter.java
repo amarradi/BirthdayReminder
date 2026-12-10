@@ -2,10 +2,12 @@ package de.ubuntix.android.birthdayreminder.view.adapter;
 
 import java.text.DateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
+import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
@@ -16,11 +18,13 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import de.ubuntix.android.birthdayreminder.R;
 import de.ubuntix.android.birthdayreminder.model.DateOfBirth;
+import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
 
 public class AccountDatesOfBirthAdapter extends BaseAdapter implements OnClickListener {
 
 	private final DateFormat dateFormatter = DateFormat.getDateInstance(DateFormat.FULL);
 
+	private final Context context;
 	private final LayoutInflater inflater;
 	private final Drawable accountIcon;
 	private final String accountType;
@@ -32,6 +36,7 @@ public class AccountDatesOfBirthAdapter extends BaseAdapter implements OnClickLi
 
 	public AccountDatesOfBirthAdapter(Context context, Runnable newAction, Drawable accountIcon, String accountType,
 			String accountName) {
+		this.context = context;
 		this.inflater = LayoutInflater.from(context);
 		this.accountIcon = accountIcon;
 		this.accountType = accountType;
@@ -88,9 +93,21 @@ public class AccountDatesOfBirthAdapter extends BaseAdapter implements OnClickLi
 			}
 
 			TextView date = (TextView) convertView.findViewById(R.id.editor_date);
-			date.setText(dateFormatter.format(dateOfBirth.getDate().getTime()));
+			Calendar dateCal = dateOfBirth.getDate();
+			if (CalendarUtils.hasYear(dateCal)) {
+				date.setText(dateFormatter.format(dateCal.getTime()));
+			} else {
+				date.setText(DateUtils.formatDateTime(this.context, dateCal.getTimeInMillis(),
+						DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_NO_YEAR));
+			}
 		}
 		return convertView;
+	}
+
+	@Override
+	public boolean isEnabled(int position) {
+		// the header row (account) is not clickable, only its "new" button
+		return position != 0;
 	}
 
 	@Override

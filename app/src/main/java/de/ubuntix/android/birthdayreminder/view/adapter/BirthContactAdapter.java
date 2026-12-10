@@ -59,10 +59,25 @@ public class BirthContactAdapter extends ArrayAdapter<BirthContact> {
 			int newAge = nextBirthday.get(Calendar.YEAR) - date.get(Calendar.YEAR);
 
 			TextView info = (TextView) view.findViewById(R.id.info);
-			info.setText(getBirthdayText(days, newAge));
+			if (CalendarUtils.hasYear(date)) {
+				info.setText(getBirthdayText(days, newAge));
+			} else {
+				info.setText(getBirthdayTextWithoutAge(days));
+			}
 		}
 
 		return view;
+	}
+
+	private String getBirthdayTextWithoutAge(int days) {
+		switch (days) {
+		case 0:
+			return res.getString(R.string.summary_today_noyear);
+		case 1:
+			return res.getString(R.string.summary_tomorrow_noyear);
+		default:
+			return String.format(res.getString(R.string.summary_other_noyear), days);
+		}
 	}
 
 	private String getBirthdayText(int days, int newAge) {

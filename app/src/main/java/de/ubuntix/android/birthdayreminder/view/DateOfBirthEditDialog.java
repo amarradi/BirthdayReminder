@@ -23,6 +23,7 @@ public class DateOfBirthEditDialog implements OnClickListener, OnCancelListener,
 	private RawContact rawContact;
 	private DateOfBirth dateOfBirth;
 	private Calendar date;
+	private boolean dateChanged = false;
 
 	public void show(Context context, RawContact rawContact, DateOfBirth dateOfBirth, Runnable dateChangedAction) {
 		// get date
@@ -34,7 +35,14 @@ public class DateOfBirthEditDialog implements OnClickListener, OnCancelListener,
 		this.date = CalendarUtils.todaysCalendar();
 		this.date.add(Calendar.YEAR, -25);
 		if (this.dateOfBirth != null) {
-			this.date.setTime(this.dateOfBirth.getDate().getTime());
+			Calendar original = this.dateOfBirth.getDate();
+			if (CalendarUtils.hasYear(original)) {
+				this.date.setTime(original.getTime());
+			} else {
+				// birthday without year: show day and month, keep the default year
+				this.date.set(Calendar.MONTH, original.get(Calendar.MONTH));
+				this.date.set(Calendar.DAY_OF_MONTH, original.get(Calendar.DAY_OF_MONTH));
+			}
 		}
 
 		// create dialog and set title and text
@@ -55,7 +63,12 @@ public class DateOfBirthEditDialog implements OnClickListener, OnCancelListener,
 
 	@Override
 	public void onClick(DialogInterface dialog, int which) {
-		if (which == DialogInterface.BUTTON_POSITIVE
+		// a birthday without year is only written back if the user changed the
+		// date, otherwise the placeholder year would end up in the address book
+		boolean unchangedWithoutYear = this.dateOfBirth != null
+				&& !CalendarUtils.hasYear(this.dateOfBirth.getDate()) && !this.dateChanged;
+
+		if (which == DialogInterface.BUTTON_POSITIVE && !unchangedWithoutYear
 				&& (this.dateOfBirth == null || !this.dateOfBirth.getDate().equals(this.date))) {
 			Database db = new Database(this.context.getContentResolver());
 
@@ -79,5 +92,6 @@ public class DateOfBirthEditDialog implements OnClickListener, OnCancelListener,
 	@Override
 	public void onDateChanged(DatePicker view, int year, int monthOfYear, int dayOfMonth) {
 		this.date.set(year, monthOfYear, dayOfMonth);
+		this.dateChanged = true;
 	}
 }

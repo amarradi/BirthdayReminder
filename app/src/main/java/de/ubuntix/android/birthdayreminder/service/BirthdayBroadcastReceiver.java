@@ -10,13 +10,9 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
-import android.graphics.BitmapFactory;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import android.widget.Toast;
 
 
-import androidx.annotation.RequiresApi;
+import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 
 import java.sql.Time;
@@ -41,7 +37,6 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 
 	private static final String TIMED = "timed";
 
-	@RequiresApi(api = Build.VERSION_CODES.O)
 	@Override
 	public void onReceive(Context context, Intent intent) {
 		if (intent.getBooleanExtra(TIMED, false)) {
@@ -89,7 +84,6 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 		start(context);
 	}
 
-	@RequiresApi(api = Build.VERSION_CODES.O)
 	private void notifyBirthdays(Context context) {
 		Calendar today = CalendarUtils.todaysCalendar();
 		Database db = new Database(context.getContentResolver());
@@ -149,30 +143,25 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 			PendingIntent pi = PendingIntent.getActivity(
 					context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
 
-			Notification.Builder builder = null;
-			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-				builder = new Notification.Builder(context,CHANNEL_ID);
-			}
-
-			assert builder != null;
-			builder.setContentIntent(pi);
-			builder.setSmallIcon(R.drawable.balloons);
-			builder.setShowWhen(true);
-			builder.setWhen(System.currentTimeMillis());
-			builder.setContentTitle(titleText);
-			builder.setColorized(true);
-			builder.setColor(res.getColor(R.color.blue));
-			builder.setCategory(Notification.CATEGORY_REMINDER);
-			builder.setPriority(Notification.PRIORITY_HIGH);
-			builder.setVisibility(Notification.VISIBILITY_PUBLIC);
-			builder.setStyle(new Notification.BigTextStyle().bigText(
-					StringUtils.join(notificationTexts,"\n")));
+			NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
+					.setContentIntent(pi)
+					.setSmallIcon(R.drawable.balloons)
+					.setShowWhen(true)
+					.setWhen(System.currentTimeMillis())
+					.setContentTitle(titleText)
+					.setContentText(notificationTexts.get(0))
+					.setColor(ContextCompat.getColor(context, R.color.blue))
+					.setCategory(NotificationCompat.CATEGORY_REMINDER)
+					.setPriority(NotificationCompat.PRIORITY_HIGH)
+					.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+					.setStyle(new NotificationCompat.BigTextStyle().bigText(
+							StringUtils.join(notificationTexts, "\n")))
+					.setTicker(titleText);
 			if (countBirthdays > 1) {
 				builder.setNumber(countBirthdays);
 			}
-			builder.setTicker(String.format(String.valueOf(countBirthdays)));
 
-			Notification notification = builder.getNotification();
+			Notification notification = builder.build();
 			notificationManager.notify(1, notification);
 		}
 	}

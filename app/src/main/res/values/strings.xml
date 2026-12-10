@@ -14,6 +14,9 @@
     <string name="summary_today">turns %d today</string>
     <string name="summary_tomorrow">turns %d tomorrow</string>
     <string name="summary_other">turns %2$d in %1$d days</string>
+    <string name="summary_today_noyear">has birthday today</string>
+    <string name="summary_tomorrow_noyear">has birthday tomorrow</string>
+    <string name="summary_other_noyear">has birthday in %d days</string>
     <string name="notificationText_today">today: %s</string>
     <string name="notificationText_tomorrow">tomorrow: %s</string>
     <string name="notificationText_other">in %1$d days: %2$s</string>

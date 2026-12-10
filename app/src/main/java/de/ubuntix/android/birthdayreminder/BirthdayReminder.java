@@ -19,6 +19,7 @@ import android.widget.ListView;
 import android.widget.Toast;
 
 import java.text.DateFormatSymbols;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.SortedSet;
@@ -41,7 +42,7 @@ public class BirthdayReminder extends ListActivity {
 	// TODO: call/write message on birthday
 	// TODO: hideNotificationPref
 
-	private static final int PERMISSIONS_REQUEST_READ_CONTACTS = 1;
+	private static final int PERMISSIONS_REQUEST = 1;
 	private final DateFormatSymbols dateSymbols = new DateFormatSymbols();
 
 	public static final String CHANNEL_ID = BirthdayReminder.class.getName();
@@ -67,10 +68,18 @@ public class BirthdayReminder extends ListActivity {
 			BirthdayBroadcastReceiver.restart(getApplicationContext());
 		}
 
-		// request runtime permission
+		// request runtime permissions
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+			List<String> missingPermissions = new ArrayList<String>();
 			if (!isContactsPermissionGranted()) {
-				requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, PERMISSIONS_REQUEST_READ_CONTACTS);
+				missingPermissions.add(Manifest.permission.READ_CONTACTS);
+			}
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+					&& checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+				missingPermissions.add(Manifest.permission.POST_NOTIFICATIONS);
+			}
+			if (!missingPermissions.isEmpty()) {
+				requestPermissions(missingPermissions.toArray(new String[0]), PERMISSIONS_REQUEST);
 			}
 		}
 	}
@@ -111,7 +120,7 @@ public class BirthdayReminder extends ListActivity {
 
 	@Override
 	public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-		if (requestCode == PERMISSIONS_REQUEST_READ_CONTACTS) {
+		if (requestCode == PERMISSIONS_REQUEST) {
 			if (isContactsPermissionGranted()) {
 				updateView();
 			} else {

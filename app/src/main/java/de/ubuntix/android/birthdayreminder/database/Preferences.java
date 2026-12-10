@@ -15,6 +15,8 @@ public class Preferences {
 	private static final String DAYS_BEFORE_REMINDER = "daysBeforeReminder";
 	private static final String ACTIVATE_SERVICE = "activateService";
 
+	private static final String DEFAULT_DAYS_BEFORE_REMINDER = "3";
+
 	// singleton
 	private static Preferences instance = null;
 
@@ -49,7 +51,13 @@ public class Preferences {
 	}
 
 	public int getDaysBeforeReminder() {
-		return Integer.valueOf(this.sharedPreferences.getString(DAYS_BEFORE_REMINDER, "3"));
+		String value = this.sharedPreferences.getString(DAYS_BEFORE_REMINDER, DEFAULT_DAYS_BEFORE_REMINDER);
+		try {
+			return Math.max(0, Integer.parseInt(value.trim()));
+		} catch (NumberFormatException e) {
+			// empty or invalid user input
+			return Integer.parseInt(DEFAULT_DAYS_BEFORE_REMINDER);
+		}
 	}
 
 	public void setDaysBeforeReminder(int daysBeforeReminder) {

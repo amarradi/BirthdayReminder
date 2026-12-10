@@ -38,7 +38,6 @@ public class BirthdayEditor extends Activity implements OnItemClickListener {
 
 	private static final int PERMISSIONS_REQUEST_WRITE_CONTACTS = 2;
 
-	private static final int CREATE_BIRTHDAY = 0;
 	private static final int EDIT_BIRTHDAY = 1;
 	private static final int DELETE_BIRTHDAY = 2;
 
@@ -72,6 +71,7 @@ public class BirthdayEditor extends Activity implements OnItemClickListener {
 		this.contact = this.db.getContact(contactId);
 		if (this.contact == null) {
 			finish();
+			return;
 		}
 		this.name.setText(this.contact.getName());
 
@@ -152,28 +152,30 @@ public class BirthdayEditor extends Activity implements OnItemClickListener {
 	@Override
 	public void onCreateContextMenu(ContextMenu menu, View v, ContextMenuInfo menuInfo) {
 		AdapterContextMenuInfo adapterMenuInfo = (AdapterContextMenuInfo) menuInfo;
-		DateOfBirth dateOfBirth = (DateOfBirth) this.list.getAdapter().getItem(adapterMenuInfo.position);
+		Object item = this.list.getAdapter().getItem(adapterMenuInfo.position);
+
+		// the account header rows are no birthdays: no context menu for them
+		if (!(item instanceof DateOfBirth)) {
+			return;
+		}
 
 		menu.setHeaderTitle(R.string.contextMenuTitle);
-		if (dateOfBirth == null) {
-			menu.add(Menu.NONE, CREATE_BIRTHDAY, Menu.NONE, R.string.contextMenu_create);
-		} else {
-			menu.add(Menu.NONE, EDIT_BIRTHDAY, Menu.NONE, R.string.contextMenu_edit);
-			menu.add(Menu.NONE, DELETE_BIRTHDAY, Menu.NONE, R.string.contextMenu_delete);
-		}
+		menu.add(Menu.NONE, EDIT_BIRTHDAY, Menu.NONE, R.string.contextMenu_edit);
+		menu.add(Menu.NONE, DELETE_BIRTHDAY, Menu.NONE, R.string.contextMenu_delete);
 	}
 
 	@Override
 	public boolean onContextItemSelected(MenuItem item) {
 		AdapterContextMenuInfo adapterMenuInfo = (AdapterContextMenuInfo) item.getMenuInfo();
-		DateOfBirth dateOfBirth = (DateOfBirth) this.list.getAdapter().getItem(adapterMenuInfo.position);
+		Object listItem = this.list.getAdapter().getItem(adapterMenuInfo.position);
+		if (!(listItem instanceof DateOfBirth)) {
+			return super.onContextItemSelected(item);
+		}
+		DateOfBirth dateOfBirth = (DateOfBirth) listItem;
 
 		if (item.getItemId() == DELETE_BIRTHDAY) {
 			// DELETE
-			if (dateOfBirth != null) {
-				this.db.deleteDateOfBirth(dateOfBirth);
-			}
-
+			this.db.deleteDateOfBirth(dateOfBirth);
 			updateView();
 		} else {
 			// EDIT
@@ -191,7 +193,12 @@ public class BirthdayEditor extends Activity implements OnItemClickListener {
 
 	@Override
 	public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-		DateOfBirth dateOfBirth = (DateOfBirth) parent.getAdapter().getItem(position);
+		Object item = parent.getAdapter().getItem(position);
+		// the account header rows have their own "new" button
+		if (!(item instanceof DateOfBirth)) {
+			return;
+		}
+		DateOfBirth dateOfBirth = (DateOfBirth) item;
 		RawContact rawContact = dateOfBirth.getRawContact();
 
 		// EDIT
