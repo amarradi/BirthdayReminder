@@ -25,8 +25,14 @@ public class Database {
 	 * the system contacts provider: then there is no address book at all.
 	 */
 	public static boolean isAddressBookAvailable(Context context) {
-		ContentProviderClient client = context.getContentResolver()
-				.acquireContentProviderClient(ContactsContract.AUTHORITY);
+		ContentProviderClient client;
+		try {
+			client = context.getContentResolver()
+					.acquireContentProviderClient(ContactsContract.AUTHORITY);
+		} catch (SecurityException e) {
+			// the provider exists, only READ_CONTACTS is not granted (yet)
+			return true;
+		}
 		if (client == null) {
 			return false;
 		}
