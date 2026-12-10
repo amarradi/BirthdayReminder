@@ -30,12 +30,21 @@ public class Database {
 		if (client == null) {
 			return false;
 		}
+		closeClient(client);
+		return true;
+	}
+
+	/**
+	 * ContentProviderClient implements AutoCloseable only from API 24 on;
+	 * below that, the deprecated release() is the only way to free it.
+	 */
+	@SuppressWarnings("deprecation")
+	private static void closeClient(ContentProviderClient client) {
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
 			client.close();
 		} else {
 			client.release();
 		}
-		return true;
 	}
 
 	public Database(ContentResolver contentResolver) {
