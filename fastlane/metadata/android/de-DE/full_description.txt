@@ -1,0 +1,18 @@
+<p>Birthday Reminder erinnert dich an die nächsten Geburtstage aus deinem Adressbuch, damit du keinen mehr vergisst.</p>
+
+<ul>
+<li><b>Alle Geburtstage auf einen Blick:</b> sortiert nach dem nächsten Geburtstag und nach Monaten gruppiert, mit Kontaktfoto (oder Anfangsbuchstaben) und dem neuen Alter.</li>
+<li><b>Heute zuerst:</b> Wer heute Geburtstag hat, steht in einer eigenen Karte ganz oben.</li>
+<li><b>Gratulieren mit einem Tipp:</b> anrufen, eine SMS schicken, per WhatsApp schreiben oder mit einer anderen App teilen, mit vorbereitetem Glückwunsch.</li>
+<li><b>Tägliche Erinnerung:</b> Eine Benachrichtigung zur gewünschten Uhrzeit zeigt die Geburtstage der nächsten Tage. Hat heute genau eine Person Geburtstag, gratulierst du direkt aus der Benachrichtigung.</li>
+<li><b>Runde Geburtstage</b> (18, 30, 40, …) werden hervorgehoben.</li>
+<li><b>Geburtstage bearbeiten</b> (auch ohne Jahr) direkt im Adressbuch, für jedes Konto eines Kontakts.</li>
+<li><b>Messenger öffnen:</b> Ein Tipp auf ein Messenger-Konto (WhatsApp, Signal, Threema, Telegram, …) öffnet den Chat, ein langer Tipp bietet Anrufe an.</li>
+<li><b>Suche</b> nach Kontakten.</li>
+<li>Kontakte ohne Geburtstag in einem einklappbaren Abschnitt, der sich auch ausblenden lässt.</li>
+<li>Material-3-Design mit hellem und dunklem Theme und optionalen Systemfarben.</li>
+</ul>
+
+<p><b>Datenschutz:</b> Die App liest und schreibt nur dein lokales Adressbuch und sendet keine Daten. Sie hat keine Internet-Berechtigung.</p>
+
+<p>Birthday Reminder wurde von Stefan Richter (sealor) entwickelt. Danke, dass ich die App weiterführen darf!</p>

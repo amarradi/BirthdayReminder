@@ -1,0 +1,18 @@
+<p>Birthday Reminder reminds you of upcoming birthdays from your address book, so you never miss one again.</p>
+
+<ul>
+<li><b>All birthdays at a glance:</b> sorted by the next birthday and grouped by month, with contact photo (or initials) and the age they are turning.</li>
+<li><b>Today first:</b> today's birthdays get their own card at the top.</li>
+<li><b>Congratulate in one tap:</b> call, send an SMS, write on WhatsApp or share with any other app, with a prepared message.</li>
+<li><b>Daily reminder:</b> a notification at the time you choose lists the birthdays of the next days. If one person has their birthday today, congratulate right from the notification.</li>
+<li><b>Round birthdays</b> (18th, 30th, 40th, …) are highlighted.</li>
+<li><b>Edit birthdays</b> (also without a year) directly in your address book, for every account of a contact.</li>
+<li><b>Open messengers:</b> tap a messenger account (WhatsApp, Signal, Threema, Telegram, …) to open the chat, long tap for calls.</li>
+<li><b>Search</b> contacts by name.</li>
+<li>Contacts without birthday in a collapsible section, which can also be hidden.</li>
+<li>Material 3 design with light and dark theme and optional system colors.</li>
+</ul>
+
+<p><b>Privacy:</b> the app only reads and writes your local address book and sends no data anywhere. It has no internet permission.</p>
+
+<p>Birthday Reminder was created by Stefan Richter (sealor). Thank you for allowing me to continue it!</p>

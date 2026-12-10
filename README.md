@@ -1,19 +1,73 @@
 # Birthday Reminder
 
-This Android App reminds you about upcoming birthdays.
-Additionally, you can edit the birthday information of all your contacts in your address book.
+Birthday Reminder is an Android app that reminds you of upcoming birthdays
+from your address book, so you never miss one again.
 
-You can easily install the Birthday Reminder on your Phone from Google Play Store:
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Birthday list with today's birthday at the top">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Congratulate via call, SMS or another app">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Editing a contact's birthday">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Notification with upcoming birthdays">
+</p>
 
-[![Get it on Google Play](https://play.google.com/intl/en_us/badges/images/badge_new.png "Get it on Google Play")](https://play.google.com/store/apps/details?id=de.ubuntix.android.birthdayreminder)
+## Features
 
-The Birthday Reminder respects your privacy and does not send data anywhere.
-This app is provided "as-is" without any express or implied warranty!
+- **All birthdays at a glance:** every contact with a birthday, sorted by the
+  next birthday and grouped by month, with the contact photo (or initials) and
+  the age they are turning.
+- **Today first:** today's birthdays get their own card at the top with a
+  *Congratulate* button.
+- **Congratulate in one tap:** call, send an SMS, write on WhatsApp or share
+  with any other app, with a prepared message like
+  *"Happy birthday, Emma! 🎂"*.
+- **Daily reminder:** a notification at the time you choose lists all
+  birthdays of the next days, one name per line. If exactly one person has
+  their birthday today, you can congratulate right from the notification.
+- **Round birthdays highlighted:** 18th, 30th, 40th, … are marked in the list
+  and in the notification.
+- **Edit birthdays:** add, change or delete birthdays (also without a year)
+  directly in your address book, for every account of a contact.
+- **Open messengers:** tap a messenger account (WhatsApp, Signal, Threema,
+  Telegram, …) to open the chat; long tap for voice and video calls.
+- **Search** for contacts by name, ignoring case and accents.
+- **Contacts without birthday** are collected in a collapsible section and
+  can be hidden completely.
+- **Material 3 design** with light and dark theme, and optionally the system
+  colors (Material You) on Android 12 and newer.
+- English and German.
+
+## Privacy
+
+Birthday Reminder respects your privacy: it reads and writes only your local
+address book and does not send any data anywhere. It needs no internet
+permission.
+
+## Requirements and building
+
+The app runs on Android 6.0 (API 23) and newer.
+
+To build it yourself, you need JDK 17:
+
+```sh
+./gradlew assembleDebug
+```
+
+The APK is then in `app/build/outputs/apk/debug/`.
+
+## Contributing
 
 Bug reports, translations and pull requests are very welcome!
-But, please do not expect fast and extensive support for my hobby project.
 
-Do you think my App is awesome? Then you can donate here:
-- Bitcoin Address: 16HR7heNHSgVVMXBKKP99WNRWvYUtxnDAA
-- [PayPal Donation](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RCM9U4W33SUPE)
-- [Amazon Wishlist](http://www.amazon.de/registry/wishlist/141TJJFQ4EQT3)
+This app is provided "as is", without any express or implied warranty.
+
+## Thanks to sealor
+
+Birthday Reminder was created by **Stefan Richter
+([sealor](https://github.com/sealor))**, who developed and maintained it for
+many years. He kindly allowed me to continue his app. Thank you, Stefan!
+
+All fame and honor go to sealor.
+
+## License
+
+[MIT License](LICENSE), Copyright (c) 2017 Stefan Richter

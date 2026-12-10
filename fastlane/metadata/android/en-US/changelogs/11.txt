@@ -1,0 +1,10 @@
+• New app icon
+• "Birthday today" card with congratulate via call, SMS, WhatsApp or other apps
+• Congratulate right from the notification
+• Round birthdays highlighted
+• Search
+• Contact photos in list, editor and notification
+• Notification lists one name per line
+• Editor: tap a messenger account to open the chat, long tap for calls
+• Contacts without birthday collapsible
+• Smoother animations
