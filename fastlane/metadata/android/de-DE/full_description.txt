@@ -12,6 +12,7 @@
 <li><b>Suche</b> nach Kontakten.</li>
 <li>Kontakte ohne Geburtstag in einem einklappbaren Abschnitt, der sich auch ausblenden lässt.</li>
 <li>Material-3-Design mit hellem und dunklem Theme und optionalen Systemfarben.</li>
+<li>Open-Source-Lizenzen der App und aller Bibliotheken in den Einstellungen einsehbar.</li>
 </ul>
 
 <p><b>Datenschutz:</b> Die App liest und schreibt nur dein lokales Adressbuch und sendet keine Daten. Sie hat keine Internet-Berechtigung.</p>

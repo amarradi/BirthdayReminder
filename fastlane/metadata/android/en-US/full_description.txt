@@ -12,6 +12,7 @@
 <li><b>Search</b> contacts by name.</li>
 <li>Contacts without birthday in a collapsible section, which can also be hidden.</li>
 <li>Material 3 design with light and dark theme and optional system colors.</li>
+<li>Open source licenses of the app and all libraries can be viewed in the settings.</li>
 </ul>
 
 <p><b>Privacy:</b> the app only reads and writes your local address book and sends no data anywhere. It has no internet permission.</p>
