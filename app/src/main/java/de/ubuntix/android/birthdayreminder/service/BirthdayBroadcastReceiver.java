@@ -1,5 +1,6 @@
 package de.ubuntix.android.birthdayreminder.service;
 
+import android.Manifest;
 import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -7,6 +8,7 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Resources;
 
 
@@ -64,7 +66,17 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 			return;
 		}
 
-		if (intent.getBooleanExtra(TIMED, false)) {
+		// no address book on this device (rudimentary Android): stop the daily alarm
+		if (!Database.isAddressBookAvailable(context)) {
+			stop(context);
+			return;
+		}
+
+		// permission may have been revoked in the system settings: keep the
+		// alarm, the user can grant it again
+		boolean canReadContacts = ContextCompat.checkSelfPermission(context,
+				Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED;
+		if (intent.getBooleanExtra(TIMED, false) && canReadContacts) {
 			notifyBirthdays(context);
 		}
 

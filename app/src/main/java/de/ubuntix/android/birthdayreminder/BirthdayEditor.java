@@ -8,6 +8,7 @@ import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.format.DateUtils;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -181,7 +182,12 @@ public class BirthdayEditor extends AppCompatActivity {
 				.setMessage(getString(R.string.delete_birthday_message, dateText))
 				.setNegativeButton(R.string.cancel, null)
 				.setPositiveButton(R.string.delete, (dialog, which) -> {
-					this.db.deleteDateOfBirth(dateOfBirth);
+					try {
+						this.db.deleteDateOfBirth(dateOfBirth);
+					} catch (RuntimeException e) {
+						Log.w("BirthdayEditor", "Deleting the birthday failed", e);
+						Toast.makeText(this, R.string.save_failed, Toast.LENGTH_LONG).show();
+					}
 					updateView();
 				})
 				.show();

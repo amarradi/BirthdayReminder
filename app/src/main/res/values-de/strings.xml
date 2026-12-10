@@ -30,6 +30,8 @@
     <string name="permission_message">Birthday Reminder liest die Geburtstage aus deinem Adressbuch. Deine Daten bleiben auf deinem Handy.</string>
     <string name="permission_grant">Zugriff erlauben</string>
     <string name="permission_settings">Einstellungen öffnen</string>
+    <string name="no_address_book_title">Kein Adressbuch auf diesem Gerät</string>
+    <string name="no_address_book_message">Birthday Reminder liest die Geburtstage aus dem Adressbuch des Systems, aber diese Android-Version hat keines. Die Erinnerungen sind ausgeschaltet.</string>
 
     <!-- Editor -->
     <string name="editor_phone">Telefon</string>
@@ -44,6 +46,7 @@
     </plurals>
     <string name="year_unknown">Jahr unbekannt</string>
     <string name="no_contacts_permission">Keine Berechtigung, Kontakte zu ändern</string>
+    <string name="save_failed">Das Adressbuch hat die Änderung nicht übernommen</string>
     <string name="navigate_up">Zurück</string>
 
     <!-- Dialoge -->

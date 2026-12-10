@@ -8,10 +8,12 @@ import java.util.Map;
 
 import android.content.ContentResolver;
 import android.database.Cursor;
+import android.net.Uri;
 import android.provider.ContactsContract.CommonDataKinds.Event;
 import android.provider.ContactsContract.Contacts;
 import android.provider.ContactsContract.Data;
 import android.provider.ContactsContract.RawContacts;
+import android.util.Log;
 import de.ubuntix.android.birthdayreminder.model.Contact;
 import de.ubuntix.android.birthdayreminder.model.DateOfBirth;
 import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
@@ -19,7 +21,9 @@ import de.ubuntix.android.birthdayreminder.util.DatabaseUtils;
 
 public class ContactDataAccess {
 
-	private ContentResolver contentResolver;
+	private static final String TAG = "ContactDataAccess";
+
+	private final ContentResolver contentResolver;
 
 	public ContactDataAccess(ContentResolver contentResolver) {
 		this.contentResolver = contentResolver;
@@ -79,7 +83,7 @@ public class ContactDataAccess {
 		String selection = contactId == null ? null : Contacts._ID + " = ?";
 		String[] selectionArgs = contactId == null ? null : new String[] { String.valueOf(contactId) };
 
-		Cursor cursor = this.contentResolver.query(Contacts.CONTENT_URI, projection, selection, selectionArgs, null);
+		Cursor cursor = query(Contacts.CONTENT_URI, projection, selection, selectionArgs, null);
 
 		return DatabaseUtils.createList(DBContact.class, cursor);
 	}
@@ -90,7 +94,7 @@ public class ContactDataAccess {
 		String selection = contactId == null ? null : RawContacts.CONTACT_ID + " = ?";
 		String[] selectionArgs = contactId == null ? null : new String[] { String.valueOf(contactId) };
 
-		Cursor cursor = this.contentResolver.query(RawContacts.CONTENT_URI, projection, selection, selectionArgs,
+		Cursor cursor = query(RawContacts.CONTENT_URI, projection, selection, selectionArgs,
 				null);
 
 		return DatabaseUtils.createList(DBRawContact.class, cursor);
@@ -105,10 +109,24 @@ public class ContactDataAccess {
 			selectionArgs = new String[] { selectionArgs[0], selectionArgs[1], String.valueOf(contactId) };
 		}
 
-		Cursor cursor = this.contentResolver.query(Data.CONTENT_URI, projection, selection, selectionArgs,
+		Cursor cursor = query(Data.CONTENT_URI, projection, selection, selectionArgs,
 				Data.DATA1);
 
 		return DatabaseUtils.createList(DBData.class, cursor);
+	}
+
+	/**
+	 * A query that never throws: without contacts provider (rudimentary
+	 * Android) or without permission (revoked in the system settings) the
+	 * result is just empty.
+	 */
+	private Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
+		try {
+			return this.contentResolver.query(uri, projection, selection, selectionArgs, sortOrder);
+		} catch (RuntimeException e) {
+			Log.w(TAG, "Query of " + uri + " failed", e);
+			return null;
+		}
 	}
 
 	public static class DBContact {

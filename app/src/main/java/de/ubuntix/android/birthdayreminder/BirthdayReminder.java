@@ -102,6 +102,12 @@ public class BirthdayReminder extends AppCompatActivity {
 
 		this.db = new Database(getContentResolver());
 
+		// without address book there is nothing to remind of and nothing to ask for
+		if (!Database.isAddressBookAvailable(this)) {
+			BirthdayBroadcastReceiver.stop(getApplicationContext());
+			return;
+		}
+
 		// start BirthdayBroadcastReceiver if it is activated
 		if (Preferences.getInstance(this).getActivateService()) {
 			BirthdayBroadcastReceiver.restart(getApplicationContext());
@@ -145,7 +151,9 @@ public class BirthdayReminder extends AppCompatActivity {
 			return;
 		}
 
-		if (isContactsPermissionGranted()) {
+		if (!Database.isAddressBookAvailable(this)) {
+			showMessageState(R.string.no_address_book_title, R.string.no_address_book_message);
+		} else if (isContactsPermissionGranted()) {
 			loadBirthdays();
 		} else {
 			showPermissionState();
@@ -165,12 +173,20 @@ public class BirthdayReminder extends AppCompatActivity {
 		}
 	}
 
-	private void showPermissionState() {
+	/**
+	 * Replaces the list by a centered message, without action button.
+	 */
+	private void showMessageState(int title, int message) {
 		this.progress.setVisibility(View.GONE);
 		this.list.setVisibility(View.GONE);
 		this.emptyState.setVisibility(View.VISIBLE);
-		this.emptyTitle.setText(R.string.permission_title);
-		this.emptyMessage.setText(R.string.permission_message);
+		this.emptyTitle.setText(title);
+		this.emptyMessage.setText(message);
+		this.emptyAction.setVisibility(View.GONE);
+	}
+
+	private void showPermissionState() {
+		showMessageState(R.string.permission_title, R.string.permission_message);
 		this.emptyAction.setVisibility(View.VISIBLE);
 
 		// after "deny" without rationale Android does not show the dialog again
@@ -208,13 +224,11 @@ public class BirthdayReminder extends AppCompatActivity {
 		this.progress.setVisibility(View.GONE);
 		this.adapter.setItems(items);
 
-		boolean empty = items.isEmpty();
-		this.list.setVisibility(empty ? View.GONE : View.VISIBLE);
-		this.emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
-		if (empty) {
-			this.emptyTitle.setText(R.string.empty_title);
-			this.emptyMessage.setText(R.string.empty_message);
-			this.emptyAction.setVisibility(View.GONE);
+		if (items.isEmpty()) {
+			showMessageState(R.string.empty_title, R.string.empty_message);
+		} else {
+			this.list.setVisibility(View.VISIBLE);
+			this.emptyState.setVisibility(View.GONE);
 		}
 	}
 

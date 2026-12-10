@@ -3,9 +3,11 @@ package de.ubuntix.android.birthdayreminder.view;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.Resources;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.DatePicker;
+import android.widget.Toast;
 
 import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -78,10 +80,16 @@ public final class DateOfBirthEditDialog {
 							picker.getDayOfMonth());
 
 					Database db = new Database(context.getContentResolver());
-					if (dateOfBirth == null) {
-						db.createDateOfBirth(rawContact, newDate);
-					} else if (!dateOfBirth.getDate().equals(newDate)) {
-						db.updateDateOfBirth(dateOfBirth, newDate);
+					try {
+						if (dateOfBirth == null) {
+							db.createDateOfBirth(rawContact, newDate);
+						} else if (!dateOfBirth.getDate().equals(newDate)) {
+							db.updateDateOfBirth(dateOfBirth, newDate);
+						}
+					} catch (RuntimeException e) {
+						// address book refused the change (provider gone, read-only account, ...)
+						Log.w("DateOfBirthEditDialog", "Saving the birthday failed", e);
+						Toast.makeText(context, R.string.save_failed, Toast.LENGTH_LONG).show();
 					}
 					onChanged.run();
 				})
