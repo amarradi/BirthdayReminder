@@ -20,11 +20,12 @@ import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import androidx.core.view.ViewCompat;
 import androidx.core.content.res.ResourcesCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.text.DateFormat;
@@ -36,11 +37,13 @@ import de.ubuntix.android.birthdayreminder.database.Database;
 import de.ubuntix.android.birthdayreminder.model.Contact;
 import de.ubuntix.android.birthdayreminder.model.DateOfBirth;
 import de.ubuntix.android.birthdayreminder.model.RawContact;
-import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
 import de.ubuntix.android.birthdayreminder.util.AccountActions;
+import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
 import de.ubuntix.android.birthdayreminder.util.Transitions;
 import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
+import de.ubuntix.android.birthdayreminder.view.ContactPhotoLoader;
 import de.ubuntix.android.birthdayreminder.view.DateOfBirthEditDialog;
+import de.ubuntix.android.birthdayreminder.view.adapter.BirthdayListAdapter;
 
 /**
  * Shows the birthdays of one contact, one card per account (raw contact).
@@ -57,6 +60,7 @@ public class BirthdayEditor extends AppCompatActivity {
 	private Database db;
 	private Contact contact;
 	private ViewGroup accounts;
+	private ContactPhotoLoader photoLoader;
 
 	// action waiting for the WRITE_CONTACTS permission
 	private Runnable pendingWriteAction;
@@ -71,7 +75,7 @@ public class BirthdayEditor extends AppCompatActivity {
 		MaterialToolbar toolbar = findViewById(R.id.toolbar);
 		toolbar.setNavigationOnClickListener(v -> finishAfterTransition());
 		this.accounts = findViewById(R.id.accounts);
-		WindowInsetsHelper.padForSystemBars(this.accounts);
+		WindowInsetsHelper.padForSystemBars(findViewById(R.id.content));
 
 		// check if contact id is valid
 		this.db = new Database(getContentResolver());
@@ -81,7 +85,18 @@ public class BirthdayEditor extends AppCompatActivity {
 			finish();
 			return;
 		}
-		toolbar.setTitle(this.contact.getName());
+		// name and picture at the top instead of in the toolbar
+		setTitle(this.contact.getName());
+		((TextView) findViewById(R.id.name)).setText(this.contact.getName());
+		TextView avatar = findViewById(R.id.avatar);
+		avatar.setText(BirthdayListAdapter.initials(this.contact.getName()));
+		avatar.getBackground().mutate().setTint(
+				MaterialColors.getColor(avatar, com.google.android.material.R.attr.colorPrimaryContainer));
+		avatar.setTextColor(
+				MaterialColors.getColor(avatar, com.google.android.material.R.attr.colorOnPrimaryContainer));
+		this.photoLoader = new ContactPhotoLoader(getContentResolver(),
+				getResources().getDimensionPixelSize(R.dimen.editor_avatar_size));
+		this.photoLoader.bind(findViewById(R.id.avatar_photo), this.contact.getId());
 
 		// pre-load information about all account types
 		for (AuthenticatorDescription authDesc : AccountManager.get(this).getAuthenticatorTypes()) {
@@ -89,6 +104,14 @@ public class BirthdayEditor extends AppCompatActivity {
 		}
 
 		updateView();
+	}
+
+	@Override
+	protected void onDestroy() {
+		if (this.photoLoader != null) {
+			this.photoLoader.shutdown();
+		}
+		super.onDestroy();
 	}
 
 	private void updateView() {

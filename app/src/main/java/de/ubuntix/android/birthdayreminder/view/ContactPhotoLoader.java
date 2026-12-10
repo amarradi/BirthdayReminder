@@ -29,6 +29,7 @@ public class ContactPhotoLoader {
 	private static final int TARGET_SIZE_PX = 192;
 
 	private final ContentResolver contentResolver;
+	private final int targetSizePx;
 	private final ExecutorService executor = Executors.newSingleThreadExecutor();
 	private final Handler mainHandler = new Handler(Looper.getMainLooper());
 	private final LruCache<Integer, Bitmap> photos = new LruCache<Integer, Bitmap>(8 * 1024 * 1024) {
@@ -40,7 +41,12 @@ public class ContactPhotoLoader {
 	private final Set<Integer> withoutPhoto = new HashSet<Integer>();
 
 	public ContactPhotoLoader(ContentResolver contentResolver) {
+		this(contentResolver, TARGET_SIZE_PX);
+	}
+
+	public ContactPhotoLoader(ContentResolver contentResolver, int targetSizePx) {
 		this.contentResolver = contentResolver;
+		this.targetSizePx = targetSizePx;
 	}
 
 	/**
@@ -63,7 +69,7 @@ public class ContactPhotoLoader {
 		}
 
 		this.executor.execute(() -> {
-			Bitmap loaded = loadPhoto(this.contentResolver, contactId, TARGET_SIZE_PX);
+			Bitmap loaded = loadPhoto(this.contentResolver, contactId, this.targetSizePx);
 			this.mainHandler.post(() -> {
 				if (loaded == null) {
 					this.withoutPhoto.add(contactId);
