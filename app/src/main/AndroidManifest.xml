@@ -17,6 +17,11 @@
         <!-- WhatsApp is not matched by the intent above -->
         <package android:name="com.whatsapp" />
         <package android:name="com.whatsapp.w4b" />
+        <!-- the contacts app, to show a contact there -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_CONTACTS" />
+        </intent>
     </queries>
 
     <application

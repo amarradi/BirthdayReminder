@@ -35,6 +35,7 @@ import de.ubuntix.android.birthdayreminder.model.Contact;
 import de.ubuntix.android.birthdayreminder.model.DateOfBirth;
 import de.ubuntix.android.birthdayreminder.model.RawContact;
 import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
+import de.ubuntix.android.birthdayreminder.util.AccountActions;
 import de.ubuntix.android.birthdayreminder.util.Transitions;
 import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
 import de.ubuntix.android.birthdayreminder.view.DateOfBirthEditDialog;
@@ -89,12 +90,35 @@ public class BirthdayEditor extends AppCompatActivity {
 	}
 
 	private void updateView() {
+		// re-read the contact: a birthday may just have been added, changed or deleted
+		Contact reloaded = this.db.getContact(this.contact.getId());
+		if (reloaded != null) {
+			this.contact = reloaded;
+		}
+
 		this.accounts.removeAllViews();
 		LayoutInflater inflater = getLayoutInflater();
+
+		// a contact has one birthday: once it is saved in any account, the other
+		// accounts are only listed (compact), without "add birthday"
+		boolean hasBirthday = false;
+		for (RawContact rawContact : this.contact.getRawContacts()) {
+			hasBirthday |= !rawContact.getDatesOfBirth().isEmpty();
+		}
 
 		for (RawContact rawContact : this.contact.getRawContacts()) {
 			View card = inflater.inflate(R.layout.item_account, this.accounts, false);
 			bindAccount(card, rawContact);
+
+			if (hasBirthday && rawContact.getDatesOfBirth().isEmpty()) {
+				card.findViewById(R.id.divider).setVisibility(View.GONE);
+				card.findViewById(R.id.dates).setVisibility(View.GONE);
+				card.findViewById(R.id.add).setVisibility(View.GONE);
+				View content = card.findViewById(R.id.account_content);
+				content.setPadding(content.getPaddingLeft(), content.getPaddingTop(), content.getPaddingRight(), 0);
+				this.accounts.addView(card);
+				continue;
+			}
 
 			ViewGroup dates = card.findViewById(R.id.dates);
 			if (rawContact.getDatesOfBirth().isEmpty()) {
@@ -104,14 +128,25 @@ public class BirthdayEditor extends AppCompatActivity {
 				dates.addView(createDateRow(inflater, dates, dateOfBirth));
 			}
 
-			card.findViewById(R.id.add).setOnClickListener(v -> withWritePermission(
+			View add = card.findViewById(R.id.add);
+			add.setVisibility(hasBirthday ? View.GONE : View.VISIBLE);
+			add.setOnClickListener(v -> withWritePermission(
 					() -> DateOfBirthEditDialog.show(this, rawContact, null, this::updateView)));
 
 			this.accounts.addView(card);
 		}
 	}
 
+	private String accountPackage(RawContact rawContact) {
+		AuthenticatorDescription authDesc = this.authenticators.get(rawContact.getAccountType());
+		return authDesc != null ? authDesc.packageName : null;
+	}
+
 	private void bindAccount(View card, RawContact rawContact) {
+		// tap: open the chat in the messenger, or the contact in the contacts app
+		card.findViewById(R.id.account_header).setOnClickListener(
+				v -> AccountActions.open(this, this.contact.getId(), rawContact.getId(), accountPackage(rawContact)));
+
 		// local phone contacts have no account; for an unknown account show its name
 		boolean localContact = rawContact.getAccountType() == null;
 		String accountType = localContact || rawContact.getAccountName() == null ? getString(R.string.editor_phone)
