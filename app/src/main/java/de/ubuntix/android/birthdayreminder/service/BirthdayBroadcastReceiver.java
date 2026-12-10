@@ -10,7 +10,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
-
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
@@ -173,9 +176,22 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 
 		// collect all sentences for the notification
 		List<String> notificationTexts = new ArrayList<String>();
+		// expanded: one name per line below a heading per day
+		SpannableStringBuilder expandedText = new SpannableStringBuilder();
 		int countBirthdays = 0;
 		for (Integer days : nextBirthdays.keySet()) {
 			List<String> birthdayList = nextBirthdays.get(days);
+			if (expandedText.length() > 0) {
+				expandedText.append('\n');
+			}
+			int start = expandedText.length();
+			expandedText.append(getDayHeading(res, days));
+			expandedText.setSpan(new StyleSpan(Typeface.BOLD), start, expandedText.length(),
+					Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+			for (String name : birthdayList) {
+				// some systems drop the bold heading: the bullet keeps names apart
+				expandedText.append("\n\u2022 ").append(name);
+			}
 			assert birthdayList != null;
 			String names = StringUtils.join(birthdayList, ", ").toString();
 			notificationTexts.add(getBirthdayText(res, days, names));
@@ -204,8 +220,7 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 					.setCategory(NotificationCompat.CATEGORY_REMINDER)
 					.setPriority(NotificationCompat.PRIORITY_HIGH)
 					.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-					.setStyle(new NotificationCompat.BigTextStyle().bigText(
-							StringUtils.join(notificationTexts, "\n")))
+					.setStyle(new NotificationCompat.BigTextStyle().bigText(expandedText))
 					.setTicker(titleText)
 					.setAutoCancel(prefs.getHideNotificationAfterConfirmation());
 			if (countBirthdays > 1) {
@@ -235,6 +250,17 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 			PendingIntent pendingIntent = PendingIntent.getActivity(context, i + 1, intent,
 					PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
 			builder.addAction(option.icon, context.getString(option.label), pendingIntent);
+		}
+	}
+
+	private String getDayHeading(Resources res, int days) {
+		switch (days) {
+		case 0:
+			return res.getString(R.string.notificationDay_today);
+		case 1:
+			return res.getString(R.string.notificationDay_tomorrow);
+		default:
+			return res.getQuantityString(R.plurals.notificationDay_other, days, days);
 		}
 	}
 

@@ -122,4 +122,10 @@
     <string name="action_voice_call">Voice call</string>
     <string name="action_video_call">Video call</string>
     <string name="account_all_actions">Show calls and more</string>
+    <string name="notificationDay_today">Today</string>
+    <string name="notificationDay_tomorrow">Tomorrow</string>
+    <plurals name="notificationDay_other">
+        <item quantity="one">In %d day</item>
+        <item quantity="other">In %d days</item>
+    </plurals>
 </resources>

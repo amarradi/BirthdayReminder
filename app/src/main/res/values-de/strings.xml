@@ -118,4 +118,10 @@
     <string name="action_voice_call">Sprachanruf</string>
     <string name="action_video_call">Videoanruf</string>
     <string name="account_all_actions">Anrufe und mehr anzeigen</string>
+    <string name="notificationDay_today">Heute</string>
+    <string name="notificationDay_tomorrow">Morgen</string>
+    <plurals name="notificationDay_other">
+        <item quantity="one">In %d Tag</item>
+        <item quantity="other">In %d Tagen</item>
+    </plurals>
 </resources>
