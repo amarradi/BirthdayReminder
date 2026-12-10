@@ -1,4 +1,3 @@
-• New app icon
 • "Birthday today" card with congratulate via call, SMS, WhatsApp or other apps
 • Congratulate right from the notification
 • Recent birthdays: see missed ones and congratulate belatedly
