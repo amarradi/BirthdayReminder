@@ -28,7 +28,7 @@
         android:name=".BirthdayApp"
         android:enableOnBackInvokedCallback="true"
         tools:targetApi="33"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/balloons"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.BirthdayReminder">
