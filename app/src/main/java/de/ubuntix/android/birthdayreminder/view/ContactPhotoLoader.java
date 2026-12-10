@@ -63,7 +63,7 @@ public class ContactPhotoLoader {
 		}
 
 		this.executor.execute(() -> {
-			Bitmap loaded = load(contactId);
+			Bitmap loaded = loadPhoto(this.contentResolver, contactId, TARGET_SIZE_PX);
 			this.mainHandler.post(() -> {
 				if (loaded == null) {
 					this.withoutPhoto.add(contactId);
@@ -85,21 +85,25 @@ public class ContactPhotoLoader {
 		this.executor.shutdownNow();
 	}
 
-	private Bitmap load(int contactId) {
+	/**
+	 * The contact's photo, scaled down to about the given size, or null.
+	 * Blocks: not on the UI thread.
+	 */
+	public static Bitmap loadPhoto(ContentResolver contentResolver, int contactId, int targetSizePx) {
 		Uri contactUri = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId);
 		try {
 			// read the size first, then decode only as large as needed
 			BitmapFactory.Options options = new BitmapFactory.Options();
 			options.inJustDecodeBounds = true;
-			try (InputStream in = open(contactUri)) {
+			try (InputStream in = open(contentResolver, contactUri)) {
 				if (in == null) {
 					return null;
 				}
 				BitmapFactory.decodeStream(in, null, options);
 			}
-			options.inSampleSize = sampleSize(options.outWidth, options.outHeight);
+			options.inSampleSize = sampleSize(options.outWidth, options.outHeight, targetSizePx);
 			options.inJustDecodeBounds = false;
-			try (InputStream in = open(contactUri)) {
+			try (InputStream in = open(contentResolver, contactUri)) {
 				return in == null ? null : BitmapFactory.decodeStream(in, null, options);
 			}
 		} catch (IOException | RuntimeException e) {
@@ -107,13 +111,13 @@ public class ContactPhotoLoader {
 		}
 	}
 
-	private InputStream open(Uri contactUri) {
-		return ContactsContract.Contacts.openContactPhotoInputStream(this.contentResolver, contactUri, true);
+	private static InputStream open(ContentResolver contentResolver, Uri contactUri) {
+		return ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, contactUri, true);
 	}
 
-	static int sampleSize(int width, int height) {
+	static int sampleSize(int width, int height, int targetSizePx) {
 		int sampleSize = 1;
-		while (width / (sampleSize * 2) >= TARGET_SIZE_PX && height / (sampleSize * 2) >= TARGET_SIZE_PX) {
+		while (width / (sampleSize * 2) >= targetSizePx && height / (sampleSize * 2) >= targetSizePx) {
 			sampleSize *= 2;
 		}
 		return sampleSize;

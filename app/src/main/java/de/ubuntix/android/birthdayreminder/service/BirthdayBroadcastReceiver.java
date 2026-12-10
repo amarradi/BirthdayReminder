@@ -38,6 +38,7 @@ import de.ubuntix.android.birthdayreminder.model.Contact;
 import de.ubuntix.android.birthdayreminder.model.DateOfBirth;
 import de.ubuntix.android.birthdayreminder.model.RawContact;
 import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
+import de.ubuntix.android.birthdayreminder.view.NotificationAvatar;
 import de.ubuntix.android.birthdayreminder.util.StringUtils;
 
 public class BirthdayBroadcastReceiver extends BroadcastReceiver {
@@ -141,6 +142,9 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 		// calculate next birthdays
 		SortedMap<Integer, List<String>> nextBirthdays = new TreeMap<Integer, List<String>>();
 		List<Contact> todaysContacts = new ArrayList<Contact>();
+		// who has the next birthday (all contacts of the nearest day)
+		List<Contact> nextContacts = new ArrayList<Contact>();
+		int nextDays = Integer.MAX_VALUE;
 		for (Contact contact : contacts) {
 			Integer timeSpanToNextBirthday = null;
 			DateOfBirth nextDateOfBirth = null;
@@ -170,6 +174,13 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 
 				if (timeSpanToNextBirthday == 0) {
 					todaysContacts.add(contact);
+				}
+				if (timeSpanToNextBirthday < nextDays) {
+					nextDays = timeSpanToNextBirthday;
+					nextContacts.clear();
+				}
+				if (timeSpanToNextBirthday == nextDays) {
+					nextContacts.add(contact);
 				}
 			}
 		}
@@ -225,6 +236,11 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 					.setAutoCancel(prefs.getHideNotificationAfterConfirmation());
 			if (countBirthdays > 1) {
 				builder.setNumber(countBirthdays);
+			}
+
+			// one person has the next birthday: show the photo (or initials)
+			if (nextContacts.size() == 1) {
+				builder.setLargeIcon(NotificationAvatar.create(context, nextContacts.get(0)));
 			}
 
 			// exactly one birthday today: congratulate right from the notification

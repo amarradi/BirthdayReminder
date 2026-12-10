@@ -320,7 +320,7 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 		avatar.setTextColor(MaterialColors.getColor(avatar, colors[1]));
 	}
 
-	static String initials(String name) {
+	public static String initials(String name) {
 		StringBuilder initials = new StringBuilder();
 		if (name != null) {
 			for (String word : name.trim().split("\\s+")) {
