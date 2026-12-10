@@ -20,6 +20,8 @@ import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import androidx.core.view.ViewCompat;
 import androidx.core.content.res.ResourcesCompat;
 
 import com.google.android.material.appbar.MaterialToolbar;
@@ -143,9 +145,16 @@ public class BirthdayEditor extends AppCompatActivity {
 	}
 
 	private void bindAccount(View card, RawContact rawContact) {
-		// tap: open the chat in the messenger, or the contact in the contacts app
-		card.findViewById(R.id.account_header).setOnClickListener(
+		// tap: open the chat in the messenger, or the contact in the contacts app;
+		// long tap: all actions of the messenger (calls too)
+		View header = card.findViewById(R.id.account_header);
+		header.setOnClickListener(
 				v -> AccountActions.open(this, this.contact.getId(), rawContact.getId(), accountPackage(rawContact)));
+		header.setOnLongClickListener(v -> AccountActions.showAll(this,
+				((TextView) card.findViewById(R.id.account_type)).getText(), rawContact.getId(),
+				accountPackage(rawContact)));
+		ViewCompat.replaceAccessibilityAction(header, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_LONG_CLICK,
+				getString(R.string.account_all_actions), null);
 
 		// local phone contacts have no account; for an unknown account show its name
 		boolean localContact = rawContact.getAccountType() == null;

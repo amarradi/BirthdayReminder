@@ -118,4 +118,8 @@
     <string name="version">Version</string>
     <string name="show_unknown">Contacts without birthday</string>
     <string name="show_unknown_summary">Show them at the end of the list</string>
+    <string name="action_message">Message</string>
+    <string name="action_voice_call">Voice call</string>
+    <string name="action_video_call">Video call</string>
+    <string name="account_all_actions">Show calls and more</string>
 </resources>

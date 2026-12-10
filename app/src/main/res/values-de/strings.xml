@@ -114,4 +114,8 @@
     <string name="version">Version</string>
     <string name="show_unknown">Kontakte ohne Geburtstag</string>
     <string name="show_unknown_summary">Am Ende der Liste anzeigen</string>
+    <string name="action_message">Nachricht</string>
+    <string name="action_voice_call">Sprachanruf</string>
+    <string name="action_video_call">Videoanruf</string>
+    <string name="account_all_actions">Anrufe und mehr anzeigen</string>
 </resources>
