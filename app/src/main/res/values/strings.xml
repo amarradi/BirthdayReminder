@@ -116,6 +116,13 @@
     <string name="notification_settings">Notification settings</string>
     <string name="notification_settings_summary">Sound, vibration and more</string>
     <string name="version">Version</string>
+    <string name="licenses">Open source licenses</string>
+    <string name="licenses_summary">Licenses of the app and the libraries it uses</string>
+    <string name="licenses_app">This app</string>
+    <string name="licenses_libraries">Libraries</string>
+    <string name="licenses_entry_summary" translatable="false">%1$s · %2$s</string>
+    <string name="license_apache_2" translatable="false">Apache License 2.0</string>
+    <string name="license_mit">MIT License</string>
     <string name="show_unknown">Contacts without birthday</string>
     <string name="show_unknown_summary">Show them at the end of the list</string>
     <string name="action_message">Message</string>

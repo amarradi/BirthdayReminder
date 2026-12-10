@@ -77,6 +77,14 @@
             app:persistent="false"
             app:selectable="false"
             app:title="@string/version" />
+
+        <Preference
+            app:fragment="de.ubuntix.android.birthdayreminder.LicensesFragment"
+            app:iconSpaceReserved="false"
+            app:key="licenses"
+            app:persistent="false"
+            app:summary="@string/licenses_summary"
+            app:title="@string/licenses" />
     </PreferenceCategory>
 
 </PreferenceScreen>
