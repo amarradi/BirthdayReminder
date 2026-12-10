@@ -46,6 +46,7 @@ import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
 import de.ubuntix.android.birthdayreminder.util.StringUtils;
 import de.ubuntix.android.birthdayreminder.util.Transitions;
 import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
+import de.ubuntix.android.birthdayreminder.view.ContactPhotoLoader;
 import de.ubuntix.android.birthdayreminder.view.adapter.BirthdayListAdapter;
 import de.ubuntix.android.birthdayreminder.view.comparator.BirthContactBirthdayComparator;
 import de.ubuntix.android.birthdayreminder.view.comparator.BirthContactNameComparator;
@@ -84,6 +85,7 @@ public class BirthdayReminder extends AppCompatActivity {
 	private List<BirthContact> unknownBirthdays = new ArrayList<BirthContact>();
 	private Map<Integer, String> phoneNumbers = new HashMap<Integer, String>();
 	private boolean unknownExpanded = false;
+	private ContactPhotoLoader photoLoader;
 	private String query = "";
 
 	@Override
@@ -115,6 +117,7 @@ public class BirthdayReminder extends AppCompatActivity {
 		this.emptyMessage = findViewById(R.id.empty_message);
 		this.emptyAction = findViewById(R.id.empty_action);
 
+		this.photoLoader = new ContactPhotoLoader(getContentResolver());
 		this.adapter = new BirthdayListAdapter(new BirthdayListAdapter.Listener() {
 			@Override
 			public void onContactClick(BirthContact birthContact) {
@@ -132,7 +135,7 @@ public class BirthdayReminder extends AppCompatActivity {
 				BirthdayReminder.this.unknownExpanded = !BirthdayReminder.this.unknownExpanded;
 				showItems();
 			}
-		});
+		}, this.photoLoader);
 		this.list.setLayoutManager(new LinearLayoutManager(this));
 		this.list.setAdapter(this.adapter);
 		WindowInsetsHelper.padForSystemBars(this.list);
@@ -185,6 +188,9 @@ public class BirthdayReminder extends AppCompatActivity {
 	@Override
 	protected void onDestroy() {
 		this.executor.shutdownNow();
+		if (this.photoLoader != null) {
+			this.photoLoader.shutdown();
+		}
 		super.onDestroy();
 	}
 

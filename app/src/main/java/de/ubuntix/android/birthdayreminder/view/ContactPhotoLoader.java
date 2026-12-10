@@ -1,0 +1,121 @@
+package de.ubuntix.android.birthdayreminder.view;
+
+import android.content.ContentResolver;
+import android.content.ContentUris;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.ContactsContract;
+import android.util.LruCache;
+import android.view.View;
+import android.widget.ImageView;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/**
+ * Loads contact photos in the background and keeps them in memory. Contacts
+ * without photo are remembered, too, so they are not asked again.
+ */
+public class ContactPhotoLoader {
+
+	// enough for the avatars (48dp on xxxhdpi = 192px)
+	private static final int TARGET_SIZE_PX = 192;
+
+	private final ContentResolver contentResolver;
+	private final ExecutorService executor = Executors.newSingleThreadExecutor();
+	private final Handler mainHandler = new Handler(Looper.getMainLooper());
+	private final LruCache<Integer, Bitmap> photos = new LruCache<Integer, Bitmap>(8 * 1024 * 1024) {
+		@Override
+		protected int sizeOf(Integer key, Bitmap value) {
+			return value.getByteCount();
+		}
+	};
+	private final Set<Integer> withoutPhoto = new HashSet<Integer>();
+
+	public ContactPhotoLoader(ContentResolver contentResolver) {
+		this.contentResolver = contentResolver;
+	}
+
+	/**
+	 * Shows the contact's photo in the view, or hides the view (and so
+	 * uncovers the initials below) if the contact has none.
+	 */
+	public void bind(ImageView view, int contactId) {
+		view.setTag(contactId);
+		Bitmap photo = this.photos.get(contactId);
+		if (photo != null) {
+			view.setImageBitmap(photo);
+			view.setVisibility(View.VISIBLE);
+			return;
+		}
+
+		view.setImageDrawable(null);
+		view.setVisibility(View.GONE);
+		if (this.withoutPhoto.contains(contactId)) {
+			return;
+		}
+
+		this.executor.execute(() -> {
+			Bitmap loaded = load(contactId);
+			this.mainHandler.post(() -> {
+				if (loaded == null) {
+					this.withoutPhoto.add(contactId);
+				} else {
+					this.photos.put(contactId, loaded);
+				}
+				// the view may show another contact by now
+				if (loaded != null && Integer.valueOf(contactId).equals(view.getTag())) {
+					view.setImageBitmap(loaded);
+					view.setAlpha(0f);
+					view.setVisibility(View.VISIBLE);
+					view.animate().alpha(1f).setDuration(150).start();
+				}
+			});
+		});
+	}
+
+	public void shutdown() {
+		this.executor.shutdownNow();
+	}
+
+	private Bitmap load(int contactId) {
+		Uri contactUri = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId);
+		try {
+			// read the size first, then decode only as large as needed
+			BitmapFactory.Options options = new BitmapFactory.Options();
+			options.inJustDecodeBounds = true;
+			try (InputStream in = open(contactUri)) {
+				if (in == null) {
+					return null;
+				}
+				BitmapFactory.decodeStream(in, null, options);
+			}
+			options.inSampleSize = sampleSize(options.outWidth, options.outHeight);
+			options.inJustDecodeBounds = false;
+			try (InputStream in = open(contactUri)) {
+				return in == null ? null : BitmapFactory.decodeStream(in, null, options);
+			}
+		} catch (IOException | RuntimeException e) {
+			return null;
+		}
+	}
+
+	private InputStream open(Uri contactUri) {
+		return ContactsContract.Contacts.openContactPhotoInputStream(this.contentResolver, contactUri, true);
+	}
+
+	static int sampleSize(int width, int height) {
+		int sampleSize = 1;
+		while (width / (sampleSize * 2) >= TARGET_SIZE_PX && height / (sampleSize * 2) >= TARGET_SIZE_PX) {
+			sampleSize *= 2;
+		}
+		return sampleSize;
+	}
+}

@@ -24,6 +24,7 @@ import java.util.Locale;
 
 import de.ubuntix.android.birthdayreminder.R;
 import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
+import de.ubuntix.android.birthdayreminder.view.ContactPhotoLoader;
 import de.ubuntix.android.birthdayreminder.view.helper.BirthContact;
 
 /**
@@ -96,11 +97,13 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 			com.google.android.material.R.attr.colorOnPrimary };
 
 	private final Listener listener;
+	private final ContactPhotoLoader photoLoader;
 	private List<Item> items = new ArrayList<Item>();
 	private Calendar today = CalendarUtils.todaysCalendar();
 
-	public BirthdayListAdapter(Listener listener) {
+	public BirthdayListAdapter(Listener listener, ContactPhotoLoader photoLoader) {
 		this.listener = listener;
+		this.photoLoader = photoLoader;
 	}
 
 	@SuppressLint("NotifyDataSetChanged") // the whole list is replaced
@@ -216,6 +219,7 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 
 				TextView avatar = entry.findViewById(R.id.avatar);
 				bindAvatar(avatar, name, HIGHLIGHT_AVATAR_COLORS);
+				photoLoader.bind(entry.findViewById(R.id.avatar_photo), birthContact.getContact().getId());
 
 				entry.findViewById(R.id.today_text).setOnClickListener(v -> listener.onContactClick(birthContact));
 				entry.findViewById(R.id.congratulate).setOnClickListener(v -> listener.onCongratulate(birthContact));
@@ -227,6 +231,7 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 	class ContactHolder extends RecyclerView.ViewHolder {
 		final MaterialCardView card;
 		final TextView avatar;
+		final ImageView avatarPhoto;
 		final TextView name;
 		final TextView info;
 		final TextView date;
@@ -236,6 +241,7 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 			super(view);
 			this.card = view.findViewById(R.id.card);
 			this.avatar = view.findViewById(R.id.avatar);
+			this.avatarPhoto = view.findViewById(R.id.avatar_photo);
 			this.name = view.findViewById(R.id.name);
 			this.info = view.findViewById(R.id.info);
 			this.date = view.findViewById(R.id.date);
@@ -290,6 +296,7 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 			}
 
 			bindAvatar(this.avatar, contactName, avatarColors);
+			photoLoader.bind(this.avatarPhoto, birthContact.getContact().getId());
 			this.card.setCardBackgroundColor(MaterialColors.getColor(this.card, cardColor));
 			this.name.setTextColor(MaterialColors.getColor(this.card, textColor));
 			this.info.setTextColor(MaterialColors.getColor(this.card, secondaryTextColor));
