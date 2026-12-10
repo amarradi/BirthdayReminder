@@ -314,6 +314,13 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 		}
 	}
 
+	/**
+	 * Initials on a circle in a color chosen by the name.
+	 */
+	public static void bindAvatar(TextView avatar, String name) {
+		bindAvatar(avatar, name, AVATAR_COLORS[Math.abs(String.valueOf(name).hashCode() % AVATAR_COLORS.length)]);
+	}
+
 	private static void bindAvatar(TextView avatar, String name, int[] colors) {
 		avatar.setText(initials(name));
 		avatar.getBackground().mutate().setTint(MaterialColors.getColor(avatar, colors[0]));

@@ -37,4 +37,24 @@ public class BirthdayFeaturesTest {
 		assertTrue(StringUtils.normalizeForSearch("Özil").contains(StringUtils.normalizeForSearch("oz")));
 		assertEquals("", StringUtils.normalizeForSearch(null));
 	}
+
+	@Test
+	public void lastBirthday() {
+		Calendar today = CalendarUtils.createNewCalendar(2026, 12, 10);
+		// yesterday
+		assertEquals(1, CalendarUtils.daysSinceLastBirthday(today, CalendarUtils.createNewCalendar(1962, 12, 9)));
+		assertEquals(64, CalendarUtils.ageOnLastBirthday(today, CalendarUtils.createNewCalendar(1962, 12, 9)));
+		// today counts as the last birthday
+		assertEquals(0, CalendarUtils.daysSinceLastBirthday(today, CalendarUtils.createNewCalendar(1990, 12, 10)));
+		// tomorrow: the last one was a year ago
+		assertEquals(364, CalendarUtils.daysSinceLastBirthday(today, CalendarUtils.createNewCalendar(1990, 12, 11)));
+		assertEquals(35, CalendarUtils.ageOnLastBirthday(today, CalendarUtils.createNewCalendar(1990, 12, 11)));
+		// over the turn of the year
+		Calendar january = CalendarUtils.createNewCalendar(2027, 1, 2);
+		assertEquals(3, CalendarUtils.daysSinceLastBirthday(january, CalendarUtils.createNewCalendar(1980, 12, 30)));
+		assertEquals(46, CalendarUtils.ageOnLastBirthday(january, CalendarUtils.createNewCalendar(1980, 12, 30)));
+		// without year of birth
+		assertEquals(-1, CalendarUtils.ageOnLastBirthday(today, CalendarUtils.parseCalendar("--12-09")));
+		assertEquals(1, CalendarUtils.daysSinceLastBirthday(today, CalendarUtils.parseCalendar("--12-09")));
+	}
 }

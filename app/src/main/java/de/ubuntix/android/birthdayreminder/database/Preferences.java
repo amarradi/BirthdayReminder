@@ -14,6 +14,7 @@ public class Preferences {
 	public static final String ACTIVATE_SERVICE = "activateService";
 	public static final String DYNAMIC_COLORS = "dynamicColors";
 	public static final String SHOW_UNKNOWN = "showUnknown";
+	public static final String PAST_DAYS = "pastDays";
 
 	public static final int MAX_DAYS_BEFORE_REMINDER = 365;
 	private static final String DEFAULT_DAYS_BEFORE_REMINDER = "3";
@@ -56,6 +57,17 @@ public class Preferences {
 		} catch (NumberFormatException | NullPointerException e) {
 			return null;
 		}
+	}
+
+	/**
+	 * How many days back the "recent birthdays" sheet looks.
+	 */
+	public int getPastDays() {
+		return this.sharedPreferences.getInt(PAST_DAYS, 7);
+	}
+
+	public void setPastDays(int days) {
+		this.sharedPreferences.edit().putInt(PAST_DAYS, days).apply();
 	}
 
 	public boolean getShowUnknown() {

@@ -128,4 +128,25 @@
         <item quantity="one">In %d day</item>
         <item quantity="other">In %d days</item>
     </plurals>
+    <!-- recent birthdays -->
+    <string name="past_birthdays">Recent birthdays</string>
+    <plurals name="past_days_chip">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="past_yesterday">yesterday</string>
+    <plurals name="past_ago">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <plurals name="past_turned">
+        <item quantity="one">turned %d</item>
+        <item quantity="other">turned %d</item>
+    </plurals>
+    <string name="past_info">%1$s · %2$s</string>
+    <plurals name="past_empty">
+        <item quantity="one">No birthdays in the last day</item>
+        <item quantity="other">No birthdays in the last %d days</item>
+    </plurals>
+    <string name="congratulation_message_belated">Happy belated birthday, %s! 🎂</string>
 </resources>

@@ -17,11 +17,18 @@ public final class CongratulateSheet {
 	}
 
 	public static void show(Activity activity, String contactName, String phoneNumber) {
+		show(activity, contactName, phoneNumber, false);
+	}
+
+	/**
+	 * @param belated the birthday is already over
+	 */
+	public static void show(Activity activity, String contactName, String phoneNumber, boolean belated) {
 		List<ActionSheet.Action> actions = new ArrayList<ActionSheet.Action>();
-		for (Congratulation.Option option : Congratulation.options(activity, contactName, phoneNumber)) {
+		for (Congratulation.Option option : Congratulation.options(activity, contactName, phoneNumber, belated)) {
 			actions.add(new ActionSheet.Action(activity.getString(option.label), option.icon, option.intent));
 		}
 		ActionSheet.show(activity, activity.getString(R.string.congratulate_title, contactName),
-				Congratulation.message(activity, contactName), actions);
+				Congratulation.message(activity, contactName, belated), actions);
 	}
 }
