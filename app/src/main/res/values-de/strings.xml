@@ -1,49 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="preferences_name">Birthday Reminder Einstellungen</string>
-
-    <string name="title">%s</string>
-    <string name="knownBirthdays">Bevorstehende Geburtstage</string>
-    <string name="unknownBirthdays">Geburtstage unbekannt</string>
-    <string name="contextMenuTitle">Geburtstag</string>
-    <string name="contextMenu_create">anlegen</string>
-    <string name="contextMenu_edit">bearbeiten</string>
-    <string name="contextMenu_delete">löschen</string>
-    <string name="dialogTitle">Geburtstag</string>
-    <string name="summary_today">wird heute %d Jahre alt</string>
-    <string name="summary_tomorrow">wird morgen %d Jahre alt</string>
-    <string name="summary_other">wird in %1$d Tagen %2$d Jahre alt</string>
+    <!-- Geburtstagsliste -->
+    <string name="unknownBirthdays">Geburtstag unbekannt</string>
+    <plurals name="summary_today">
+        <item quantity="one">wird heute %d Jahr alt</item>
+        <item quantity="other">wird heute %d Jahre alt</item>
+    </plurals>
+    <plurals name="summary_tomorrow">
+        <item quantity="one">wird morgen %d Jahr alt</item>
+        <item quantity="other">wird morgen %d Jahre alt</item>
+    </plurals>
+    <plurals name="summary_other">
+        <item quantity="one">wird in %1$d Tagen %2$d Jahr alt</item>
+        <item quantity="other">wird in %1$d Tagen %2$d Jahre alt</item>
+    </plurals>
     <string name="summary_today_noyear">hat heute Geburtstag</string>
     <string name="summary_tomorrow_noyear">hat morgen Geburtstag</string>
-    <string name="summary_other_noyear">hat in %d Tagen Geburtstag</string>
+    <plurals name="summary_other_noyear">
+        <item quantity="one">hat in %d Tag Geburtstag</item>
+        <item quantity="other">hat in %d Tagen Geburtstag</item>
+    </plurals>
+    <string name="summary_unknown">Kein Geburtstag gespeichert – antippen zum Hinzufügen</string>
+    <string name="badge_today">Heute</string>
+    <string name="badge_tomorrow">Morgen</string>
+    <string name="empty_title">Noch keine Kontakte</string>
+    <string name="empty_message">Hier erscheinen die Geburtstage aus deinem Adressbuch.</string>
+    <string name="permission_title">Zugriff auf Kontakte nötig</string>
+    <string name="permission_message">Birthday Reminder liest die Geburtstage aus deinem Adressbuch. Deine Daten bleiben auf deinem Handy.</string>
+    <string name="permission_grant">Zugriff erlauben</string>
+    <string name="permission_settings">Einstellungen öffnen</string>
+
+    <!-- Editor -->
+    <string name="editor_phone">Telefon</string>
+    <string name="add_date_of_birth">Geburtstag hinzufügen</string>
+    <string name="delete_birthday">Geburtstag löschen</string>
+    <string name="delete_birthday_message">Den Geburtstag am %s löschen?</string>
+    <string name="delete">Löschen</string>
+    <string name="no_birthday_in_account">Kein Geburtstag gespeichert</string>
+    <plurals name="age_years">
+        <item quantity="one">%d Jahr</item>
+        <item quantity="other">%d Jahre</item>
+    </plurals>
+    <string name="year_unknown">Jahr unbekannt</string>
+    <string name="no_contacts_permission">Keine Berechtigung, Kontakte zu ändern</string>
+    <string name="navigate_up">Zurück</string>
+
+    <!-- Dialoge -->
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+
+    <!-- Benachrichtigung -->
     <string name="notificationText_today">heute: %s</string>
     <string name="notificationText_tomorrow">morgen: %s</string>
-    <string name="notificationText_other">in %1$d Tagen: %2$s</string>
-
+    <plurals name="notificationText_other">
+        <item quantity="one">in %1$d Tag: %2$s</item>
+        <item quantity="other">in %1$d Tagen: %2$s</item>
+    </plurals>
     <plurals name="notificationTitle">
         <item quantity="one">%d Geburtstag</item>
         <item quantity="other">%d Geburtstage</item>
     </plurals>
+    <string name="notificationChannelName">Bevorstehende Geburtstage</string>
+    <string name="notificationDescription">Erinnert dich an bevorstehende Geburtstage</string>
 
+    <!-- Einstellungen -->
     <string name="preferences">Einstellungen</string>
-
-    <string name="quit">Birthday Reminder beenden</string>
-    <string name="activate_reminder_service">Benachrichtigung aktivieren</string>
-
-    <string name="ok">OK</string>
-    <string name="cancel">Abbrechen</string>
-    <string name="add_date_of_birth">Geburtstag hinzufügen</string>
-
-    <string name="new_birthday">+</string>
-    <string name="editor_phone">Telefon</string>
-    <string name="no_contacts_permission">Keine Berechtigung zum Lesen und Ändern von Kontakten</string>
-    <string name="daysbefore">Erinnerung wie viel Tage vorher</string>
-    <string name="hideNotification">Benachrichtigung</string>
-    <string name="notificationTime">Zeit der Benachrichtigung</string>
-    <string name="activate_summaryOn">Benachrichtigung ist eingeschaltet</string>
-    <string name="activate_summaryOff">Benachrichtigung ist ausgeschaltet</string>
-    <string name="hideNotification_summaryOff">Die Benachrichtigung wird nicht ausgeblendet</string>
-    <string name="hideNotification_summaryOn">Die Benachrichtigung wird ausgeblendet</string>
-
+    <string name="category_reminder">Erinnerung</string>
+    <string name="category_about">Über die App</string>
+    <string name="category_appearance">Darstellung</string>
+    <string name="dynamic_colors">Systemfarben verwenden</string>
+    <string name="dynamic_colors_summary">Farben passend zu Hintergrundbild und Systemdesign. Aus: das eigene Grün der App.</string>
+    <string name="activate_reminder_service">Geburtstagserinnerungen</string>
+    <string name="activate_summaryOn">Du wirst an bevorstehende Geburtstage erinnert</string>
+    <string name="activate_summaryOff">Erinnerungen sind ausgeschaltet</string>
+    <string name="daysbefore">Vorher erinnern</string>
+    <plurals name="daysbefore_summary">
+        <item quantity="one">%d Tag vor dem Geburtstag</item>
+        <item quantity="other">%d Tage vor dem Geburtstag</item>
+    </plurals>
+    <string name="daysbefore_sameday">Nur am Geburtstag selbst</string>
+    <string name="daysbefore_invalid">Bitte eine Zahl zwischen 0 und 365 eingeben</string>
+    <string name="notificationTime">Uhrzeit der Erinnerung</string>
+    <string name="notificationTime_summary">Täglich um %s</string>
+    <string name="hideNotification">Beim Antippen schließen</string>
+    <string name="hideNotification_summaryOn">Die Erinnerung verschwindet, wenn du sie antippst</string>
+    <string name="hideNotification_summaryOff">Die Erinnerung bleibt, bis du sie wegwischst</string>
+    <string name="notification_settings">Benachrichtigungseinstellungen</string>
+    <string name="notification_settings_summary">Ton, Vibration und mehr</string>
+    <string name="version">Version</string>
 </resources>

@@ -7,9 +7,23 @@
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
+    <!-- package visibility (Android 11+): name and icon of the contact
+         accounts (e.g. WhatsApp, Signal) shown in the editor -->
+    <queries>
+        <intent>
+            <action android:name="android.accounts.AccountAuthenticator" />
+        </intent>
+        <!-- WhatsApp is not matched by the intent above -->
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+    </queries>
+
     <application
+        android:name=".BirthdayApp"
         android:icon="@drawable/balloons"
-        android:label="@string/app_name">
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BirthdayReminder">
         <activity
             android:name=".BirthdayReminder"
             android:exported="true">
@@ -20,10 +34,12 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".BirthdayEditor" />
+            android:name=".BirthdayEditor"
+            android:parentActivityName=".BirthdayReminder" />
         <activity
-            android:name=".PreferenceWindow"
-            android:label="@string/preferences_name"/>
+            android:name=".SettingsActivity"
+            android:label="@string/preferences"
+            android:parentActivityName=".BirthdayReminder" />
 
         <!-- not exported: the system still delivers its own broadcasts, but
              other apps cannot trigger birthday notifications -->

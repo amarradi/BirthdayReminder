@@ -1,8 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3 color scheme (light), generated from the seed color #22AA22.
+     Used when dynamic color (Android 12+) is not available. -->
 <resources>
-    <color name="blue">#0d65c0</color>
-    <color name="black">#000000</color>
-    <color name="grey">#a0a0a0</color>
-    <color name="lightgreen">#22AA22</color>
-    <color name="white">#FFFFFF</color>
+    <color name="md_primary">#006E1C</color>
+    <color name="md_onPrimary">#FFFFFF</color>
+    <color name="md_primaryContainer">#94F990</color>
+    <color name="md_onPrimaryContainer">#002204</color>
+    <color name="md_inversePrimary">#78DC77</color>
+    <color name="md_secondary">#52634F</color>
+    <color name="md_onSecondary">#FFFFFF</color>
+    <color name="md_secondaryContainer">#D5E8CF</color>
+    <color name="md_onSecondaryContainer">#111F0F</color>
+    <color name="md_tertiary">#38656A</color>
+    <color name="md_onTertiary">#FFFFFF</color>
+    <color name="md_tertiaryContainer">#BCEBF0</color>
+    <color name="md_onTertiaryContainer">#002023</color>
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_onError">#FFFFFF</color>
+    <color name="md_errorContainer">#FFDAD6</color>
+    <color name="md_onErrorContainer">#410002</color>
+    <color name="md_background">#FCFDF6</color>
+    <color name="md_onBackground">#1A1C19</color>
+    <color name="md_surface">#FCFDF6</color>
+    <color name="md_onSurface">#1A1C19</color>
+    <color name="md_surfaceVariant">#DEE5D8</color>
+    <color name="md_onSurfaceVariant">#424940</color>
+    <color name="md_outline">#72796F</color>
+    <color name="md_outlineVariant">#C2C9BD</color>
+    <color name="md_inverseSurface">#2F312D</color>
+    <color name="md_inverseOnSurface">#F0F1EB</color>
+    <color name="md_surfaceDim">#DADBD4</color>
+    <color name="md_surfaceBright">#FCFDF6</color>
+    <color name="md_surfaceContainerLowest">#FFFFFF</color>
+    <color name="md_surfaceContainerLow">#F6F7F0</color>
+    <color name="md_surfaceContainer">#F0F1EA</color>
+    <color name="md_surfaceContainerHigh">#EBECE5</color>
+    <color name="md_surfaceContainerHighest">#E5E6DF</color>
 </resources>

@@ -5,10 +5,12 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 
 public class CalendarUtils {
 
-	private static final DateFormat androidDateformat = new SimpleDateFormat("yyyy-MM-dd");
+	// machine format of the address book: never localized (e.g. no Arabic digits)
+	private static final DateFormat androidDateformat = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT);
 
 	private static final long MILLIS_PER_DAY = 1000L * 60 * 60 * 24;
 
@@ -52,12 +54,6 @@ public class CalendarUtils {
 	public static Calendar todaysCalendar() {
 		Calendar now = Calendar.getInstance();
 		return createNewCalendar(now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1, now.get(Calendar.DAY_OF_MONTH));
-	}
-
-	public static Calendar tomorrowsCalendar() {
-		Calendar tomorrow = todaysCalendar();
-		tomorrow.add(Calendar.DAY_OF_MONTH, 1);
-		return tomorrow;
 	}
 
 	public static Calendar parseCalendar(String calendarString) {

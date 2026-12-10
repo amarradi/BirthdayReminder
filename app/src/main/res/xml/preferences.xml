@@ -1,35 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    >
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <CheckBoxPreference
-        android:defaultValue="true"
-        android:key="activateService"
-        android:summaryOff="@string/activate_summaryOff"
-        android:summaryOn="@string/activate_summaryOn"
-        android:title="@string/activate_reminder_service" />
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/category_reminder">
 
-    <de.ubuntix.android.birthdayreminder.view.preference.SummaryEditTextPreference
-        android:defaultValue="3"
-        android:inputType="number"
-        android:key="daysBeforeReminder"
-        android:summary="You will be informed @value days before"
-        android:title="@string/daysbefore" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="activateService"
+            app:summaryOff="@string/activate_summaryOff"
+            app:summaryOn="@string/activate_summaryOn"
+            app:title="@string/activate_reminder_service"
+            app:widgetLayout="@layout/preference_material_switch" />
 
-    <CheckBoxPreference
-        android:defaultValue="false"
-        android:key="hideNotificationAfterConfirmation"
-        android:summaryOff="@string/hideNotification_summaryOff"
-        android:summaryOn="@string/hideNotification_summaryOn"
-        android:title="@string/hideNotification" />
+        <EditTextPreference
+            app:defaultValue="3"
+            app:dependency="activateService"
+            app:iconSpaceReserved="false"
+            app:key="daysBeforeReminder"
+            app:title="@string/daysbefore" />
 
-    <de.ubuntix.android.birthdayreminder.view.preference.TimePickerPreference
-        android:defaultValue="09:00"
-        android:key="updateTime"
-        android:summary="You will be notified at @value o&apos;clock"
-        android:title="@string/notificationTime" />
+        <Preference
+            app:dependency="activateService"
+            app:iconSpaceReserved="false"
+            app:key="updateTime"
+            app:persistent="false"
+            app:title="@string/notificationTime" />
 
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:dependency="activateService"
+            app:iconSpaceReserved="false"
+            app:key="hideNotificationAfterConfirmation"
+            app:summaryOff="@string/hideNotification_summaryOff"
+            app:summaryOn="@string/hideNotification_summaryOn"
+            app:title="@string/hideNotification"
+            app:widgetLayout="@layout/preference_material_switch" />
+
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="notificationSettings"
+            app:persistent="false"
+            app:summary="@string/notification_settings_summary"
+            app:title="@string/notification_settings" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/category_appearance">
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="dynamicColors"
+            app:summary="@string/dynamic_colors_summary"
+            app:title="@string/dynamic_colors"
+            app:widgetLayout="@layout/preference_material_switch" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/category_about">
+
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="version"
+            app:persistent="false"
+            app:selectable="false"
+            app:title="@string/version" />
+    </PreferenceCategory>
 
 </PreferenceScreen>

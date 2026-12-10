@@ -1,6 +1,5 @@
 package de.ubuntix.android.birthdayreminder.util;
 
-import android.app.Activity;
 import android.view.View;
 
 import androidx.core.graphics.Insets;
@@ -8,22 +7,24 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 /**
- * Since targetSdk 35 every activity is drawn edge-to-edge. The framework
- * action bar already keeps clear of the status bar, but the content would
- * slide below the navigation bar (and a display cutout in landscape).
+ * The activities are drawn edge-to-edge. The app bars handle the status bar
+ * (fitsSystemWindows), this helper keeps scrolling content clear of the
+ * navigation bar and display cutouts.
  */
 public final class WindowInsetsHelper {
 
 	private WindowInsetsHelper() {
 	}
 
-	public static void applySystemBarPadding(Activity activity) {
-		View content = activity.findViewById(android.R.id.content);
-		ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
+	public static void padForSystemBars(View view) {
+		final int left = view.getPaddingLeft();
+		final int right = view.getPaddingRight();
+		final int bottom = view.getPaddingBottom();
+
+		ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
 			Insets insets = windowInsets.getInsets(
 					WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-			// top is handled by the action bar
-			view.setPadding(insets.left, 0, insets.right, insets.bottom);
+			v.setPadding(left + insets.left, v.getPaddingTop(), right + insets.right, bottom + insets.bottom);
 			return windowInsets;
 		});
 	}

@@ -1,7 +1,5 @@
 package de.ubuntix.android.birthdayreminder.service;
 
-import static de.ubuntix.android.birthdayreminder.BirthdayReminder.*;
-
 import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -15,7 +13,6 @@ import android.content.res.Resources;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 
-import java.sql.Time;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -26,6 +23,7 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 
 
+import de.ubuntix.android.birthdayreminder.BirthdayApp;
 import de.ubuntix.android.birthdayreminder.BirthdayReminder;
 import de.ubuntix.android.birthdayreminder.R;
 import de.ubuntix.android.birthdayreminder.database.Database;
@@ -84,11 +82,10 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 		PendingIntent pendingIntent = createPendingIntent(context);
 
 		Preferences prefs = Preferences.getInstance(context);
-		Time nextUpdateTime = prefs.getUpdateTime();
 
 		Calendar wakeUpCal = Calendar.getInstance();
-		wakeUpCal.set(Calendar.HOUR_OF_DAY, nextUpdateTime.getHours());
-		wakeUpCal.set(Calendar.MINUTE, nextUpdateTime.getMinutes());
+		wakeUpCal.set(Calendar.HOUR_OF_DAY, prefs.getUpdateHour());
+		wakeUpCal.set(Calendar.MINUTE, prefs.getUpdateMinute());
 		wakeUpCal.set(Calendar.SECOND, wakeUpCal.getActualMinimum(Calendar.SECOND));
 		wakeUpCal.set(Calendar.MILLISECOND, wakeUpCal.getActualMinimum(Calendar.MILLISECOND));
 
@@ -171,20 +168,21 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 			PendingIntent pi = PendingIntent.getActivity(
 					context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
 
-			NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
+			NotificationCompat.Builder builder = new NotificationCompat.Builder(context, BirthdayApp.CHANNEL_ID)
 					.setContentIntent(pi)
-					.setSmallIcon(R.drawable.balloons)
+					.setSmallIcon(R.drawable.ic_notification)
 					.setShowWhen(true)
 					.setWhen(System.currentTimeMillis())
 					.setContentTitle(titleText)
 					.setContentText(notificationTexts.get(0))
-					.setColor(ContextCompat.getColor(context, R.color.blue))
+					.setColor(ContextCompat.getColor(context, R.color.md_primary))
 					.setCategory(NotificationCompat.CATEGORY_REMINDER)
 					.setPriority(NotificationCompat.PRIORITY_HIGH)
 					.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
 					.setStyle(new NotificationCompat.BigTextStyle().bigText(
 							StringUtils.join(notificationTexts, "\n")))
-					.setTicker(titleText);
+					.setTicker(titleText)
+					.setAutoCancel(prefs.getHideNotificationAfterConfirmation());
 			if (countBirthdays > 1) {
 				builder.setNumber(countBirthdays);
 			}
@@ -205,7 +203,7 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 			text = String.format(res.getString(R.string.notificationText_tomorrow), names);
 			break;
 		default:
-			text = String.format(res.getString(R.string.notificationText_other), days, names);
+			text = res.getQuantityString(R.plurals.notificationText_other, days, days, names);
 		}
 		return text;
 	}

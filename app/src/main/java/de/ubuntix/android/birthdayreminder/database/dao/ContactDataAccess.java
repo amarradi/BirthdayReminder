@@ -26,9 +26,21 @@ public class ContactDataAccess {
 	}
 
 	public List<Contact> getAll() {
-		List<DBContact> dbContacts = getDBContactsById();
-		List<DBRawContact> dbRawContacts = getDBRawContactsById();
-		List<DBData> dbDatas = getDBDatasByRawContactId();
+		return load(null);
+	}
+
+	public Contact get(int contactId) {
+		List<Contact> contacts = load(contactId);
+		return contacts.isEmpty() ? null : contacts.get(0);
+	}
+
+	/**
+	 * @param contactId only this contact, or null for all contacts
+	 */
+	private List<Contact> load(Integer contactId) {
+		List<DBContact> dbContacts = getDBContactsById(contactId);
+		List<DBRawContact> dbRawContacts = getDBRawContactsById(contactId);
+		List<DBData> dbDatas = getDBDatasByRawContactId(contactId);
 
 		Map<Integer, ContactImpl> contacts = new LinkedHashMap<Integer, ContactImpl>();
 		for (DBContact dbContact : dbContacts) {
@@ -62,43 +74,39 @@ public class ContactDataAccess {
 		return new ArrayList<Contact>(contacts.values());
 	}
 
-	public Contact get(int contactId) {
-		for (Contact contact : getAll()) {
-			if (contact.getId() == contactId) {
-				return contact;
-			}
-		}
-		return null;
-	}
-
-	private List<DBContact> getDBContactsById() {
+	private List<DBContact> getDBContactsById(Integer contactId) {
 		String[] projection = new String[] { Contacts._ID, Contacts.DISPLAY_NAME };
-		String selection = null;
-		String sortOrder = null;
+		String selection = contactId == null ? null : Contacts._ID + " = ?";
+		String[] selectionArgs = contactId == null ? null : new String[] { String.valueOf(contactId) };
 
-		Cursor cursor = this.contentResolver.query(Contacts.CONTENT_URI, projection, selection, null, sortOrder);
+		Cursor cursor = this.contentResolver.query(Contacts.CONTENT_URI, projection, selection, selectionArgs, null);
 
 		return DatabaseUtils.createList(DBContact.class, cursor);
 	}
 
-	private List<DBRawContact> getDBRawContactsById() {
+	private List<DBRawContact> getDBRawContactsById(Integer contactId) {
 		String[] projection = new String[] { RawContacts._ID, RawContacts.CONTACT_ID, RawContacts.ACCOUNT_TYPE,
 				RawContacts.ACCOUNT_NAME };
-		String selection = null;
-		String sortOrder = null;
+		String selection = contactId == null ? null : RawContacts.CONTACT_ID + " = ?";
+		String[] selectionArgs = contactId == null ? null : new String[] { String.valueOf(contactId) };
 
-		Cursor cursor = this.contentResolver.query(RawContacts.CONTENT_URI, projection, selection, null, sortOrder);
+		Cursor cursor = this.contentResolver.query(RawContacts.CONTENT_URI, projection, selection, selectionArgs,
+				null);
 
 		return DatabaseUtils.createList(DBRawContact.class, cursor);
 	}
 
-	private List<DBData> getDBDatasByRawContactId() {
+	private List<DBData> getDBDatasByRawContactId(Integer contactId) {
 		String[] projection = new String[] { Data._ID, Data.RAW_CONTACT_ID, Data.DATA1 };
-		String selection = String.format("%s == '%s' AND %s == %d", Data.MIMETYPE, Event.CONTENT_ITEM_TYPE, Data.DATA2,
-				Event.TYPE_BIRTHDAY);
-		String sortOrder = Data.DATA1;
+		String selection = Data.MIMETYPE + " = ? AND " + Data.DATA2 + " = ?";
+		String[] selectionArgs = new String[] { Event.CONTENT_ITEM_TYPE, String.valueOf(Event.TYPE_BIRTHDAY) };
+		if (contactId != null) {
+			selection += " AND " + Data.CONTACT_ID + " = ?";
+			selectionArgs = new String[] { selectionArgs[0], selectionArgs[1], String.valueOf(contactId) };
+		}
 
-		Cursor cursor = this.contentResolver.query(Data.CONTENT_URI, projection, selection, null, sortOrder);
+		Cursor cursor = this.contentResolver.query(Data.CONTENT_URI, projection, selection, selectionArgs,
+				Data.DATA1);
 
 		return DatabaseUtils.createList(DBData.class, cursor);
 	}
