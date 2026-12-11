@@ -69,6 +69,12 @@
         <item quantity="other">%d years</item>
     </plurals>
     <string name="year_unknown">Year unknown</string>
+    <string name="date_day">Day</string>
+    <string name="date_month">Month</string>
+    <string name="date_year">Year</string>
+    <string name="date_invalid">This day does not exist</string>
+    <string name="date_in_future">The date is in the future</string>
+    <string name="year_invalid">Enter a year from %1$d to %2$d</string>
     <string name="no_contacts_permission">No permission to change contacts</string>
     <string name="save_failed">The address book did not accept the change</string>
     <string name="navigate_up">Back</string>
@@ -97,7 +103,7 @@
     <string name="category_about">About</string>
     <string name="category_appearance">Appearance</string>
     <string name="dynamic_colors">Use system colors</string>
-    <string name="dynamic_colors_summary">Colors matching your wallpaper and system theme. Off: the app\'s own green.</string>
+    <string name="dynamic_colors_summary">Colors matching your wallpaper and system theme. Off: the app\'s own blue.</string>
     <string name="activate_reminder_service">Birthday reminders</string>
     <string name="activate_summaryOn">You will be reminded of upcoming birthdays</string>
     <string name="activate_summaryOff">Reminders are switched off</string>
@@ -108,6 +114,7 @@
     </plurals>
     <string name="daysbefore_sameday">Only on the birthday itself</string>
     <string name="daysbefore_invalid">Please enter a number between 0 and 365</string>
+    <string name="daysbefore_unit">days</string>
     <string name="notificationTime">Time of the reminder</string>
     <string name="notificationTime_summary">Daily at %s</string>
     <string name="hideNotification">Dismiss on tap</string>

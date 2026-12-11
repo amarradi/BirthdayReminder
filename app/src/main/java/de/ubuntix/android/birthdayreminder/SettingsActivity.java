@@ -6,15 +6,19 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.text.InputType;
+import android.annotation.SuppressLint;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
+import android.view.WindowManager;
 import android.text.format.DateFormat;
 import android.net.Uri;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.preference.EditTextPreference;
@@ -24,6 +28,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.color.DynamicColors;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import com.google.android.material.timepicker.MaterialTimePicker;
 import com.google.android.material.timepicker.TimeFormat;
 
@@ -137,10 +144,6 @@ public class SettingsActivity extends AppCompatActivity
 
 		private void setupDaysBeforeReminder() {
 			EditTextPreference daysBefore = findPreference(Preferences.DAYS_BEFORE_REMINDER);
-			daysBefore.setOnBindEditTextListener(editText -> {
-				editText.setInputType(InputType.TYPE_CLASS_NUMBER);
-				editText.setSelection(editText.getText().length());
-			});
 			daysBefore.setSummaryProvider(preference -> {
 				int days = Preferences.getInstance(requireContext()).getDaysBeforeReminder();
 				if (days == 0) {
@@ -148,12 +151,60 @@ public class SettingsActivity extends AppCompatActivity
 				}
 				return getResources().getQuantityString(R.plurals.daysbefore_summary, days, days);
 			});
-			daysBefore.setOnPreferenceChangeListener((preference, newValue) -> {
-				boolean valid = Preferences.parseDaysBeforeReminder(String.valueOf(newValue)) != null;
-				if (!valid) {
-					Toast.makeText(requireContext(), R.string.daysbefore_invalid, Toast.LENGTH_LONG).show();
+		}
+
+		@Override
+		public void onDisplayPreferenceDialog(@NonNull Preference preference) {
+			// the preference library shows an AppCompat dialog: use Material 3
+			if (Preferences.DAYS_BEFORE_REMINDER.equals(preference.getKey())) {
+				showDaysBeforeDialog((EditTextPreference) preference);
+			} else {
+				super.onDisplayPreferenceDialog(preference);
+			}
+		}
+
+		@SuppressLint("InflateParams") // a dialog has no parent view
+		private void showDaysBeforeDialog(EditTextPreference preference) {
+			View view = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_days_before, null);
+			TextInputLayout layout = view.findViewById(R.id.days_layout);
+			TextInputEditText input = view.findViewById(R.id.days);
+			input.setText(String.valueOf(Preferences.getInstance(requireContext()).getDaysBeforeReminder()));
+			input.setSelection(input.length());
+			input.addTextChangedListener(new TextWatcher() {
+				@Override
+				public void beforeTextChanged(CharSequence text, int start, int count, int after) {
 				}
-				return valid;
+
+				@Override
+				public void onTextChanged(CharSequence text, int start, int before, int count) {
+					layout.setError(null);
+				}
+
+				@Override
+				public void afterTextChanged(Editable text) {
+				}
+			});
+
+			AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
+					.setTitle(preference.getTitle())
+					.setView(view)
+					.setNegativeButton(R.string.cancel, null)
+					// the click listener is set below: the dialog must stay open on errors
+					.setPositiveButton(R.string.ok, null)
+					.create();
+			dialog.setOnShowListener(d -> {
+				input.requestFocus();
+				dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+			});
+			dialog.show();
+			dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+				Integer days = Preferences.parseDaysBeforeReminder(String.valueOf(input.getText()));
+				if (days == null) {
+					layout.setError(getString(R.string.daysbefore_invalid));
+					return;
+				}
+				preference.setText(String.valueOf(days));
+				dialog.dismiss();
 			});
 		}
 

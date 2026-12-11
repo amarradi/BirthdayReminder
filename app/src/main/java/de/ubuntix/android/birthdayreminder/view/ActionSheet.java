@@ -9,7 +9,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
@@ -20,6 +19,7 @@ import com.google.android.material.color.MaterialColors;
 import java.util.List;
 
 import de.ubuntix.android.birthdayreminder.R;
+import de.ubuntix.android.birthdayreminder.util.Messages;
 
 /**
  * Bottom sheet with a title, an optional message and a list of actions.
@@ -65,7 +65,7 @@ public final class ActionSheet {
 				try {
 					activity.startActivity(action.intent);
 				} catch (ActivityNotFoundException | SecurityException e) {
-					Toast.makeText(activity, R.string.no_app_found, Toast.LENGTH_LONG).show();
+					Messages.show(activity, R.string.no_app_found);
 				}
 			});
 			rows.addView(row);
