@@ -74,11 +74,11 @@
     <string name="cancel">Abbrechen</string>
 
     <!-- Benachrichtigung -->
-    <string name="notificationText_today">heute: %s</string>
-    <string name="notificationText_tomorrow">morgen: %s</string>
+    <string name="notificationText_today">Heute: %s</string>
+    <string name="notificationText_tomorrow">Morgen: %s</string>
     <plurals name="notificationText_other">
-        <item quantity="one">in %1$d Tag: %2$s</item>
-        <item quantity="other">in %1$d Tagen: %2$s</item>
+        <item quantity="one">In %1$d Tag: %2$s</item>
+        <item quantity="other">In %1$d Tagen: %2$s</item>
     </plurals>
     <plurals name="notificationTitle">
         <item quantity="one">%d Geburtstag</item>
@@ -86,6 +86,8 @@
     </plurals>
     <string name="notificationChannelName">Bevorstehende Geburtstage</string>
     <string name="notificationDescription">Erinnert dich an bevorstehende Geburtstage</string>
+    <string name="notificationChannelToday">Geburtstag heute</string>
+    <string name="notificationDescriptionToday">Eine Benachrichtigung für jeden Geburtstag heute, mit Buttons zum Gratulieren</string>
 
     <!-- Einstellungen -->
     <string name="preferences">Einstellungen</string>
@@ -97,6 +99,10 @@
     <string name="activate_reminder_service">Geburtstagserinnerungen</string>
     <string name="activate_summaryOn">Du wirst an bevorstehende Geburtstage erinnert</string>
     <string name="activate_summaryOff">Erinnerungen sind ausgeschaltet</string>
+    <string name="notifyToday">Geburtstag heute</string>
+    <string name="notifyToday_summary">Eine eigene Benachrichtigung für jedes Geburtstagskind, mit Buttons zum Gratulieren</string>
+    <string name="notifyUpcoming">Bevorstehende Geburtstage</string>
+    <string name="notifyUpcoming_summary">Eine Benachrichtigung für die Geburtstage der nächsten Tage</string>
     <string name="daysbefore">Vorher erinnern</string>
     <plurals name="daysbefore_summary">
         <item quantity="one">%d Tag vor dem Geburtstag</item>
@@ -123,12 +129,6 @@
     <string name="action_voice_call">Sprachanruf</string>
     <string name="action_video_call">Videoanruf</string>
     <string name="account_all_actions">Anrufe und mehr anzeigen</string>
-    <string name="notificationDay_today">Heute</string>
-    <string name="notificationDay_tomorrow">Morgen</string>
-    <plurals name="notificationDay_other">
-        <item quantity="one">In %d Tag</item>
-        <item quantity="other">In %d Tagen</item>
-    </plurals>
     <!-- vergangene Geburtstage -->
     <string name="past_birthdays">Vergangene Geburtstage</string>
     <plurals name="past_days_chip">

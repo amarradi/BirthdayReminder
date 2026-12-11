@@ -5,6 +5,8 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.os.Build;
 
+import java.util.Arrays;
+
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.color.DynamicColorsOptions;
 
@@ -18,6 +20,13 @@ public class BirthdayApp extends Application {
 	 * BirthdayReminder.class.getName().
 	 */
 	public static final String CHANNEL_ID = "de.ubuntix.android.birthdayreminder.BirthdayReminder";
+
+	/**
+	 * Channel for the notification of each birthday today, so that sound and
+	 * importance can be set apart from the upcoming birthdays. Must never
+	 * change either.
+	 */
+	public static final String CHANNEL_TODAY_ID = "birthdayToday";
 
 	@Override
 	public void onCreate() {
@@ -36,11 +45,15 @@ public class BirthdayApp extends Application {
 			return;
 		}
 
-		NotificationChannel channel = new NotificationChannel(CHANNEL_ID,
-				getString(R.string.notificationChannelName), NotificationManager.IMPORTANCE_HIGH);
-		channel.setDescription(getString(R.string.notificationDescription));
+		NotificationChannel today = new NotificationChannel(CHANNEL_TODAY_ID,
+				getString(R.string.notificationChannelToday), NotificationManager.IMPORTANCE_HIGH);
+		today.setDescription(getString(R.string.notificationDescriptionToday));
 
-		// also updates name and description of an existing channel (e.g. new language)
-		getSystemService(NotificationManager.class).createNotificationChannel(channel);
+		NotificationChannel upcoming = new NotificationChannel(CHANNEL_ID,
+				getString(R.string.notificationChannelName), NotificationManager.IMPORTANCE_HIGH);
+		upcoming.setDescription(getString(R.string.notificationDescription));
+
+		// also updates name and description of existing channels (e.g. new language)
+		getSystemService(NotificationManager.class).createNotificationChannels(Arrays.asList(today, upcoming));
 	}
 }

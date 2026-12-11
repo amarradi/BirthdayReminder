@@ -5,7 +5,7 @@
 <li><b>Today first:</b> today's birthdays get their own card at the top.</li>
 <li><b>Congratulate in one tap:</b> call, send an SMS, write on WhatsApp or share with any other app, with a prepared message.</li>
 <li><b>Missed a birthday?</b> "Recent birthdays" shows the birthdays of the last 3, 7, 14 or 30 days, so you can still congratulate belatedly.</li>
-<li><b>Daily reminder:</b> a notification at the time you choose lists the birthdays of the next days. If one person has their birthday today, congratulate right from the notification.</li>
+<li><b>Daily reminders:</b> every person with a birthday today gets a notification of their own, with buttons to congratulate. A second notification lists the birthdays of the next days. Each at a time of your choice, e.g. birthdays in the morning, the upcoming ones in the evening.</li>
 <li><b>Round birthdays</b> (18th, 30th, 40th, …) are highlighted.</li>
 <li><b>Edit birthdays</b> (also without a year) directly in your address book, for every account of a contact.</li>
 <li><b>Open messengers:</b> tap a messenger account (WhatsApp, Signal, Threema, Telegram, …) to open the chat, long tap for calls.</li>

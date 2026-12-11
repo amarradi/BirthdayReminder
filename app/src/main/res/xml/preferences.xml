@@ -14,19 +14,44 @@
             app:title="@string/activate_reminder_service"
             app:widgetLayout="@layout/preference_material_switch" />
 
-        <EditTextPreference
-            app:defaultValue="3"
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
             app:dependency="activateService"
             app:iconSpaceReserved="false"
-            app:key="daysBeforeReminder"
-            app:title="@string/daysbefore" />
+            app:key="notifyToday"
+            app:summary="@string/notifyToday_summary"
+            app:title="@string/notifyToday"
+            app:widgetLayout="@layout/preference_material_switch" />
 
         <Preference
-            app:dependency="activateService"
+            app:dependency="notifyToday"
             app:iconSpaceReserved="false"
             app:key="updateTime"
             app:persistent="false"
             app:title="@string/notificationTime" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:dependency="activateService"
+            app:iconSpaceReserved="false"
+            app:key="notifyUpcoming"
+            app:summary="@string/notifyUpcoming_summary"
+            app:title="@string/notifyUpcoming"
+            app:widgetLayout="@layout/preference_material_switch" />
+
+        <Preference
+            app:dependency="notifyUpcoming"
+            app:iconSpaceReserved="false"
+            app:key="upcomingTime"
+            app:persistent="false"
+            app:title="@string/notificationTime" />
+
+        <EditTextPreference
+            app:defaultValue="3"
+            app:dependency="notifyUpcoming"
+            app:iconSpaceReserved="false"
+            app:key="daysBeforeReminder"
+            app:title="@string/daysbefore" />
 
         <SwitchPreferenceCompat
             app:defaultValue="false"
