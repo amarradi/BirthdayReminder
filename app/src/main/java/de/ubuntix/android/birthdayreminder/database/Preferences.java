@@ -27,7 +27,7 @@ public class Preferences {
 	public static final int MAX_DAYS_BEFORE_REMINDER = 365;
 	private static final String DEFAULT_DAYS_BEFORE_REMINDER = "3";
 	private static final String DEFAULT_UPDATE_TIME = "09:00";
-	private static final String DEFAULT_UPCOMING_TIME = "19:00";
+	private static final String DEFAULT_UPCOMING_TIME = "20:00";
 
 	// singleton
 	private static Preferences instance = null;
