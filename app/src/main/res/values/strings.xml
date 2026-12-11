@@ -90,6 +90,8 @@
     </plurals>
     <string name="notificationChannelName">Upcoming birthdays</string>
     <string name="notificationDescription">Reminds you of upcoming birthdays</string>
+    <string name="notificationChannelToday">Birthday today</string>
+    <string name="notificationDescriptionToday">One notification for each birthday today, with buttons to congratulate</string>
 
     <!-- settings -->
     <string name="preferences">Settings</string>
@@ -101,6 +103,10 @@
     <string name="activate_reminder_service">Birthday reminders</string>
     <string name="activate_summaryOn">You will be reminded of upcoming birthdays</string>
     <string name="activate_summaryOff">Reminders are switched off</string>
+    <string name="notifyToday">Birthday today</string>
+    <string name="notifyToday_summary">A notification of its own for each birthday, with buttons to congratulate</string>
+    <string name="notifyUpcoming">Upcoming birthdays</string>
+    <string name="notifyUpcoming_summary">One notification for the birthdays of the next days</string>
     <string name="daysbefore">Remind in advance</string>
     <plurals name="daysbefore_summary">
         <item quantity="one">%d day before the birthday</item>

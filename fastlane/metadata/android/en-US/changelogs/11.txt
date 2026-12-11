@@ -1,10 +1,10 @@
 • "Birthday today" card with congratulate via call, SMS, WhatsApp or other apps
-• Congratulate right from the notification
+• A notification per birthday with congratulate buttons
+• Upcoming birthdays at a time of their own
 • Recent birthdays: see missed ones and congratulate belatedly
 • Round birthdays highlighted
 • Search
-• Contact photos in list, editor and notification
-• Notification lists one name per line
+• Contact photos; one name per line in the notification
 • Editor: tap a messenger account to open the chat, long tap for calls
 • Contacts without birthday collapsible
 • Smoother animations

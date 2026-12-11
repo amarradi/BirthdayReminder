@@ -86,6 +86,8 @@
     </plurals>
     <string name="notificationChannelName">Bevorstehende Geburtstage</string>
     <string name="notificationDescription">Erinnert dich an bevorstehende Geburtstage</string>
+    <string name="notificationChannelToday">Geburtstag heute</string>
+    <string name="notificationDescriptionToday">Eine Benachrichtigung für jeden Geburtstag heute, mit Buttons zum Gratulieren</string>
 
     <!-- Einstellungen -->
     <string name="preferences">Einstellungen</string>
@@ -97,6 +99,10 @@
     <string name="activate_reminder_service">Geburtstagserinnerungen</string>
     <string name="activate_summaryOn">Du wirst an bevorstehende Geburtstage erinnert</string>
     <string name="activate_summaryOff">Erinnerungen sind ausgeschaltet</string>
+    <string name="notifyToday">Geburtstag heute</string>
+    <string name="notifyToday_summary">Eine eigene Benachrichtigung für jedes Geburtstagskind, mit Buttons zum Gratulieren</string>
+    <string name="notifyUpcoming">Bevorstehende Geburtstage</string>
+    <string name="notifyUpcoming_summary">Eine Benachrichtigung für die Geburtstage der nächsten Tage</string>
     <string name="daysbefore">Vorher erinnern</string>
     <plurals name="daysbefore_summary">
         <item quantity="one">%d Tag vor dem Geburtstag</item>
