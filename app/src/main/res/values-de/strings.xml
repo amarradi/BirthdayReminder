@@ -65,6 +65,12 @@
         <item quantity="other">%d Jahre</item>
     </plurals>
     <string name="year_unknown">Jahr unbekannt</string>
+    <string name="date_day">Tag</string>
+    <string name="date_month">Monat</string>
+    <string name="date_year">Jahr</string>
+    <string name="date_invalid">Diesen Tag gibt es nicht</string>
+    <string name="date_in_future">Das Datum liegt in der Zukunft</string>
+    <string name="year_invalid">Gib ein Jahr von %1$d bis %2$d ein</string>
     <string name="no_contacts_permission">Keine Berechtigung, Kontakte zu ändern</string>
     <string name="save_failed">Das Adressbuch hat die Änderung nicht übernommen</string>
     <string name="navigate_up">Zurück</string>
@@ -93,7 +99,7 @@
     <string name="category_about">Über die App</string>
     <string name="category_appearance">Darstellung</string>
     <string name="dynamic_colors">Systemfarben verwenden</string>
-    <string name="dynamic_colors_summary">Farben passend zu Hintergrundbild und Systemdesign. Aus: das eigene Grün der App.</string>
+    <string name="dynamic_colors_summary">Farben passend zu Hintergrundbild und Systemdesign. Aus: das eigene Blau der App.</string>
     <string name="activate_reminder_service">Geburtstagserinnerungen</string>
     <string name="activate_summaryOn">Du wirst an bevorstehende Geburtstage erinnert</string>
     <string name="activate_summaryOff">Erinnerungen sind ausgeschaltet</string>
@@ -104,6 +110,7 @@
     </plurals>
     <string name="daysbefore_sameday">Nur am Geburtstag selbst</string>
     <string name="daysbefore_invalid">Bitte eine Zahl zwischen 0 und 365 eingeben</string>
+    <string name="daysbefore_unit">Tage</string>
     <string name="notificationTime">Uhrzeit der Erinnerung</string>
     <string name="notificationTime_summary">Täglich um %s</string>
     <string name="hideNotification">Beim Antippen schließen</string>
