@@ -4,7 +4,7 @@
 • Recent birthdays: see missed ones and congratulate belatedly
 • Round birthdays highlighted
 • Search
-• Contact photos; one name per line in the notification
+• Contact photos in list, editor and notification
 • Editor: tap a messenger account to open the chat, long tap for calls
 • Contacts without birthday collapsible
 • Smoother animations

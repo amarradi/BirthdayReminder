@@ -4,7 +4,7 @@
 • Vergangene Geburtstage ansehen und nachträglich gratulieren
 • Runde Geburtstage hervorgehoben
 • Suche
-• Kontaktfotos; ein Name pro Zeile in der Benachrichtigung
+• Kontaktfotos in Liste, Editor und Benachrichtigung
 • Editor: Tipp auf ein Messenger-Konto öffnet den Chat, langer Tipp bietet Anrufe
 • Kontakte ohne Geburtstag einklappbar
 • Flüssigere Animationen

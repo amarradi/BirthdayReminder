@@ -78,11 +78,11 @@
     <string name="cancel">Cancel</string>
 
     <!-- notification -->
-    <string name="notificationText_today">today: %s</string>
-    <string name="notificationText_tomorrow">tomorrow: %s</string>
+    <string name="notificationText_today">Today: %s</string>
+    <string name="notificationText_tomorrow">Tomorrow: %s</string>
     <plurals name="notificationText_other">
-        <item quantity="one">in %1$d day: %2$s</item>
-        <item quantity="other">in %1$d days: %2$s</item>
+        <item quantity="one">In %1$d day: %2$s</item>
+        <item quantity="other">In %1$d days: %2$s</item>
     </plurals>
     <plurals name="notificationTitle">
         <item quantity="one">%d Birthday</item>
@@ -135,12 +135,6 @@
     <string name="action_voice_call">Voice call</string>
     <string name="action_video_call">Video call</string>
     <string name="account_all_actions">Show calls and more</string>
-    <string name="notificationDay_today">Today</string>
-    <string name="notificationDay_tomorrow">Tomorrow</string>
-    <plurals name="notificationDay_other">
-        <item quantity="one">In %d day</item>
-        <item quantity="other">In %d days</item>
-    </plurals>
     <!-- recent birthdays -->
     <string name="past_birthdays">Recent birthdays</string>
     <plurals name="past_days_chip">

@@ -24,9 +24,12 @@ from your address book, so you never miss one again.
   the birthdays of the last 3, 7, 14 or 30 days (your choice is remembered),
   so you can still send a belated congratulation like
   *"Happy belated birthday, Emma! 🎂"*.
-- **Daily reminder:** a notification at the time you choose lists all
-  birthdays of the next days, one name per line. If exactly one person has
-  their birthday today, you can congratulate right from the notification.
+- **Daily reminders:** every person with a birthday today gets a
+  notification of their own, with buttons to congratulate right away. A
+  second notification lists the birthdays of the next days, one line per day
+  with the names separated by commas. Each has its own switch and time, e.g.
+  birthdays in the morning and the upcoming ones in the evening. A reminder
+  missed while the phone was asleep is shown when you open the app.
 - **Round birthdays highlighted:** 18th, 30th, 40th, … are marked in the list
   and in the notification.
 - **Edit birthdays:** add, change or delete birthdays (also without a year)
