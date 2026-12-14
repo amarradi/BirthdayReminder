@@ -10,7 +10,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
-import android.graphics.BitmapFactory;
 import android.service.notification.StatusBarNotification;
 
 import androidx.core.app.NotificationCompat;
@@ -317,12 +316,10 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 					.setStyle(new NotificationCompat.BigTextStyle().bigText(StringUtils.join(notificationTexts, "\n")))
 					.setTicker(titleText)
 					.setAutoCancel(prefs.getHideNotificationAfterConfirmation());
+			// no large icon: photos and initials belong to the birthdays today
 			if (countBirthdays > 1) {
 				builder.setNumber(countBirthdays);
 			}
-
-			// photos and initials only for birthdays today: upcoming ones show the app's logo
-			builder.setLargeIcon(BitmapFactory.decodeResource(res, R.drawable.balloons));
 
 			Notification notification = builder.build();
 			notificationManager.notify(UPCOMING_NOTIFICATION_ID, notification);
