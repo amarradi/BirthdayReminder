@@ -226,9 +226,6 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 		// birthdays today get a notification of their own
 		List<Contact> todaysContacts = new ArrayList<Contact>();
 		List<Integer> todaysAges = new ArrayList<Integer>();
-		// who has the next upcoming birthday (all contacts of the nearest day after today)
-		List<Contact> nextContacts = new ArrayList<Contact>();
-		int nextDays = Integer.MAX_VALUE;
 		for (Contact contact : contacts) {
 			Integer timeSpanToNextBirthday = null;
 			DateOfBirth nextDateOfBirth = null;
@@ -264,14 +261,6 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 				String name = contact.getName();
 				infoNames.add(CalendarUtils.isRoundBirthday(age) ? res.getString(R.string.notification_round, name, age)
 						: name);
-
-				if (timeSpanToNextBirthday < nextDays) {
-					nextDays = timeSpanToNextBirthday;
-					nextContacts.clear();
-				}
-				if (timeSpanToNextBirthday == nextDays) {
-					nextContacts.add(contact);
-				}
 			}
 		}
 
@@ -327,13 +316,9 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 					.setStyle(new NotificationCompat.BigTextStyle().bigText(StringUtils.join(notificationTexts, "\n")))
 					.setTicker(titleText)
 					.setAutoCancel(prefs.getHideNotificationAfterConfirmation());
+			// no large icon: photos and initials belong to the birthdays today
 			if (countBirthdays > 1) {
 				builder.setNumber(countBirthdays);
-			}
-
-			// one person has the next birthday: show the photo (or initials)
-			if (nextContacts.size() == 1) {
-				builder.setLargeIcon(NotificationAvatar.create(context, nextContacts.get(0)));
 			}
 
 			Notification notification = builder.build();
