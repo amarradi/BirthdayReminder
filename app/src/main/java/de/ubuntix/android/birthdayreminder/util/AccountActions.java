@@ -10,7 +10,6 @@ import android.net.Uri;
 import android.provider.ContactsContract;
 import android.text.TextUtils;
 import android.util.Log;
-import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -63,7 +62,7 @@ public final class AccountActions {
 		try {
 			activity.startActivity(view);
 		} catch (ActivityNotFoundException e) {
-			Toast.makeText(activity, R.string.no_app_found, Toast.LENGTH_SHORT).show();
+			Messages.show(activity, R.string.no_app_found);
 		}
 	}
 

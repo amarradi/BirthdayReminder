@@ -14,7 +14,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -39,6 +38,7 @@ import de.ubuntix.android.birthdayreminder.model.DateOfBirth;
 import de.ubuntix.android.birthdayreminder.model.RawContact;
 import de.ubuntix.android.birthdayreminder.util.AccountActions;
 import de.ubuntix.android.birthdayreminder.util.CalendarUtils;
+import de.ubuntix.android.birthdayreminder.util.Messages;
 import de.ubuntix.android.birthdayreminder.util.Transitions;
 import de.ubuntix.android.birthdayreminder.util.WindowInsetsHelper;
 import de.ubuntix.android.birthdayreminder.view.ContactPhotoLoader;
@@ -255,7 +255,7 @@ public class BirthdayEditor extends AppCompatActivity {
 						this.db.deleteDateOfBirth(dateOfBirth);
 					} catch (RuntimeException e) {
 						Log.w("BirthdayEditor", "Deleting the birthday failed", e);
-						Toast.makeText(this, R.string.save_failed, Toast.LENGTH_LONG).show();
+						Messages.show(this, R.string.save_failed);
 					}
 					updateView();
 				})
@@ -306,7 +306,7 @@ public class BirthdayEditor extends AppCompatActivity {
 					action.run();
 				}
 			} else {
-				Toast.makeText(this, R.string.no_contacts_permission, Toast.LENGTH_LONG).show();
+				Messages.show(this, R.string.no_contacts_permission);
 			}
 		}
 	}
