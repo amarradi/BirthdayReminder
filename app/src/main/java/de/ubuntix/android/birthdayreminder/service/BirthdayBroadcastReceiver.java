@@ -30,6 +30,7 @@ import de.ubuntix.android.birthdayreminder.BirthdayApp;
 import de.ubuntix.android.birthdayreminder.BirthdayReminder;
 import de.ubuntix.android.birthdayreminder.R;
 import de.ubuntix.android.birthdayreminder.congratulate.Congratulation;
+import de.ubuntix.android.birthdayreminder.congratulate.PhoneNumber;
 import de.ubuntix.android.birthdayreminder.database.Database;
 import de.ubuntix.android.birthdayreminder.database.Preferences;
 import de.ubuntix.android.birthdayreminder.model.Contact;
@@ -385,8 +386,15 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 				.setTicker(res.getString(R.string.congratulate_title, name))
 				.setAutoCancel(prefs.getHideNotificationAfterConfirmation());
 
-		String phoneNumber = Congratulation.findPhoneNumber(context.getContentResolver(), contact.getId());
-		List<Congratulation.Option> options = Congratulation.options(context, name, phoneNumber);
+		List<PhoneNumber> numbers = Congratulation.findPhoneNumbers(context.getContentResolver(), contact.getId());
+		List<Congratulation.Option> options = new ArrayList<Congratulation.Option>();
+		// the best number of each way: all numbers only fit in the app's sheet
+		Set<Integer> channels = new HashSet<Integer>();
+		for (Congratulation.Option option : Congratulation.options(context, name, numbers)) {
+			if (channels.add(option.channel)) {
+				options.add(option);
+			}
+		}
 		for (int i = 0; i < options.size() && i < MAX_NOTIFICATION_ACTIONS; i++) {
 			Congratulation.Option option = options.get(i);
 			Intent actionIntent = new Intent(option.intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

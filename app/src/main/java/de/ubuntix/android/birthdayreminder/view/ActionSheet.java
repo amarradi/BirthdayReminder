@@ -5,6 +5,10 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,11 +32,18 @@ public final class ActionSheet {
 
 	public static class Action {
 		public final CharSequence label;
+		/** a second, smaller line, or null */
+		public final CharSequence detail;
 		public final int icon;
 		public final Intent intent;
 
 		public Action(CharSequence label, int icon, Intent intent) {
+			this(label, null, icon, intent);
+		}
+
+		public Action(CharSequence label, CharSequence detail, int icon, Intent intent) {
 			this.label = label;
+			this.detail = detail;
 			this.icon = icon;
 			this.intent = intent;
 		}
@@ -56,7 +67,7 @@ public final class ActionSheet {
 		int iconColor = MaterialColors.getColor(rows, com.google.android.material.R.attr.colorOnSurfaceVariant);
 		for (Action action : actions) {
 			TextView row = (TextView) inflater.inflate(R.layout.item_action, rows, false);
-			row.setText(action.label);
+			row.setText(text(row, action));
 			Drawable icon = DrawableCompat.wrap(ContextCompat.getDrawable(activity, action.icon)).mutate();
 			DrawableCompat.setTint(icon, iconColor);
 			row.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null);
@@ -73,5 +84,18 @@ public final class ActionSheet {
 
 		dialog.setContentView(view);
 		dialog.show();
+	}
+
+	private static CharSequence text(TextView row, Action action) {
+		if (action.detail == null) {
+			return action.label;
+		}
+		SpannableStringBuilder text = new SpannableStringBuilder(action.label).append('\n');
+		int start = text.length();
+		text.append(action.detail);
+		int color = MaterialColors.getColor(row, com.google.android.material.R.attr.colorOnSurfaceVariant);
+		text.setSpan(new RelativeSizeSpan(0.85f), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+		text.setSpan(new ForegroundColorSpan(color), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+		return text;
 	}
 }
