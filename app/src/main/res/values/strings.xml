@@ -46,6 +46,9 @@
     <string name="action_sms">SMS</string>
     <string name="action_whatsapp">WhatsApp</string>
     <string name="action_share">Other app</string>
+    <string name="notifications_off_hint">Notifications are off – you won\'t be told when someone has a birthday.</string>
+    <string name="exact_alarms_off_hint">Birthday notifications may come up to 10 minutes late – allow alarms and reminders to get them on time.</string>
+    <string name="notification_hint_allow">Allow</string>
     <string name="congratulate_number">%1$s · %2$s</string>
     <string name="no_app_found">No app found for this action</string>
     <string name="notification_round">%1$s (%2$d 🎉)</string>

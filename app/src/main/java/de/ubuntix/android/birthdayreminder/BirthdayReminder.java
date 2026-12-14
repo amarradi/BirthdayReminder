@@ -75,6 +75,8 @@ public class BirthdayReminder extends AppCompatActivity {
 	private TextView emptyTitle;
 	private TextView emptyMessage;
 	private MaterialButton emptyAction;
+	private View notificationHint;
+	private TextView notificationHintText;
 
 	private static final String STATE_UNKNOWN_EXPANDED = "unknownExpanded";
 
@@ -122,6 +124,9 @@ public class BirthdayReminder extends AppCompatActivity {
 		this.emptyTitle = findViewById(R.id.empty_title);
 		this.emptyMessage = findViewById(R.id.empty_message);
 		this.emptyAction = findViewById(R.id.empty_action);
+		this.notificationHint = findViewById(R.id.notification_hint);
+		this.notificationHintText = findViewById(R.id.notification_hint_text);
+		findViewById(R.id.notification_allow).setOnClickListener(v -> onNotificationHintAction());
 
 		this.photoLoader = new ContactPhotoLoader(getContentResolver());
 		this.adapter = new BirthdayListAdapter(new BirthdayListAdapter.Listener() {
@@ -256,6 +261,9 @@ public class BirthdayReminder extends AppCompatActivity {
 			return;
 		}
 
+		// also after returning from the permission dialog or the settings
+		updateNotificationHint();
+
 		if (!Database.isAddressBookAvailable(this)) {
 			showMessageState(R.string.no_address_book_title, R.string.no_address_book_message);
 		} else if (isContactsPermissionGranted()) {
@@ -270,11 +278,46 @@ public class BirthdayReminder extends AppCompatActivity {
 			@NonNull int[] grantResults) {
 		super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 		if (requestCode == PERMISSIONS_REQUEST) {
+			updateNotificationHint();
 			if (isContactsPermissionGranted()) {
 				loadBirthdays();
 			} else {
 				showPermissionState();
 			}
+		}
+	}
+
+	/**
+	 * Says above the list when a birthday would go unnoticed: without
+	 * notifications nobody is told, and without exact alarms the notification
+	 * may come late. Only while a reminder is switched on.
+	 */
+	private void updateNotificationHint() {
+		boolean remind = Database.isAddressBookAvailable(this) && isContactsPermissionGranted()
+				&& BirthdayBroadcastReceiver.remindersOn(this);
+		if (remind && !BirthdayBroadcastReceiver.notificationsAllowed(this)) {
+			this.notificationHintText.setText(R.string.notifications_off_hint);
+			this.notificationHint.setVisibility(View.VISIBLE);
+		} else if (remind && !BirthdayBroadcastReceiver.exactAlarmsAllowed(this)) {
+			this.notificationHintText.setText(R.string.exact_alarms_off_hint);
+			this.notificationHint.setVisibility(View.VISIBLE);
+		} else {
+			this.notificationHint.setVisibility(View.GONE);
+		}
+	}
+
+	private void onNotificationHintAction() {
+		if (BirthdayBroadcastReceiver.notificationsAllowed(this)) {
+			startActivity(BirthdayBroadcastReceiver.exactAlarmSettings(this));
+		} else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+				&& checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+				&& (!this.permissionAsked || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))) {
+			this.permissionAsked = true;
+			requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, PERMISSIONS_REQUEST);
+		} else {
+			// switched off by the user, or the dialog is blocked after "deny"
+			startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+					.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
 		}
 	}
 

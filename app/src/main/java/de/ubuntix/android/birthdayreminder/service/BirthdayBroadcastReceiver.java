@@ -1,6 +1,7 @@
 package de.ubuntix.android.birthdayreminder.service;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -10,9 +11,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.Settings;
 import android.service.notification.StatusBarNotification;
 
 import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
@@ -50,12 +55,14 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 			Intent.ACTION_BOOT_COMPLETED,
 			Intent.ACTION_MY_PACKAGE_REPLACED,
 			Intent.ACTION_TIME_CHANGED,
-			Intent.ACTION_TIMEZONE_CHANGED));
+			Intent.ACTION_TIMEZONE_CHANGED,
+			// "Alarms and reminders" allowed: from now on exact
+			AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED));
 
 	/**
-	 * Without the exact alarm permission (Play policy restricts it to alarm
-	 * and calendar apps) the shortest allowed window is 10 minutes. This is
-	 * much better than the default inexact alarm, which can be an hour late.
+	 * Without "Alarms and reminders" the shortest allowed window is 10
+	 * minutes. This is much better than the default inexact alarm, which can
+	 * be an hour late.
 	 */
 	private static final long ALARM_WINDOW_MILLIS = 10 * 60 * 1000L;
 
@@ -153,8 +160,54 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 			return;
 		}
 
-		alarmManager.setWindow(AlarmManager.RTC_WAKEUP, wakeUpCal.getTimeInMillis(), ALARM_WINDOW_MILLIS,
-				pendingIntent);
+		if (exactAlarmsAllowed(context)) {
+			alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, wakeUpCal.getTimeInMillis(),
+					pendingIntent);
+		} else {
+			alarmManager.setWindow(AlarmManager.RTC_WAKEUP, wakeUpCal.getTimeInMillis(), ALARM_WINDOW_MILLIS,
+					pendingIntent);
+		}
+	}
+
+	/**
+	 * Exact alarms need "Alarms and reminders" from Android 12 on, which
+	 * Android 13+ does not grant by itself; without it the reminder may come
+	 * up to {@link #ALARM_WINDOW_MILLIS} late.
+	 */
+	public static boolean exactAlarmsAllowed(Context context) {
+		return Build.VERSION.SDK_INT < Build.VERSION_CODES.S
+				|| context.getSystemService(AlarmManager.class).canScheduleExactAlarms();
+	}
+
+	/**
+	 * The settings page where the user allows exact alarms for this app. Only
+	 * needed when {@link #exactAlarmsAllowed} is false, which happens from
+	 * Android 12 on only.
+	 */
+	@SuppressLint("InlinedApi")
+	public static Intent exactAlarmSettings(Context context) {
+		return new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+				Uri.parse("package:" + context.getPackageName()));
+	}
+
+	/**
+	 * Android 13+ needs the runtime permission; on every version the user can
+	 * switch notifications off.
+	 */
+	public static boolean notificationsAllowed(Context context) {
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(context,
+				Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+			return false;
+		}
+		return NotificationManagerCompat.from(context).areNotificationsEnabled();
+	}
+
+	/**
+	 * Whether any daily reminder is switched on in the settings.
+	 */
+	public static boolean remindersOn(Context context) {
+		Preferences prefs = Preferences.getInstance(context);
+		return prefs.getActivateService() && (prefs.getNotifyToday() || prefs.getNotifyUpcoming());
 	}
 
 	/**
