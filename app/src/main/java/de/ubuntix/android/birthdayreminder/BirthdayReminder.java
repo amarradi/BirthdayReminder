@@ -39,6 +39,7 @@ import java.util.concurrent.Executors;
 
 import de.ubuntix.android.birthdayreminder.congratulate.CongratulateSheet;
 import de.ubuntix.android.birthdayreminder.congratulate.Congratulation;
+import de.ubuntix.android.birthdayreminder.congratulate.PhoneNumber;
 import de.ubuntix.android.birthdayreminder.database.Database;
 import de.ubuntix.android.birthdayreminder.database.Preferences;
 import de.ubuntix.android.birthdayreminder.service.BirthdayBroadcastReceiver;
@@ -84,7 +85,7 @@ public class BirthdayReminder extends AppCompatActivity {
 	// last loaded data, the visible list is built from it (search, collapsing)
 	private List<BirthContact> knownBirthdays = new ArrayList<BirthContact>();
 	private List<BirthContact> unknownBirthdays = new ArrayList<BirthContact>();
-	private Map<Integer, String> phoneNumbers = new HashMap<Integer, String>();
+	private Map<Integer, List<PhoneNumber>> phoneNumbers = new HashMap<Integer, List<PhoneNumber>>();
 	private boolean unknownExpanded = false;
 	private ContactPhotoLoader photoLoader;
 	private String query = "";
@@ -179,10 +180,10 @@ public class BirthdayReminder extends AppCompatActivity {
 				int contactId = birthContact.getContact().getId();
 				String name = birthContact.getContact().getName();
 				BirthdayReminder.this.executor.execute(() -> {
-					String phoneNumber = Congratulation.findPhoneNumber(getContentResolver(), contactId);
+					List<PhoneNumber> numbers = Congratulation.findPhoneNumbers(getContentResolver(), contactId);
 					BirthdayReminder.this.mainHandler.post(() -> {
 						if (!isDestroyed()) {
-							CongratulateSheet.show(BirthdayReminder.this, name, phoneNumber, true);
+							CongratulateSheet.show(BirthdayReminder.this, name, numbers, true);
 						}
 					});
 				});
@@ -327,13 +328,13 @@ public class BirthdayReminder extends AppCompatActivity {
 
 			// phone numbers for the "congratulate" button of today's birthdays
 			Calendar today = CalendarUtils.todaysCalendar();
-			Map<Integer, String> numbers = new HashMap<Integer, String>();
+			Map<Integer, List<PhoneNumber>> numbers = new HashMap<Integer, List<PhoneNumber>>();
 			for (BirthContact birthContact : known) {
 				if (CalendarUtils.timeSpanToNextBirthday(today, birthContact.getDateOfBirth().getDate()) > 0) {
 					break; // sorted by next birthday
 				}
 				int id = birthContact.getContact().getId();
-				numbers.put(id, Congratulation.findPhoneNumber(getContentResolver(), id));
+				numbers.put(id, Congratulation.findPhoneNumbers(getContentResolver(), id));
 			}
 
 			this.mainHandler.post(() -> {
