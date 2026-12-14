@@ -10,6 +10,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
+import android.graphics.BitmapFactory;
 import android.service.notification.StatusBarNotification;
 
 import androidx.core.app.NotificationCompat;
@@ -226,9 +227,6 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 		// birthdays today get a notification of their own
 		List<Contact> todaysContacts = new ArrayList<Contact>();
 		List<Integer> todaysAges = new ArrayList<Integer>();
-		// who has the next upcoming birthday (all contacts of the nearest day after today)
-		List<Contact> nextContacts = new ArrayList<Contact>();
-		int nextDays = Integer.MAX_VALUE;
 		for (Contact contact : contacts) {
 			Integer timeSpanToNextBirthday = null;
 			DateOfBirth nextDateOfBirth = null;
@@ -264,14 +262,6 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 				String name = contact.getName();
 				infoNames.add(CalendarUtils.isRoundBirthday(age) ? res.getString(R.string.notification_round, name, age)
 						: name);
-
-				if (timeSpanToNextBirthday < nextDays) {
-					nextDays = timeSpanToNextBirthday;
-					nextContacts.clear();
-				}
-				if (timeSpanToNextBirthday == nextDays) {
-					nextContacts.add(contact);
-				}
 			}
 		}
 
@@ -331,10 +321,8 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 				builder.setNumber(countBirthdays);
 			}
 
-			// one person has the next birthday: show the photo (or initials)
-			if (nextContacts.size() == 1) {
-				builder.setLargeIcon(NotificationAvatar.create(context, nextContacts.get(0)));
-			}
+			// photos and initials only for birthdays today: upcoming ones show the app's logo
+			builder.setLargeIcon(BitmapFactory.decodeResource(res, R.drawable.balloons));
 
 			Notification notification = builder.build();
 			notificationManager.notify(UPCOMING_NOTIFICATION_ID, notification);
