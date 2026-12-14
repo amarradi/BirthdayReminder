@@ -1,5 +1,7 @@
 # Birthday Reminder
 
+**English** | [Deutsch](README.de.md)
+
 Birthday Reminder is an Android app that reminds you of upcoming birthdays
 from your address book, so you never miss one again.
 
