@@ -1,10 +1,10 @@
-• "Heute hat Geburtstag"-Karte, gratulieren per Anruf, SMS, WhatsApp oder anderer App
-• Gratulieren direkt aus der Benachrichtigung
+• "Heute hat Geburtstag"-Karte, gratulieren per Anruf, SMS, WhatsApp u. a.
+• Eigene Benachrichtigung je Geburtstagskind mit Gratulieren
+• Bevorstehende Geburtstage zu eigener Uhrzeit
 • Vergangene Geburtstage ansehen und nachträglich gratulieren
 • Runde Geburtstage hervorgehoben
 • Suche
 • Kontaktfotos in Liste, Editor und Benachrichtigung
-• Benachrichtigung mit einem Namen pro Zeile
 • Editor: Tipp auf ein Messenger-Konto öffnet den Chat, langer Tipp bietet Anrufe
 • Kontakte ohne Geburtstag einklappbar
 • Flüssigere Animationen

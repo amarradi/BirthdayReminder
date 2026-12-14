@@ -94,6 +94,7 @@ public class SettingsActivity extends AppCompatActivity
 			implements SharedPreferences.OnSharedPreferenceChangeListener {
 
 		private Preference updateTime;
+		private Preference upcomingTime;
 
 		@Override
 		public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
@@ -103,10 +104,16 @@ public class SettingsActivity extends AppCompatActivity
 
 			this.updateTime = findPreference(Preferences.UPDATE_TIME);
 			this.updateTime.setOnPreferenceClickListener(preference -> {
-				showTimePicker();
+				showTimePicker(false);
 				return true;
 			});
-			updateTimeSummary();
+			this.upcomingTime = findPreference(Preferences.UPCOMING_TIME);
+			this.upcomingTime.setOnPreferenceClickListener(preference -> {
+				showTimePicker(true);
+				return true;
+			});
+			updateTimeSummary(false);
+			updateTimeSummary(true);
 
 			// dynamic colors exist only on Android 12+
 			findPreference(Preferences.DYNAMIC_COLORS).setVisible(DynamicColors.isDynamicColorAvailable());
@@ -157,37 +164,42 @@ public class SettingsActivity extends AppCompatActivity
 			});
 		}
 
-		private void showTimePicker() {
+		/**
+		 * @param upcoming the time of the upcoming birthdays, else of the
+		 *            birthdays today
+		 */
+		private void showTimePicker(boolean upcoming) {
 			Preferences prefs = Preferences.getInstance(requireContext());
 			MaterialTimePicker picker = new MaterialTimePicker.Builder()
 					.setTimeFormat(DateFormat.is24HourFormat(requireContext()) ? TimeFormat.CLOCK_24H
 							: TimeFormat.CLOCK_12H)
-					.setHour(prefs.getUpdateHour())
-					.setMinute(prefs.getUpdateMinute())
-					.setTitleText(R.string.notificationTime)
+					.setHour(prefs.getHour(upcoming))
+					.setMinute(prefs.getMinute(upcoming))
+					.setTitleText(upcoming ? R.string.notifyUpcoming : R.string.notifyToday)
 					.build();
 			picker.addOnPositiveButtonClickListener(v -> {
-				prefs.setUpdateTime(picker.getHour(), picker.getMinute());
-				updateTimeSummary();
+				prefs.setTime(upcoming, picker.getHour(), picker.getMinute());
+				updateTimeSummary(upcoming);
 			});
 			picker.show(getParentFragmentManager(), "timePicker");
 		}
 
-		private void updateTimeSummary() {
+		private void updateTimeSummary(boolean upcoming) {
 			Preferences prefs = Preferences.getInstance(requireContext());
 			Calendar time = Calendar.getInstance();
-			time.set(Calendar.HOUR_OF_DAY, prefs.getUpdateHour());
-			time.set(Calendar.MINUTE, prefs.getUpdateMinute());
+			time.set(Calendar.HOUR_OF_DAY, prefs.getHour(upcoming));
+			time.set(Calendar.MINUTE, prefs.getMinute(upcoming));
 			String formatted = DateFormat.getTimeFormat(requireContext()).format(time.getTime());
-			this.updateTime.setSummary(getString(R.string.notificationTime_summary, formatted));
+			(upcoming ? this.upcomingTime : this.updateTime)
+					.setSummary(getString(R.string.notificationTime_summary, formatted));
 		}
 
 		private void openNotificationSettings() {
 			Intent intent;
 			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-				intent = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
-						.putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName())
-						.putExtra(Settings.EXTRA_CHANNEL_ID, BirthdayApp.CHANNEL_ID);
+				// the app's page: lists both channels (birthday today, upcoming)
+				intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+						.putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName());
 			} else {
 				intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
 						Uri.fromParts("package", requireContext().getPackageName(), null));
@@ -217,7 +229,8 @@ public class SettingsActivity extends AppCompatActivity
 				}
 			} else if (Preferences.DYNAMIC_COLORS.equals(key)) {
 				requireActivity().recreate();
-			} else if (Preferences.UPDATE_TIME.equals(key)) {
+			} else if (Preferences.UPDATE_TIME.equals(key) || Preferences.UPCOMING_TIME.equals(key)
+					|| Preferences.NOTIFY_TODAY.equals(key) || Preferences.NOTIFY_UPCOMING.equals(key)) {
 				if (Preferences.getInstance(requireContext()).getActivateService()) {
 					BirthdayBroadcastReceiver.restart(requireContext().getApplicationContext());
 				}
