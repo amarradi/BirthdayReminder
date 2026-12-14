@@ -4,6 +4,11 @@ import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.TransitionDrawable;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -27,6 +32,7 @@ public class ContactPhotoLoader {
 
 	// enough for the avatars (48dp on xxxhdpi = 192px)
 	private static final int TARGET_SIZE_PX = 192;
+	private static final int FADE_MILLIS = 150;
 
 	private final ContentResolver contentResolver;
 	private final int targetSizePx;
@@ -78,13 +84,25 @@ public class ContactPhotoLoader {
 				}
 				// the view may show another contact by now
 				if (loaded != null && Integer.valueOf(contactId).equals(view.getTag())) {
-					view.setImageBitmap(loaded);
-					view.setAlpha(0f);
+					view.setImageDrawable(fadeIn(view, loaded));
 					view.setVisibility(View.VISIBLE);
-					view.animate().alpha(1f).setDuration(150).start();
 				}
 			});
 		});
+	}
+
+	/**
+	 * Fades the photo in within the drawable, not with the view's alpha: the
+	 * screen's enter transition fades the views, too, and at its end it puts
+	 * back the alpha it found at its start, which left the photo pale when it
+	 * arrived during the transition.
+	 */
+	private static Drawable fadeIn(ImageView view, Bitmap photo) {
+		TransitionDrawable fade = new TransitionDrawable(new Drawable[] {
+				new ColorDrawable(Color.TRANSPARENT), new BitmapDrawable(view.getResources(), photo) });
+		fade.setCrossFadeEnabled(true);
+		fade.startTransition(FADE_MILLIS);
+		return fade;
 	}
 
 	public void shutdown() {
