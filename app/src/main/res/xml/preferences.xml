@@ -71,7 +71,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory
-        app:title="@string/category_appearance">
+        app:title="@string/category_general">
 
         <SwitchPreferenceCompat
             app:defaultValue="true"
@@ -88,10 +88,6 @@
             app:summary="@string/show_unknown_summary"
             app:title="@string/show_unknown"
             app:widgetLayout="@layout/preference_material_switch" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        app:title="@string/category_more">
 
         <Preference
             app:fragment="de.ubuntix.android.birthdayreminder.AboutFragment"

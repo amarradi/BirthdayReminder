@@ -23,6 +23,7 @@ import androidx.fragment.app.Fragment;
 import androidx.preference.EditTextPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.TwoStatePreference;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
@@ -122,6 +123,7 @@ public class SettingsActivity extends AppCompatActivity
 			});
 			updateTimeSummary(false);
 			updateTimeSummary(true);
+			updateVisibility();
 
 			// dynamic colors exist only on Android 12+
 			findPreference(Preferences.DYNAMIC_COLORS).setVisible(DynamicColors.isDynamicColorAvailable());
@@ -263,8 +265,40 @@ public class SettingsActivity extends AppCompatActivity
 			super.onPause();
 		}
 
+		/**
+		 * Shows only what applies: the entries of a switched off reminder are
+		 * hidden, which keeps the screen short.
+		 */
+		private void updateVisibility() {
+			boolean active = isChecked(Preferences.ACTIVATE_SERVICE);
+			boolean today = active && isChecked(Preferences.NOTIFY_TODAY);
+			boolean upcoming = active && isChecked(Preferences.NOTIFY_UPCOMING);
+			setVisible(Preferences.NOTIFY_TODAY, active);
+			setVisible(Preferences.UPDATE_TIME, today);
+			setVisible(Preferences.NOTIFY_UPCOMING, active);
+			setVisible(Preferences.UPCOMING_TIME, upcoming);
+			setVisible(Preferences.DAYS_BEFORE_REMINDER, upcoming);
+			setVisible(Preferences.HIDE_NOTIFICATION_AFTER_CONFIRMATION, today || upcoming);
+		}
+
+		private boolean isChecked(String key) {
+			TwoStatePreference preference = findPreference(key);
+			return preference != null && preference.isChecked();
+		}
+
+		private void setVisible(String key, boolean visible) {
+			Preference preference = findPreference(key);
+			if (preference != null) {
+				preference.setVisible(visible);
+			}
+		}
+
 		@Override
 		public void onSharedPreferenceChanged(SharedPreferences sharedPrefs, @Nullable String key) {
+			if (Preferences.ACTIVATE_SERVICE.equals(key) || Preferences.NOTIFY_TODAY.equals(key)
+					|| Preferences.NOTIFY_UPCOMING.equals(key)) {
+				updateVisibility();
+			}
 			if (Preferences.ACTIVATE_SERVICE.equals(key)) {
 				if (Preferences.getInstance(requireContext()).getActivateService()) {
 					BirthdayBroadcastReceiver.start(requireContext().getApplicationContext());
