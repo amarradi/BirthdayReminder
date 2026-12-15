@@ -7,9 +7,11 @@ from your address book, so you never miss one again.
 
 <p>
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Birthday list with today's birthday at the top">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Congratulate via call, SMS or another app, with the right number for each">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Congratulate via call or another app, with the right number for each">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Editing a contact's birthday">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Notifications for a birthday today and for the upcoming birthdays">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Compact settings for reminders and colors">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="About page with project idea, thanks and testimony of faith">
 </p>
 
 ## Features
