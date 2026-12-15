@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the id makes the app bar of the settings lift on scroll -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/recycler_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- app: icon, name and version, centered above the cards -->
+        <ImageView
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/balloons" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="@string/app_name"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:id="@+id/about_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="24dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="Version 2.1.0" />
+
+        <!-- project idea -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.BirthdayReminder.AboutCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    tools:ignore="UseCompoundDrawables">
+
+                    <ImageView
+                        style="@style/Widget.BirthdayReminder.AboutIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_lightbulb" />
+
+                    <TextView
+                        style="@style/Widget.BirthdayReminder.AboutSectionTitle"
+                        android:text="@string/about_idea" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Widget.BirthdayReminder.AboutBody"
+                    android:text="@string/about_idea_text" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- thanks to the original author -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.BirthdayReminder.AboutCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    tools:ignore="UseCompoundDrawables">
+
+                    <ImageView
+                        style="@style/Widget.BirthdayReminder.AboutIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_person" />
+
+                    <TextView
+                        style="@style/Widget.BirthdayReminder.AboutSectionTitle"
+                        android:text="@string/about_thanks" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Widget.BirthdayReminder.AboutBody"
+                    android:text="@string/about_thanks_text" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- testimony of faith -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.BirthdayReminder.AboutCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    tools:ignore="UseCompoundDrawables">
+
+                    <ImageView
+                        style="@style/Widget.BirthdayReminder.AboutIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_favorite" />
+
+                    <TextView
+                        style="@style/Widget.BirthdayReminder.AboutSectionTitle"
+                        android:text="@string/testimony" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/testimony_title"
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                    android:textColor="?attr/colorPrimary" />
+
+                <TextView
+                    style="@style/Widget.BirthdayReminder.AboutBody"
+                    android:text="@string/testimony_intro" />
+
+                <TextView
+                    style="@style/Widget.BirthdayReminder.AboutBody"
+                    android:text="@string/testimony_lead" />
+
+                <LinearLayout style="@style/Widget.BirthdayReminder.AboutVerse">
+
+                    <TextView
+                        style="@style/Widget.BirthdayReminder.AboutVerseText"
+                        android:text="@string/testimony_verse_1" />
+
+                    <TextView
+                        style="@style/Widget.BirthdayReminder.AboutVerseRef"
+                        android:text="@string/testimony_verse_1_ref" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Widget.BirthdayReminder.AboutBody"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/testimony_outro" />
+
+                <LinearLayout style="@style/Widget.BirthdayReminder.AboutVerse">
+
+                    <TextView
+                        style="@style/Widget.BirthdayReminder.AboutVerseText"
+                        android:text="@string/testimony_verse_2" />
+
+                    <TextView
+                        style="@style/Widget.BirthdayReminder.AboutVerseRef"
+                        android:text="@string/testimony_verse_2_ref" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- open source licenses -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/about_licenses"
+            style="@style/Widget.BirthdayReminder.AboutCard"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <ImageView
+                    style="@style/Widget.BirthdayReminder.AboutIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_description" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/licenses"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="?attr/colorOnSurface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/licenses_summary"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="8dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

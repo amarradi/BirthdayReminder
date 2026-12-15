@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a bible verse: tonal block with an accent bar on the start side -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="?attr/colorSurfaceContainerHighest" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <item
+        android:width="4dp"
+        android:gravity="start|fill_vertical">
+        <shape>
+            <solid android:color="?attr/colorPrimary" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+</layer-list>
