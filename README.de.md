@@ -12,9 +12,11 @@ aus deinem Adressbuch erinnert, damit du keinen mehr verpasst.
 
 <p>
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/1.png" width="200" alt="Geburtstagsliste mit dem heutigen Geburtstag ganz oben">
-  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/2.png" width="200" alt="Gratulieren per Anruf, SMS oder einer anderen App, jeweils mit der passenden Nummer">
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/2.png" width="200" alt="Gratulieren per Anruf oder einer anderen App, jeweils mit der passenden Nummer">
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/3.png" width="200" alt="Geburtstag eines Kontakts bearbeiten">
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/4.png" width="200" alt="Benachrichtigungen für einen Geburtstag heute und für die nächsten Geburtstage">
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/5.png" width="200" alt="Kompakte Einstellungen für Erinnerungen und Farben">
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/6.png" width="200" alt="Über-Seite mit Projektidee, Danksagung und Glaubenszeugnis">
 </p>
 
 ## Funktionen
