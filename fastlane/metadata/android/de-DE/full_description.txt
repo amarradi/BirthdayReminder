@@ -10,7 +10,7 @@
 <li><b>Geburtstage bearbeiten</b> (auch ohne Jahr) direkt im Adressbuch, für jedes Konto eines Kontakts.</li>
 <li><b>Messenger öffnen:</b> Ein Tipp auf ein Messenger-Konto (WhatsApp, Signal, Threema, Telegram, …) öffnet den Chat, ein langer Tipp bietet Anrufe an.</li>
 <li><b>Suche</b> nach Kontakten.</li>
-<li>Kontakte ohne Geburtstag in einem einklappbaren Abschnitt, der sich auch ausblenden lässt.</li>
+<li><b>Ohne Geburtstag:</b> Ein eigener Filter zeigt gezielt die Kontakte, bei denen noch kein Geburtstag eingetragen ist.</li>
 <li>Material-3-Design mit hellem und dunklem Theme und optionalen Systemfarben.</li>
 <li>Open-Source-Lizenzen der App und aller Bibliotheken in den Einstellungen einsehbar.</li>
 </ul>

@@ -16,7 +16,6 @@ public class Preferences {
 	public static final String DAYS_BEFORE_REMINDER = "daysBeforeReminder";
 	public static final String ACTIVATE_SERVICE = "activateService";
 	public static final String DYNAMIC_COLORS = "dynamicColors";
-	public static final String SHOW_UNKNOWN = "showUnknown";
 	public static final String PAST_DAYS = "pastDays";
 	public static final String NOTIFY_TODAY = "notifyToday";
 	public static final String NOTIFY_UPCOMING = "notifyUpcoming";
@@ -91,10 +90,6 @@ public class Preferences {
 
 	public void setPastDays(int days) {
 		this.sharedPreferences.edit().putInt(PAST_DAYS, days).apply();
-	}
-
-	public boolean getShowUnknown() {
-		return this.sharedPreferences.getBoolean(SHOW_UNKNOWN, true);
 	}
 
 	public boolean getDynamicColors() {

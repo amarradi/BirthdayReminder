@@ -66,6 +66,17 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- while the contacts without birthday are shown: back to the birthdays -->
+    <com.google.android.material.chip.Chip
+        android:id="@+id/filter_birthdays"
+        style="@style/Widget.Material3.Chip.Assist"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:text="@string/filter_birthdays"
+        android:visibility="gone"
+        app:chipIcon="@drawable/ic_arrow_back" />
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

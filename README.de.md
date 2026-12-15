@@ -42,8 +42,8 @@ aus deinem Adressbuch erinnert, damit du keinen mehr verpasst.
   Videoanrufe.
 - **Suche** nach Kontakten über den Namen, unabhängig von Groß- und
   Kleinschreibung und Akzenten.
-- **Kontakte ohne Geburtstag** werden in einem aufklappbaren Bereich
-  gesammelt und lassen sich ganz ausblenden.
+- **Kontakte ohne Geburtstag** haben über der Liste einen eigenen Filter,
+  so kannst du sie dir gezielt ansehen und fehlende Geburtstage ergänzen.
 - **Material-3-Design** mit hellem und dunklem Design und, ab Android 12,
   wahlweise den Systemfarben (Material You).
 - Englisch und Deutsch.

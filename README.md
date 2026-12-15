@@ -39,8 +39,8 @@ from your address book, so you never miss one again.
 - **Open messengers:** tap a messenger account (WhatsApp, Signal, Threema,
   Telegram, …) to open the chat; long tap for voice and video calls.
 - **Search** for contacts by name, ignoring case and accents.
-- **Contacts without birthday** are collected in a collapsible section and
-  can be hidden completely.
+- **Contacts without birthday** have a filter of their own above the list,
+  so you can look at them on purpose and add the missing birthdays.
 - **Material 3 design** with light and dark theme, and optionally the system
   colors (Material You) on Android 12 and newer.
 - English and German.
