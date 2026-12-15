@@ -2,6 +2,11 @@
 
 [English](README.md) | **Deutsch**
 
+### 📱 More apps by Marcus Radisch / Weitere Apps von Marcus Radisch
+
+➡️ [More apps by Marcus Radisch on Google Play](https://play.google.com/store/search?q=pub%3AMarcus%20Radisch&c=apps)  
+➡️ [Weitere Apps von Marcus Radisch bei Google Play](https://play.google.com/store/search?q=pub%3AMarcus%20Radisch&c=apps)
+
 Birthday Reminder ist eine Android-App, die dich an die nächsten Geburtstage
 aus deinem Adressbuch erinnert, damit du keinen mehr verpasst.
 
