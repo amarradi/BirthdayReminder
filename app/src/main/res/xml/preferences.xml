@@ -104,6 +104,14 @@
             app:title="@string/version" />
 
         <Preference
+            app:iconSpaceReserved="false"
+            app:key="developer"
+            app:persistent="false"
+            app:selectable="false"
+            app:summary="@string/developer_summary"
+            app:title="@string/developer" />
+
+        <Preference
             app:fragment="de.ubuntix.android.birthdayreminder.LicensesFragment"
             app:iconSpaceReserved="false"
             app:key="licenses"

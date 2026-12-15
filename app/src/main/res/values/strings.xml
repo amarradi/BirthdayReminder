@@ -133,6 +133,8 @@
     <string name="notification_settings">Notification settings</string>
     <string name="notification_settings_summary">Sound, vibration and more</string>
     <string name="version">Version</string>
+    <string name="developer">Developer</string>
+    <string name="developer_summary">Marcus Radisch\nOriginally created by Stefan Richter (sealor)</string>
     <string name="licenses">Open source licenses</string>
     <string name="licenses_summary">Licenses of the app and the libraries it uses</string>
     <string name="licenses_app">This app</string>
