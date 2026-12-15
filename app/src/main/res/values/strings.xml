@@ -106,6 +106,7 @@
     <!-- settings -->
     <string name="preferences">Settings</string>
     <string name="category_reminder">Reminder</string>
+    <string name="category_more">More</string>
     <string name="category_about">About</string>
     <string name="category_appearance">Appearance</string>
     <string name="dynamic_colors">Use system colors</string>
@@ -132,9 +133,20 @@
     <string name="hideNotification_summaryOff">The reminder stays until you swipe it away</string>
     <string name="notification_settings">Notification settings</string>
     <string name="notification_settings_summary">Sound, vibration and more</string>
-    <string name="version">Version</string>
-    <string name="developer">Developer</string>
-    <string name="developer_summary">Marcus Radisch\nOriginally created by Stefan Richter (sealor)</string>
+    <string name="testimony">Testimony of faith</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_idea">Project idea</string>
+    <string name="about_idea_text">Birthday Reminder reminds you of upcoming birthdays. You can also edit the birthdays of all contacts in your address book. The app respects your privacy and does not send data anywhere.</string>
+    <string name="about_thanks">Thanks</string>
+    <string name="about_thanks_text">Birthday Reminder was originally created by Stefan Richter. Thank you for allowing me to continue it!</string>
+    <string name="testimony_title">Birthday!</string>
+    <string name="testimony_intro">Every person has their own birthday, and no one can change it. It is good to think of one another on this day. This app helps you stay in touch.</string>
+    <string name="testimony_lead">But God has known you for longer:</string>
+    <string name="testimony_verse_1">Your eyes saw my body. In your book they were all written, the days that were ordained for me, when as yet there were none of them.</string>
+    <string name="testimony_verse_1_ref">Psalm 139:16</string>
+    <string name="testimony_outro">Every person will one day stand before God. Then it will not matter how many birthdays you have celebrated, but whether you have been born again through Jesus.</string>
+    <string name="testimony_verse_2">Unless one is born anew, he can\'t see God\'s Kingdom.</string>
+    <string name="testimony_verse_2_ref">John 3:3</string>
     <string name="licenses">Open source licenses</string>
     <string name="licenses_summary">Licenses of the app and the libraries it uses</string>
     <string name="licenses_app">This app</string>

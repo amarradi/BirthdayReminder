@@ -102,6 +102,7 @@
     <!-- Einstellungen -->
     <string name="preferences">Einstellungen</string>
     <string name="category_reminder">Erinnerung</string>
+    <string name="category_more">Weiteres</string>
     <string name="category_about">Über die App</string>
     <string name="category_appearance">Darstellung</string>
     <string name="dynamic_colors">Systemfarben verwenden</string>
@@ -128,9 +129,20 @@
     <string name="hideNotification_summaryOff">Die Erinnerung bleibt, bis du sie wegwischst</string>
     <string name="notification_settings">Benachrichtigungseinstellungen</string>
     <string name="notification_settings_summary">Ton, Vibration und mehr</string>
-    <string name="version">Version</string>
-    <string name="developer">Entwicklung</string>
-    <string name="developer_summary">Marcus Radisch\nUrsprünglich entwickelt von Stefan Richter (sealor)</string>
+    <string name="testimony">Glaubenszeugnis</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_idea">Projektidee</string>
+    <string name="about_idea_text">Birthday Reminder erinnert dich an bevorstehende Geburtstage. Außerdem kannst du die Geburtstage aller Kontakte in deinem Adressbuch bearbeiten. Die App respektiert deine Privatsphäre und sendet keine Daten.</string>
+    <string name="about_thanks">Danksagung</string>
+    <string name="about_thanks_text">Birthday Reminder wurde ursprünglich von Stefan Richter entwickelt. Danke, dass ich die App weiterführen darf!</string>
+    <string name="testimony_title">Geburtstag!</string>
+    <string name="testimony_intro">Jeder Mensch hat seinen eigenen Geburtstag, und niemand kann ihn ändern. Es ist schön, an diesem Tag aneinander zu denken. Diese App hilft dir, dabei in Kontakt zu bleiben.</string>
+    <string name="testimony_lead">Doch Gott kennt dich schon länger:</string>
+    <string name="testimony_verse_1">Deine Augen sahen mich, als ich noch nicht bereitet war, und alle Tage waren in dein Buch geschrieben, die noch werden sollten.</string>
+    <string name="testimony_verse_1_ref">Psalm 139,16</string>
+    <string name="testimony_outro">Jeder Mensch wird einmal vor Gott stehen. Dann zählt nicht, wie viele Geburtstage du gefeiert hast, sondern ob du durch Jesus neu geboren bist.</string>
+    <string name="testimony_verse_2">Es sei denn, dass jemand von Neuem geboren werde, so kann er das Reich Gottes nicht sehen.</string>
+    <string name="testimony_verse_2_ref">Johannes 3,3</string>
     <string name="licenses">Open-Source-Lizenzen</string>
     <string name="licenses_summary">Lizenzen der App und der verwendeten Bibliotheken</string>
     <string name="licenses_app">Diese App</string>

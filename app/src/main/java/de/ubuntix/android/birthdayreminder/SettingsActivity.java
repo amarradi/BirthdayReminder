@@ -2,7 +2,6 @@ package de.ubuntix.android.birthdayreminder;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -68,7 +67,7 @@ public class SettingsActivity extends AppCompatActivity
 					.commit();
 		}
 
-		// sub screens (licenses) show their title in the toolbar
+		// sub screens (about, licenses) show their title in the toolbar
 		getSupportFragmentManager().addOnBackStackChangedListener(this::updateTitle);
 	}
 
@@ -80,7 +79,9 @@ public class SettingsActivity extends AppCompatActivity
 
 	private void updateTitle() {
 		Fragment current = getSupportFragmentManager().findFragmentById(R.id.settings_container);
-		toolbar.setTitle(current instanceof LicensesFragment ? R.string.licenses : R.string.preferences);
+		toolbar.setTitle(current instanceof LicensesFragment ? R.string.licenses
+				: current instanceof AboutFragment ? R.string.category_about
+				: R.string.preferences);
 	}
 
 	@Override
@@ -130,14 +131,6 @@ public class SettingsActivity extends AppCompatActivity
 				openNotificationSettings();
 				return true;
 			});
-
-			Preference version = findPreference("version");
-			try {
-				version.setSummary(requireContext().getPackageManager()
-						.getPackageInfo(requireContext().getPackageName(), 0).versionName);
-			} catch (PackageManager.NameNotFoundException e) {
-				version.setVisible(false);
-			}
 		}
 
 		@Override
