@@ -17,4 +17,4 @@
 
 <p><b>Privacy:</b> the app only reads and writes your local address book and sends no data anywhere. It has no internet permission.</p>
 
-<p>Birthday Reminder was created by Stefan Richter (sealor). Thank you for allowing me to continue it!</p>
+<p>Birthday Reminder was created by Stefan Richter (sealor) and is now maintained by Marcus Radisch. Thank you, Stefan, for allowing me to continue it!</p>
