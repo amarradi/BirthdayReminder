@@ -84,7 +84,8 @@ Aller Ruhm und alle Ehre gebühren sealor.
 
 ## Lizenz
 
-[MIT-Lizenz](LICENSE), Copyright (c) 2017 Stefan Richter
+[MIT-Lizenz](LICENSE), Copyright (c) 2017 Stefan Richter,
+Copyright (c) 2023-2026 Marcus Radisch
 
 Die Lizenzen der App und aller verwendeten Bibliotheken (Apache License 2.0)
 findest du auch in der App unter

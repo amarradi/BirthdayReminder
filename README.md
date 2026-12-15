@@ -79,7 +79,8 @@ All fame and honor go to sealor.
 
 ## License
 
-[MIT License](LICENSE), Copyright (c) 2017 Stefan Richter
+[MIT License](LICENSE), Copyright (c) 2017 Stefan Richter,
+Copyright (c) 2023-2026 Marcus Radisch
 
 The licenses of the app and of all libraries it uses (Apache License 2.0)
 can also be viewed in the app under
