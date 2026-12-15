@@ -8,3 +8,4 @@
 • Editor: tap a messenger account to open the chat, long tap for calls
 • Contacts without birthday collapsible
 • Smoother animations
+• Maintained by Marcus Radisch
