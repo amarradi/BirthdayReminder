@@ -26,19 +26,14 @@ public class PhoneNumberTest {
 	}
 
 	@Test
-	public void landlineGetsCallsButNoSms() {
+	public void landlineAndMobileCanBeCalled() {
 		assertTrue(number(Phone.TYPE_HOME).isCallable());
-		assertFalse(number(Phone.TYPE_HOME).canReceiveSms());
-		assertFalse(number(Phone.TYPE_WORK).canReceiveSms());
-		assertTrue(number(Phone.TYPE_MOBILE).canReceiveSms());
-		assertTrue(number(Phone.TYPE_WORK_MOBILE).canReceiveSms());
-		assertTrue(number(Phone.TYPE_OTHER).canReceiveSms());
+		assertTrue(number(Phone.TYPE_MOBILE).isCallable());
 	}
 
 	@Test
-	public void faxIsNeitherCalledNorMessaged() {
+	public void faxIsNotCalled() {
 		assertFalse(number(Phone.TYPE_FAX_HOME).isCallable());
-		assertFalse(number(Phone.TYPE_FAX_HOME).canReceiveSms());
 		assertFalse(number(Phone.TYPE_PAGER).isCallable());
 	}
 

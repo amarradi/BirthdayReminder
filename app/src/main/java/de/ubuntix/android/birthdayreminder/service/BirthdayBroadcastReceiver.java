@@ -425,14 +425,10 @@ public class BirthdayBroadcastReceiver extends BroadcastReceiver {
 				.setAutoCancel(prefs.getHideNotificationAfterConfirmation());
 
 		List<PhoneNumber> numbers = Congratulation.findPhoneNumbers(context.getContentResolver(), contact.getId());
-		List<Congratulation.Option> options = new ArrayList<Congratulation.Option>();
-		// the best number of each way: all numbers only fit in the app's sheet
-		Set<Integer> channels = new HashSet<Integer>();
-		for (Congratulation.Option option : Congratulation.options(context, name, numbers)) {
-			if (channels.add(option.channel)) {
-				options.add(option);
-			}
-		}
+		// one button per way, only messengers the contact uses: all numbers
+		// and SMS are in the app's sheet
+		List<Congratulation.Option> options = Congratulation.notificationOptions(context, contact.getId(), name,
+				numbers);
 		for (int i = 0; i < options.size() && i < MAX_NOTIFICATION_ACTIONS; i++) {
 			Congratulation.Option option = options.get(i);
 			Intent actionIntent = new Intent(option.intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

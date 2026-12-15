@@ -3,7 +3,7 @@
 <ul>
 <li><b>All birthdays at a glance:</b> sorted by the next birthday and grouped by month, with contact photo (or initials) and the age they are turning.</li>
 <li><b>Today first:</b> today's birthdays get their own card at the top.</li>
-<li><b>Congratulate in one tap:</b> call, send an SMS, write on WhatsApp or share with any other app, with a prepared message.</li>
+<li><b>Congratulate in one tap:</b> call, write on WhatsApp, Signal or Threema (only those the contact uses) or share with any other app, with a prepared message.</li>
 <li><b>Missed a birthday?</b> "Recent birthdays" shows the birthdays of the last 3, 7, 14 or 30 days, so you can still congratulate belatedly.</li>
 <li><b>Daily reminders:</b> every person with a birthday today gets a notification of their own, with buttons to congratulate. A second notification lists the birthdays of the next days. Each at a time of your choice, e.g. birthdays in the morning, the upcoming ones in the evening.</li>
 <li><b>Round birthdays</b> (18th, 30th, 40th, …) are highlighted.</li>

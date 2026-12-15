@@ -19,6 +19,11 @@
         <!-- WhatsApp is not matched by the intent above -->
         <package android:name="com.whatsapp" />
         <package android:name="com.whatsapp.w4b" />
+        <!-- messengers offered in the birthday notification -->
+        <package android:name="org.thoughtcrime.securesms" />
+        <package android:name="ch.threema.app" />
+        <package android:name="ch.threema.app.libre" />
+        <package android:name="ch.threema.app.work" />
         <!-- the contacts app, to show a contact there -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
