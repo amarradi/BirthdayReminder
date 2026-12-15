@@ -39,7 +39,6 @@
     <string name="congratulate_title">%s gratulieren</string>
     <string name="congratulation_message">Alles Gute zum Geburtstag, %s! 🎂</string>
     <string name="action_call">Anrufen</string>
-    <string name="action_sms">SMS</string>
     <string name="action_whatsapp">WhatsApp</string>
     <string name="action_share">Andere App</string>
     <string name="notifications_off_hint">Benachrichtigungen sind aus – du erfährst nicht, wenn jemand Geburtstag hat.</string>

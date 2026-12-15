@@ -29,7 +29,7 @@ public final class PhoneNumber {
 	}
 
 	/**
-	 * Fax, pager and telex numbers can neither be called nor messaged.
+	 * Fax, pager and telex numbers cannot be called.
 	 */
 	boolean isCallable() {
 		switch (this.type) {
@@ -39,26 +39,6 @@ public final class PhoneNumber {
 		case Phone.TYPE_PAGER:
 		case Phone.TYPE_WORK_PAGER:
 		case Phone.TYPE_TELEX:
-			return false;
-		default:
-			return true;
-		}
-	}
-
-	/**
-	 * Landlines get no SMS: home, work, main lines and the like. Numbers
-	 * with an unknown type (other, custom) might be mobile.
-	 */
-	boolean canReceiveSms() {
-		if (!isCallable()) {
-			return false;
-		}
-		switch (this.type) {
-		case Phone.TYPE_HOME:
-		case Phone.TYPE_WORK:
-		case Phone.TYPE_COMPANY_MAIN:
-		case Phone.TYPE_ISDN:
-		case Phone.TYPE_TTY_TDD:
 			return false;
 		default:
 			return true;

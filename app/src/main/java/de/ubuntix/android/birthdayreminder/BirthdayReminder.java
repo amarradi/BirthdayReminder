@@ -146,8 +146,9 @@ public class BirthdayReminder extends AppCompatActivity {
 
 			@Override
 			public void onCongratulate(BirthContact birthContact) {
-				CongratulateSheet.show(BirthdayReminder.this, birthContact.getContact().getName(),
-						BirthdayReminder.this.phoneNumbers.get(birthContact.getContact().getId()));
+				int contactId = birthContact.getContact().getId();
+				CongratulateSheet.show(BirthdayReminder.this, contactId, birthContact.getContact().getName(),
+						BirthdayReminder.this.phoneNumbers.get(contactId));
 			}
 		}, this.photoLoader);
 		this.list.setLayoutManager(new LinearLayoutManager(this));
@@ -215,7 +216,7 @@ public class BirthdayReminder extends AppCompatActivity {
 					List<PhoneNumber> numbers = Congratulation.findPhoneNumbers(getContentResolver(), contactId);
 					BirthdayReminder.this.mainHandler.post(() -> {
 						if (!isDestroyed()) {
-							CongratulateSheet.show(BirthdayReminder.this, name, numbers, true);
+							CongratulateSheet.show(BirthdayReminder.this, contactId, name, numbers, true);
 						}
 					});
 				});

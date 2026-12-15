@@ -3,7 +3,7 @@
 <ul>
 <li><b>Alle Geburtstage auf einen Blick:</b> sortiert nach dem nächsten Geburtstag und nach Monaten gruppiert, mit Kontaktfoto (oder Anfangsbuchstaben) und dem neuen Alter.</li>
 <li><b>Heute zuerst:</b> Wer heute Geburtstag hat, steht in einer eigenen Karte ganz oben.</li>
-<li><b>Gratulieren mit einem Tipp:</b> anrufen, eine SMS schicken, per WhatsApp schreiben oder mit einer anderen App teilen, mit vorbereitetem Glückwunsch.</li>
+<li><b>Gratulieren mit einem Tipp:</b> anrufen, per WhatsApp, Signal oder Threema schreiben (nur die, die der Kontakt nutzt) oder mit einer anderen App teilen, mit vorbereitetem Glückwunsch.</li>
 <li><b>Geburtstag verpasst?</b> „Vergangene Geburtstage“ zeigt die Geburtstage der letzten 3, 7, 14 oder 30 Tage, damit du noch nachträglich gratulieren kannst.</li>
 <li><b>Tägliche Erinnerungen:</b> Jedes Geburtstagskind bekommt eine eigene Benachrichtigung mit Buttons zum Gratulieren. Eine zweite Benachrichtigung zeigt die Geburtstage der nächsten Tage. Beide zu einer Uhrzeit deiner Wahl, z. B. Geburtstage morgens, die Vorschau abends.</li>
 <li><b>Runde Geburtstage</b> (18, 30, 40, …) werden hervorgehoben.</li>

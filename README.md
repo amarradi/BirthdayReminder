@@ -19,8 +19,9 @@ from your address book, so you never miss one again.
   the age they are turning.
 - **Today first:** today's birthdays get their own card at the top with a
   *Congratulate* button.
-- **Congratulate in one tap:** call, send an SMS, write on WhatsApp or share
-  with any other app, with a prepared message like
+- **Congratulate in one tap:** call, write on WhatsApp, Signal or Threema
+  (only those the contact uses) or share with any other app, with a prepared
+  message like
   *"Happy birthday, Emma! 🎂"*.
 - **Missed a birthday?** The *Recent birthdays* button in the toolbar shows
   the birthdays of the last 3, 7, 14 or 30 days (your choice is remembered),

@@ -119,11 +119,11 @@ public final class AccountActions {
 		return messages;
 	}
 
-	static final int KIND_MESSAGE = 0;
-	static final int KIND_CALL = 1;
-	static final int KIND_VIDEO = 2;
+	public static final int KIND_MESSAGE = 0;
+	public static final int KIND_CALL = 1;
+	public static final int KIND_VIDEO = 2;
 
-	static int kind(String mimetype) {
+	public static int kind(String mimetype) {
 		String type = mimetype.toLowerCase(Locale.ROOT);
 		if (type.contains("video")) {
 			return KIND_VIDEO;

@@ -43,8 +43,9 @@
     <string name="congratulate_title">Congratulate %s</string>
     <string name="congratulation_message">Happy birthday, %s! 🎂</string>
     <string name="action_call">Call</string>
-    <string name="action_sms">SMS</string>
     <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_signal" translatable="false">Signal</string>
+    <string name="action_threema" translatable="false">Threema</string>
     <string name="action_share">Other app</string>
     <string name="notifications_off_hint">Notifications are off – you won\'t be told when someone has a birthday.</string>
     <string name="exact_alarms_off_hint">Birthday notifications may come up to 10 minutes late – allow alarms and reminders to get them on time.</string>

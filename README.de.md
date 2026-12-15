@@ -19,9 +19,10 @@ aus deinem Adressbuch erinnert, damit du keinen mehr verpasst.
   (oder Anfangsbuchstaben) und dem neuen Alter.
 - **Heute zuerst:** Die Geburtstage von heute bekommen ganz oben eine eigene
   Karte mit einem *Gratulieren*-Button.
-- **Mit einem Tipp gratulieren:** anrufen, eine SMS schicken, auf WhatsApp
-  schreiben oder mit jeder anderen App teilen, mit einer vorbereiteten
-  Nachricht wie *„Alles Gute zum Geburtstag, Emma! 🎂“*.
+- **Mit einem Tipp gratulieren:** anrufen, auf WhatsApp, Signal oder Threema
+  schreiben (nur die, die der Kontakt nutzt) oder mit jeder anderen App
+  teilen, mit einer vorbereiteten Nachricht wie
+  *„Alles Gute zum Geburtstag, Emma! 🎂“*.
 - **Einen Geburtstag verpasst?** Der Button *Vergangene Geburtstage* in der
   Symbolleiste zeigt die Geburtstage der letzten 3, 7, 14 oder 30 Tage (deine
   Auswahl wird gespeichert). So kannst du noch nachträglich gratulieren, etwa
