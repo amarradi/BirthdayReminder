@@ -129,6 +129,8 @@
     <string name="notification_settings">Benachrichtigungseinstellungen</string>
     <string name="notification_settings_summary">Ton, Vibration und mehr</string>
     <string name="version">Version</string>
+    <string name="developer">Entwicklung</string>
+    <string name="developer_summary">Marcus Radisch\nUrsprünglich entwickelt von Stefan Richter (sealor)</string>
     <string name="licenses">Open-Source-Lizenzen</string>
     <string name="licenses_summary">Lizenzen der App und der verwendeten Bibliotheken</string>
     <string name="licenses_app">Diese App</string>
