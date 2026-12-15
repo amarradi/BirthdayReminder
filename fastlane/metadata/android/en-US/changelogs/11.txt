@@ -5,6 +5,6 @@
 • Search, round birthdays highlighted
 • Contact photos in list, editor and notification
 • Editor: tap a messenger account to open the chat, long tap for calls
-• Contacts without birthday collapsible
+• A filter for contacts without birthday
 • New About page, compact settings, smoother animations
 • Maintained by Marcus Radisch

@@ -2,7 +2,6 @@
 <resources>
 
     <!-- Geburtstagsliste -->
-    <string name="unknownBirthdays">Geburtstag unbekannt</string>
     <plurals name="summary_today">
         <item quantity="one">wird heute %d Jahr alt</item>
         <item quantity="other">wird heute %d Jahre alt</item>
@@ -25,10 +24,11 @@
     <string name="badge_today">Heute</string>
     <string name="badge_tomorrow">Morgen</string>
     <string name="badge_round">Runder Geburtstag</string>
-    <string name="unknown_toggle">Kontakte ohne Geburtstag (%d)</string>
     <string name="search">Suchen</string>
     <string name="search_hint">Kontakte suchen</string>
     <string name="search_no_results">Kein Kontakt gefunden für „%s“</string>
+    <string name="filter_birthdays">Geburtstage</string>
+    <string name="filter_unknown">Ohne Geburtstag · %d</string>
     <string name="today_title">Heute hat Geburtstag</string>
     <plurals name="today_age">
         <item quantity="one">wird %d Jahr alt</item>
@@ -147,8 +147,6 @@
     <string name="licenses_app">Diese App</string>
     <string name="licenses_libraries">Bibliotheken</string>
     <string name="license_mit">MIT-Lizenz</string>
-    <string name="show_unknown">Kontakte ohne Geburtstag</string>
-    <string name="show_unknown_summary">Am Ende der Liste anzeigen</string>
     <string name="action_message">Nachricht</string>
     <string name="action_voice_call">Sprachanruf</string>
     <string name="action_video_call">Videoanruf</string>

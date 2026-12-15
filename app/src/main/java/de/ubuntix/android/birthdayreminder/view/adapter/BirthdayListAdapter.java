@@ -15,6 +15,7 @@ import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.chip.Chip;
 import com.google.android.material.color.MaterialColors;
 
 import java.util.ArrayList;
@@ -28,8 +29,8 @@ import de.ubuntix.android.birthdayreminder.view.ContactPhotoLoader;
 import de.ubuntix.android.birthdayreminder.view.helper.BirthContact;
 
 /**
- * Birthday list: today card, month headers, one card per contact and the
- * collapsible section of contacts without birthday.
+ * Birthday list: today card, month headers, one card per contact and at the
+ * end the chip to the contacts without birthday; also the list of these.
  */
 public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
@@ -38,7 +39,7 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 
 		void onCongratulate(BirthContact birthContact);
 
-		void onToggleUnknown();
+		void onShowUnknown();
 	}
 
 	public abstract static class Item {
@@ -68,20 +69,18 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 		}
 	}
 
-	public static class ToggleItem extends Item {
+	public static class UnknownChipItem extends Item {
 		final int count;
-		final boolean expanded;
 
-		public ToggleItem(int count, boolean expanded) {
+		public UnknownChipItem(int count) {
 			this.count = count;
-			this.expanded = expanded;
 		}
 	}
 
 	private static final int TYPE_HEADER = 0;
 	private static final int TYPE_CONTACT = 1;
 	private static final int TYPE_TODAY = 2;
-	private static final int TYPE_TOGGLE = 3;
+	private static final int TYPE_UNKNOWN_CHIP = 3;
 
 	// avatar colors: container color and matching text color
 	private static final int[][] AVATAR_COLORS = {
@@ -125,8 +124,8 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 			return TYPE_HEADER;
 		} else if (item instanceof TodayItem) {
 			return TYPE_TODAY;
-		} else if (item instanceof ToggleItem) {
-			return TYPE_TOGGLE;
+		} else if (item instanceof UnknownChipItem) {
+			return TYPE_UNKNOWN_CHIP;
 		}
 		return TYPE_CONTACT;
 	}
@@ -140,8 +139,8 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 			return new HeaderHolder(inflater.inflate(R.layout.item_header, parent, false));
 		case TYPE_TODAY:
 			return new TodayHolder(inflater.inflate(R.layout.item_today, parent, false));
-		case TYPE_TOGGLE:
-			return new ToggleHolder(inflater.inflate(R.layout.item_toggle, parent, false));
+		case TYPE_UNKNOWN_CHIP:
+			return new UnknownChipHolder(inflater.inflate(R.layout.item_unknown_chip, parent, false));
 		default:
 			return new ContactHolder(inflater.inflate(R.layout.item_birthday, parent, false));
 		}
@@ -154,8 +153,9 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 			((HeaderHolder) holder).title.setText(((HeaderItem) item).title);
 		} else if (holder instanceof TodayHolder) {
 			((TodayHolder) holder).bind((TodayItem) item);
-		} else if (holder instanceof ToggleHolder) {
-			((ToggleHolder) holder).bind((ToggleItem) item);
+		} else if (holder instanceof UnknownChipHolder) {
+			((UnknownChipHolder) holder).chip.setText(holder.itemView.getResources()
+					.getString(R.string.filter_unknown, ((UnknownChipItem) item).count));
 		} else {
 			((ContactHolder) holder).bind(((ContactItem) item).birthContact);
 		}
@@ -171,25 +171,13 @@ public class BirthdayListAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 		}
 	}
 
-	class ToggleHolder extends RecyclerView.ViewHolder {
-		final TextView title;
-		final ImageView chevron;
+	class UnknownChipHolder extends RecyclerView.ViewHolder {
+		final Chip chip;
 
-		ToggleHolder(View view) {
+		UnknownChipHolder(View view) {
 			super(view);
-			this.title = view.findViewById(R.id.toggle_title);
-			this.chevron = view.findViewById(R.id.toggle_chevron);
-			view.setOnClickListener(v -> {
-				// rotate the arrow while the list changes
-				this.chevron.animate().rotationBy(180).setDuration(200).start();
-				listener.onToggleUnknown();
-			});
-		}
-
-		void bind(ToggleItem item) {
-			this.title.setText(this.title.getResources().getString(R.string.unknown_toggle, item.count));
-			this.chevron.animate().cancel();
-			this.chevron.setRotation(item.expanded ? 180 : 0);
+			this.chip = view.findViewById(R.id.unknown_chip);
+			this.chip.setOnClickListener(v -> listener.onShowUnknown());
 		}
 	}
 

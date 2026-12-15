@@ -10,7 +10,7 @@
 <li><b>Edit birthdays</b> (also without a year) directly in your address book, for every account of a contact.</li>
 <li><b>Open messengers:</b> tap a messenger account (WhatsApp, Signal, Threema, Telegram, …) to open the chat, long tap for calls.</li>
 <li><b>Search</b> contacts by name.</li>
-<li>Contacts without birthday in a collapsible section, which can also be hidden.</li>
+<li><b>Without birthday:</b> a filter of its own shows the contacts that have no birthday yet.</li>
 <li>Material 3 design with light and dark theme and optional system colors.</li>
 <li>Open source licenses of the app and all libraries can be viewed in the settings.</li>
 </ul>

@@ -4,7 +4,6 @@
     <string name="app_name" translatable="false">Birthday Reminder</string>
 
     <!-- birthday list -->
-    <string name="unknownBirthdays">Birthday unknown</string>
     <!-- quantity: the new age -->
     <plurals name="summary_today">
         <item quantity="one">turns %d today</item>
@@ -29,10 +28,11 @@
     <string name="badge_today">Today</string>
     <string name="badge_tomorrow">Tomorrow</string>
     <string name="badge_round">Round birthday</string>
-    <string name="unknown_toggle">Contacts without birthday (%d)</string>
     <string name="search">Search</string>
     <string name="search_hint">Search contacts</string>
     <string name="search_no_results">No contact found for “%s”</string>
+    <string name="filter_birthdays">Birthdays</string>
+    <string name="filter_unknown">Without birthday · %d</string>
     <string name="today_title">Birthday today</string>
     <plurals name="today_age">
         <item quantity="one">turns %d</item>
@@ -153,8 +153,6 @@
     <string name="licenses_entry_summary" translatable="false">%1$s · %2$s</string>
     <string name="license_apache_2" translatable="false">Apache License 2.0</string>
     <string name="license_mit">MIT License</string>
-    <string name="show_unknown">Contacts without birthday</string>
-    <string name="show_unknown_summary">Show them at the end of the list</string>
     <string name="action_message">Message</string>
     <string name="action_voice_call">Voice call</string>
     <string name="action_video_call">Video call</string>

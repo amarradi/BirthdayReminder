@@ -5,6 +5,6 @@
 • Suche, runde Geburtstage hervorgehoben
 • Kontaktfotos überall
 • Editor: Tipp auf Messenger-Konto öffnet Chat, langer Tipp Anrufe
-• Kontakte ohne Geburtstag einklappbar
+• Eigener Filter für Kontakte ohne Geburtstag
 • Neue Über-Seite, kompaktere Einstellungen, flüssigere Animationen
 • Betreut von Marcus Radisch

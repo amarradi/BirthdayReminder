@@ -24,6 +24,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.Chip;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -77,18 +78,20 @@ public class BirthdayReminder extends AppCompatActivity {
 	private MaterialButton emptyAction;
 	private View notificationHint;
 	private TextView notificationHintText;
+	private Chip filterBirthdays;
 
-	private static final String STATE_UNKNOWN_EXPANDED = "unknownExpanded";
+	private static final String STATE_FILTER_UNKNOWN = "filterUnknown";
 
 	private boolean dynamicColors;
 	private boolean loadedOnce = false;
 	private boolean permissionAsked = false;
 
-	// last loaded data, the visible list is built from it (search, collapsing)
+	// last loaded data, the visible list is built from it (search, filter)
 	private List<BirthContact> knownBirthdays = new ArrayList<BirthContact>();
 	private List<BirthContact> unknownBirthdays = new ArrayList<BirthContact>();
 	private Map<Integer, List<PhoneNumber>> phoneNumbers = new HashMap<Integer, List<PhoneNumber>>();
-	private boolean unknownExpanded = false;
+	// filter: the contacts without birthday instead of the birthdays
+	private boolean filterUnknown = false;
 	private ContactPhotoLoader photoLoader;
 	private String query = "";
 
@@ -100,7 +103,7 @@ public class BirthdayReminder extends AppCompatActivity {
 		setContentView(R.layout.activity_main);
 		this.dynamicColors = Preferences.getInstance(this).getDynamicColors();
 		if (savedInstanceState != null) {
-			this.unknownExpanded = savedInstanceState.getBoolean(STATE_UNKNOWN_EXPANDED);
+			this.filterUnknown = savedInstanceState.getBoolean(STATE_FILTER_UNKNOWN);
 		}
 
 		MaterialToolbar toolbar = findViewById(R.id.toolbar);
@@ -127,6 +130,7 @@ public class BirthdayReminder extends AppCompatActivity {
 		this.notificationHint = findViewById(R.id.notification_hint);
 		this.notificationHintText = findViewById(R.id.notification_hint_text);
 		findViewById(R.id.notification_allow).setOnClickListener(v -> onNotificationHintAction());
+		setupFilter();
 
 		this.photoLoader = new ContactPhotoLoader(getContentResolver());
 		this.adapter = new BirthdayListAdapter(new BirthdayListAdapter.Listener() {
@@ -136,15 +140,14 @@ public class BirthdayReminder extends AppCompatActivity {
 			}
 
 			@Override
-			public void onCongratulate(BirthContact birthContact) {
-				CongratulateSheet.show(BirthdayReminder.this, birthContact.getContact().getName(),
-						BirthdayReminder.this.phoneNumbers.get(birthContact.getContact().getId()));
+			public void onShowUnknown() {
+				setFilterUnknown(true);
 			}
 
 			@Override
-			public void onToggleUnknown() {
-				BirthdayReminder.this.unknownExpanded = !BirthdayReminder.this.unknownExpanded;
-				showItems();
+			public void onCongratulate(BirthContact birthContact) {
+				CongratulateSheet.show(BirthdayReminder.this, birthContact.getContact().getName(),
+						BirthdayReminder.this.phoneNumbers.get(birthContact.getContact().getId()));
 			}
 		}, this.photoLoader);
 		this.list.setLayoutManager(new LinearLayoutManager(this));
@@ -171,7 +174,31 @@ public class BirthdayReminder extends AppCompatActivity {
 	@Override
 	protected void onSaveInstanceState(@NonNull Bundle outState) {
 		super.onSaveInstanceState(outState);
-		outState.putBoolean(STATE_UNKNOWN_EXPANDED, this.unknownExpanded);
+		outState.putBoolean(STATE_FILTER_UNKNOWN, this.filterUnknown);
+	}
+
+	private void setupFilter() {
+		this.filterBirthdays = findViewById(R.id.filter_birthdays);
+		this.filterBirthdays.setOnClickListener(v -> setFilterUnknown(false));
+	}
+
+	private void setFilterUnknown(boolean unknown) {
+		if (unknown != this.filterUnknown) {
+			this.filterUnknown = unknown;
+			showItems();
+			this.list.scrollToPosition(0);
+		}
+	}
+
+	/**
+	 * The chip back to the birthdays is only shown with the contacts without
+	 * birthday. When the last one got a birthday, the birthdays are shown again.
+	 */
+	private void updateFilter() {
+		if (this.unknownBirthdays.isEmpty()) {
+			this.filterUnknown = false;
+		}
+		this.filterBirthdays.setVisibility(this.filterUnknown ? View.VISIBLE : View.GONE);
 	}
 
 	private void showPastBirthdays() {
@@ -265,6 +292,7 @@ public class BirthdayReminder extends AppCompatActivity {
 		updateNotificationHint();
 
 		if (!Database.isAddressBookAvailable(this)) {
+			this.filterBirthdays.setVisibility(View.GONE);
 			showMessageState(R.string.no_address_book_title, R.string.no_address_book_message);
 		} else if (isContactsPermissionGranted()) {
 			loadBirthdays();
@@ -334,6 +362,7 @@ public class BirthdayReminder extends AppCompatActivity {
 	}
 
 	private void showPermissionState() {
+		this.filterBirthdays.setVisibility(View.GONE);
 		showMessageState(R.string.permission_title, R.string.permission_message);
 		this.emptyAction.setVisibility(View.VISIBLE);
 
@@ -397,6 +426,7 @@ public class BirthdayReminder extends AppCompatActivity {
 	}
 
 	private void showItems() {
+		updateFilter();
 		List<BirthdayListAdapter.Item> items = buildItems();
 		this.progress.setVisibility(View.GONE);
 		this.adapter.setItems(items);
@@ -425,6 +455,16 @@ public class BirthdayReminder extends AppCompatActivity {
 		SimpleDateFormat monthYearFormat = new SimpleDateFormat(DateFormat.getBestDateTimePattern(locale, "LLLLyyyy"),
 				locale);
 
+		// the contacts without birthday, by name
+		if (this.filterUnknown) {
+			for (BirthContact birthContact : this.unknownBirthdays) {
+				if (!searching || matches(birthContact, normalizedQuery)) {
+					items.add(new BirthdayListAdapter.ContactItem(birthContact));
+				}
+			}
+			return items;
+		}
+
 		// today's birthdays get their own card at the top (not while searching)
 		List<BirthContact> todays = new ArrayList<BirthContact>();
 		String currentHeader = null;
@@ -452,27 +492,10 @@ public class BirthdayReminder extends AppCompatActivity {
 			items.add(0, new BirthdayListAdapter.TodayItem(todays));
 		}
 
-		// contacts without birthday: collapsed at the end, all matches while searching
-		if (searching) {
-			List<BirthContact> matching = new ArrayList<BirthContact>();
-			for (BirthContact birthContact : this.unknownBirthdays) {
-				if (matches(birthContact, normalizedQuery)) {
-					matching.add(birthContact);
-				}
-			}
-			if (!matching.isEmpty()) {
-				items.add(new BirthdayListAdapter.HeaderItem(getString(R.string.unknownBirthdays)));
-				for (BirthContact birthContact : matching) {
-					items.add(new BirthdayListAdapter.ContactItem(birthContact));
-				}
-			}
-		} else if (!this.unknownBirthdays.isEmpty() && Preferences.getInstance(this).getShowUnknown()) {
-			items.add(new BirthdayListAdapter.ToggleItem(this.unknownBirthdays.size(), this.unknownExpanded));
-			if (this.unknownExpanded) {
-				for (BirthContact birthContact : this.unknownBirthdays) {
-					items.add(new BirthdayListAdapter.ContactItem(birthContact));
-				}
-			}
+		// at the end: the way to the contacts without birthday (a search
+		// without results keeps its message)
+		if (!this.unknownBirthdays.isEmpty() && (!searching || !items.isEmpty())) {
+			items.add(new BirthdayListAdapter.UnknownChipItem(this.unknownBirthdays.size()));
 		}
 
 		return items;
