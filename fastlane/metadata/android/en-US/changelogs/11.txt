@@ -1,5 +1,5 @@
-• "Birthday today" card: congratulate via call or messenger
-• A notification per birthday with congratulate buttons
+• "Birthday today" card and a notification per birthday
+• Congratulate via call, WhatsApp, Signal, Threema – if used
 • Upcoming birthdays at a time of their own
 • Recent birthdays: congratulate belatedly
 • Search, round birthdays highlighted
