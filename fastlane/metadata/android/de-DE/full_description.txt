@@ -17,4 +17,4 @@
 
 <p><b>Datenschutz:</b> Die App liest und schreibt nur dein lokales Adressbuch und sendet keine Daten. Sie hat keine Internet-Berechtigung.</p>
 
-<p>Birthday Reminder wurde von Stefan Richter (sealor) entwickelt. Danke, dass ich die App weiterführen darf!</p>
+<p>Birthday Reminder wurde von Stefan Richter (sealor) entwickelt und wird heute von Marcus Radisch weiterentwickelt. Danke, Stefan, dass ich die App weiterführen darf!</p>
