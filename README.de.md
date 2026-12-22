@@ -19,6 +19,17 @@ aus deinem Adressbuch erinnert, damit du keinen mehr verpasst.
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/6.png" width="200" alt="Über-Seite mit Projektidee, Danksagung und Glaubenszeugnis">
 </p>
 
+Im dunklen Design:
+
+<p>
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/7.png" width="200" alt="Geburtstagsliste im dunklen Design">
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/8.png" width="200" alt="Gratulieren im dunklen Design">
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/9.png" width="200" alt="Geburtstag eines Kontakts bearbeiten, im dunklen Design">
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/10.png" width="200" alt="Benachrichtigungen im dunklen Design">
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/11.png" width="200" alt="Einstellungen im dunklen Design, Design auf Dunkel gestellt">
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/12.png" width="200" alt="Über-Seite im dunklen Design">
+</p>
+
 ## Funktionen
 
 - **Alle Geburtstage auf einen Blick:** jeder Kontakt mit Geburtstag, sortiert

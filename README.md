@@ -19,6 +19,17 @@ from your address book, so you never miss one again.
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="About page with project idea, thanks and testimony of faith">
 </p>
 
+In dark mode:
+
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="200" alt="Birthday list in dark mode">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="200" alt="Congratulate sheet in dark mode">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/9.png" width="200" alt="Editing a contact's birthday in dark mode">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/10.png" width="200" alt="Notifications in dark mode">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/11.png" width="200" alt="Settings in dark mode, with the theme set to Dark">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/12.png" width="200" alt="About page in dark mode">
+</p>
+
 ## Features
 
 - **All birthdays at a glance:** every contact with a birthday, sorted by the
