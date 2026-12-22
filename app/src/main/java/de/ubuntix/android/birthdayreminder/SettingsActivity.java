@@ -20,7 +20,9 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.preference.EditTextPreference;
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.TwoStatePreference;
@@ -160,6 +162,8 @@ public class SettingsActivity extends AppCompatActivity
 			// the preference library shows an AppCompat dialog: use Material 3
 			if (Preferences.DAYS_BEFORE_REMINDER.equals(preference.getKey())) {
 				showDaysBeforeDialog((EditTextPreference) preference);
+			} else if (preference instanceof ListPreference) {
+				showListDialog((ListPreference) preference);
 			} else {
 				super.onDisplayPreferenceDialog(preference);
 			}
@@ -208,6 +212,22 @@ public class SettingsActivity extends AppCompatActivity
 				preference.setText(String.valueOf(days));
 				dialog.dismiss();
 			});
+		}
+
+		private void showListDialog(ListPreference preference) {
+			CharSequence[] values = preference.getEntryValues();
+			new MaterialAlertDialogBuilder(requireContext())
+					.setTitle(preference.getTitle())
+					.setSingleChoiceItems(preference.getEntries(),
+							preference.findIndexOfValue(preference.getValue()), (dialog, which) -> {
+								String value = values[which].toString();
+								if (preference.callChangeListener(value)) {
+									preference.setValue(value);
+								}
+								dialog.dismiss();
+							})
+					.setNegativeButton(R.string.cancel, null)
+					.show();
 		}
 
 		/**
@@ -307,6 +327,9 @@ public class SettingsActivity extends AppCompatActivity
 				}
 			} else if (Preferences.DYNAMIC_COLORS.equals(key)) {
 				requireActivity().recreate();
+			} else if (Preferences.THEME.equals(key)) {
+				// recreates all open activities in the new mode
+				AppCompatDelegate.setDefaultNightMode(Preferences.getInstance(requireContext()).getNightMode());
 			} else if (Preferences.UPDATE_TIME.equals(key) || Preferences.UPCOMING_TIME.equals(key)
 					|| Preferences.NOTIFY_TODAY.equals(key) || Preferences.NOTIFY_UPCOMING.equals(key)) {
 				if (Preferences.getInstance(requireContext()).getActivateService()) {

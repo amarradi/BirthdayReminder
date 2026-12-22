@@ -7,6 +7,8 @@ import android.os.Build;
 
 import java.util.Arrays;
 
+import androidx.appcompat.app.AppCompatDelegate;
+
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.color.DynamicColorsOptions;
 
@@ -31,6 +33,9 @@ public class BirthdayApp extends Application {
 	@Override
 	public void onCreate() {
 		super.onCreate();
+
+		// light or dark as chosen in the settings, before any activity is created
+		AppCompatDelegate.setDefaultNightMode(Preferences.getInstance(this).getNightMode());
 
 		// Material You: use the system colors on Android 12+, unless switched off
 		DynamicColors.applyToActivitiesIfAvailable(this, new DynamicColorsOptions.Builder()

@@ -4,7 +4,7 @@
 • Recent birthdays: congratulate belatedly
 • Search, round birthdays highlighted
 • Contact photos in list, editor and notification
-• Editor: tap a messenger account to open the chat, long tap for calls
-• A filter for contacts without birthday
-• New About page, compact settings, smoother animations
+• Editor: tap a messenger to open the chat, long tap for calls
+• Filter for contacts without birthday
+• Dark theme, new About page, compact settings, smoother animations
 • Maintained by Marcus Radisch

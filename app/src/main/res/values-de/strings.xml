@@ -105,6 +105,10 @@
     <string name="category_general">Allgemein</string>
     <string name="dynamic_colors">Systemfarben verwenden</string>
     <string name="dynamic_colors_summary">Farben passend zum Hintergrundbild</string>
+    <string name="theme">Design</string>
+    <string name="theme_system">Systemstandard</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
     <string name="activate_reminder_service">Geburtstagserinnerungen</string>
     <string name="activate_summaryOn">Erinnerungen sind an</string>
     <string name="activate_summaryOff">Erinnerungen sind ausgeschaltet</string>
