@@ -4,7 +4,7 @@
 • Vergangene Geburtstage: nachträglich gratulieren
 • Suche, runde Geburtstage hervorgehoben
 • Kontaktfotos überall
-• Editor: Tipp auf Messenger-Konto öffnet Chat, langer Tipp Anrufe
-• Eigener Filter für Kontakte ohne Geburtstag
-• Neue Über-Seite, kompaktere Einstellungen, flüssigere Animationen
+• Editor: Tipp auf Messenger öffnet Chat, langer Tipp Anrufe
+• Filter für Kontakte ohne Geburtstag
+• Dunkles Design, neue Über-Seite, kompakte Einstellungen, flüssigere Animationen
 • Betreut von Marcus Radisch

@@ -3,6 +3,7 @@ package de.ubuntix.android.birthdayreminder.database;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.preference.PreferenceManager;
 
 public class Preferences {
@@ -16,6 +17,8 @@ public class Preferences {
 	public static final String DAYS_BEFORE_REMINDER = "daysBeforeReminder";
 	public static final String ACTIVATE_SERVICE = "activateService";
 	public static final String DYNAMIC_COLORS = "dynamicColors";
+	/** light, dark or as the system: one of res/values/arrays.xml theme_values */
+	public static final String THEME = "theme";
 	public static final String PAST_DAYS = "pastDays";
 	public static final String NOTIFY_TODAY = "notifyToday";
 	public static final String NOTIFY_UPCOMING = "notifyUpcoming";
@@ -94,6 +97,23 @@ public class Preferences {
 
 	public boolean getDynamicColors() {
 		return this.sharedPreferences.getBoolean(DYNAMIC_COLORS, true);
+	}
+
+	/**
+	 * @return the night mode for {@link AppCompatDelegate#setDefaultNightMode(int)}
+	 */
+	public int getNightMode() {
+		return toNightMode(this.sharedPreferences.getString(THEME, null));
+	}
+
+	public static int toNightMode(String theme) {
+		if ("light".equals(theme)) {
+			return AppCompatDelegate.MODE_NIGHT_NO;
+		}
+		if ("dark".equals(theme)) {
+			return AppCompatDelegate.MODE_NIGHT_YES;
+		}
+		return AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
 	}
 
 	public boolean getHideNotificationAfterConfirmation() {

@@ -111,6 +111,10 @@
     <string name="category_general">General</string>
     <string name="dynamic_colors">Use system colors</string>
     <string name="dynamic_colors_summary">Colors matching your wallpaper</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
     <string name="activate_reminder_service">Birthday reminders</string>
     <string name="activate_summaryOn">Reminders are on</string>
     <string name="activate_summaryOff">Reminders are switched off</string>
