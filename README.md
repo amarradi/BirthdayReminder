@@ -70,6 +70,8 @@ Birthday Reminder respects your privacy: it reads and writes only your local
 address book and does not send any data anywhere. It needs no internet
 permission.
 
+See the [privacy policy](PRIVACY.md).
+
 ## Requirements and building
 
 The app runs on Android 6.0 (API 23) and newer.
