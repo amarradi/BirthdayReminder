@@ -91,7 +91,7 @@
             app:widgetLayout="@layout/preference_material_switch" />
 
         <Preference
-            app:fragment="de.ubuntix.android.birthdayreminder.AboutFragment"
+            app:fragment="com.git.amarradi.birthdayreminder.AboutFragment"
             app:icon="@drawable/ic_info"
             app:key="about"
             app:persistent="false"
