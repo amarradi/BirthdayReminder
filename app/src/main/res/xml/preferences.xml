@@ -83,7 +83,7 @@
             app:useSimpleSummaryProvider="true" />
 
         <SwitchPreferenceCompat
-            app:defaultValue="true"
+            app:defaultValue="false"
             app:icon="@drawable/ic_palette"
             app:key="dynamicColors"
             app:summary="@string/dynamic_colors_summary"

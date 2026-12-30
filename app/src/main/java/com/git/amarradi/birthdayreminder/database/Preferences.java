@@ -96,7 +96,7 @@ public class Preferences {
 	}
 
 	public boolean getDynamicColors() {
-		return this.sharedPreferences.getBoolean(DYNAMIC_COLORS, true);
+		return this.sharedPreferences.getBoolean(DYNAMIC_COLORS, false);
 	}
 
 	/**

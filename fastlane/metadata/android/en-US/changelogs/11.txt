@@ -1,10 +1,10 @@
+• New app icon, blue design (light and dark), system colors optional
 • "Birthday today" card and a notification per birthday
 • Congratulate via call, WhatsApp, Signal, Threema – if used
 • Upcoming birthdays at a time of their own
 • Recent birthdays: congratulate belatedly
-• Search, round birthdays highlighted
-• Contact photos in list, editor and notification
+• Search, round birthdays, contact photos
 • Editor: tap a messenger to open the chat, long tap for calls
 • Filter for contacts without birthday
-• Dark theme, new About page, compact settings, smoother animations
+• New About page, compact settings
 • Maintained by Marcus Radisch

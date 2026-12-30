@@ -137,14 +137,14 @@
     <string name="hideNotification_summaryOff">Stays until swiped away</string>
     <string name="notification_settings">Notification settings</string>
     <string name="notification_settings_summary">Sound, vibration and more</string>
-    <string name="testimony">Testimony of faith</string>
+    <string name="testimony">What I believe</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_idea">Project idea</string>
     <string name="about_idea_text">Birthday Reminder reminds you of upcoming birthdays. You can also edit the birthdays of all contacts in your address book. The app respects your privacy and does not send data anywhere.</string>
     <string name="about_thanks">Thanks</string>
     <string name="about_thanks_text">Birthday Reminder was originally created by Stefan Richter. Thank you for allowing me to continue it!</string>
     <string name="testimony_title">Birthday!</string>
-    <string name="testimony_intro">Every person has their own birthday, and no one can change it. It is good to think of one another on this day. This app helps you stay in touch.</string>
+    <string name="testimony_intro">Every person has their own birthday, and no one can change it. It is good to think of one another on this day. BirthdayReminder would like to help you stay in touch.</string>
     <string name="testimony_lead">But God has known you for longer:</string>
     <string name="testimony_verse_1">Your eyes saw my body. In your book they were all written, the days that were ordained for me, when as yet there were none of them.</string>
     <string name="testimony_verse_1_ref">Psalm 139:16</string>
