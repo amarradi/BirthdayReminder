@@ -73,6 +73,8 @@ Birthday Reminder respektiert deine Privatsphäre: Die App liest und schreibt
 nur dein lokales Adressbuch und sendet keine Daten. Sie braucht keine
 Internet-Berechtigung.
 
+Mehr dazu in der [Datenschutzerklärung](PRIVACY.de.md).
+
 ## Voraussetzungen und Bauen
 
 Die App läuft ab Android 6.0 (API 23).
