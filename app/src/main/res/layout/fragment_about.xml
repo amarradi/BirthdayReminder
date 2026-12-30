@@ -41,7 +41,7 @@
             android:layout_marginBottom="24dp"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="?attr/colorOnSurfaceVariant"
-            tools:text="Version 2.1.0" />
+            tools:text="Version 2.0" />
 
         <!-- project idea -->
         <com.google.android.material.card.MaterialCardView style="@style/Widget.BirthdayReminder.AboutCard">
@@ -107,7 +107,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- testimony of faith -->
+        <!-- what I believe -->
         <com.google.android.material.card.MaterialCardView style="@style/Widget.BirthdayReminder.AboutCard">
 
             <LinearLayout

@@ -16,7 +16,7 @@ aus deinem Adressbuch erinnert, damit du keinen mehr verpasst.
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/3.png" width="200" alt="Geburtstag eines Kontakts bearbeiten">
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/4.png" width="200" alt="Benachrichtigungen für einen Geburtstag heute und für die nächsten Geburtstage">
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/5.png" width="200" alt="Kompakte Einstellungen für Erinnerungen und Farben">
-  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/6.png" width="200" alt="Über-Seite mit Projektidee, Danksagung und Glaubenszeugnis">
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/6.png" width="200" alt="Über-Seite mit Projektidee, Danksagung und „Was ich glaube“">
 </p>
 
 Im dunklen Design:

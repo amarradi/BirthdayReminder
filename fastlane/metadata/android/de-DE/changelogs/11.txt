@@ -1,10 +1,10 @@
-• "Heute hat Geburtstag"-Karte, Benachrichtigung je Person
+• Neues App-Icon, blaues Design, Systemfarben optional
+• „Heute hat Geburtstag“-Karte, Benachrichtigung je Person
 • Gratulieren per Anruf, WhatsApp, Signal, Threema – falls genutzt
 • Bevorstehende Geburtstage zu eigener Uhrzeit
 • Vergangene Geburtstage: nachträglich gratulieren
-• Suche, runde Geburtstage hervorgehoben
-• Kontaktfotos überall
+• Suche, runde Geburtstage, Kontaktfotos
 • Editor: Tipp auf Messenger öffnet Chat, langer Tipp Anrufe
 • Filter für Kontakte ohne Geburtstag
-• Dunkles Design, neue Über-Seite, kompakte Einstellungen, flüssigere Animationen
+• Neue Über-Seite, kompakte Einstellungen
 • Betreut von Marcus Radisch

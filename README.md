@@ -16,7 +16,7 @@ from your address book, so you never miss one again.
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Editing a contact's birthday">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Notifications for a birthday today and for the upcoming birthdays">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Compact settings for reminders and colors">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="About page with project idea, thanks and testimony of faith">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="About page with project idea, thanks and what I believe">
 </p>
 
 In dark mode:
