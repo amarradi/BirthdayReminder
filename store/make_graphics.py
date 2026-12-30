@@ -10,6 +10,8 @@ import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
+import make_icon
+
 ROOT = Path(__file__).resolve().parent.parent
 META = ROOT / "fastlane/metadata/android"
 FONT = "/usr/share/fonts/noto/NotoSans-%s.ttf"
@@ -51,20 +53,16 @@ def screenshot(lang, number, colors, caption):
     return canvas
 
 
-def balloon(x, y, color, dark):
-    return f"""<path d="M{x} {y+118} Q{x-12} {y+190} 800 440" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none"/>
-<path d="M{x} {y+108} l-11 20 h22z" fill="{dark}"/>
-<path d="M{x} {y-110} C{x+118} {y-110} {x+104} {y+55} {x} {y+112} C{x-104} {y+55} {x-118} {y-110} {x} {y-110}z" fill="{color}" fill-opacity=".95"/>
-<ellipse cx="{x-32}" cy="{y-58}" rx="15" ry="25" fill="#fff" fill-opacity=".5" transform="rotate(25 {x-32} {y-58})"/>"""
-
-
 def feature_graphic(lang):
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500">
 <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#284777"/><stop offset="1" stop-color="#5B7DB5"/></linearGradient></defs>
 <rect width="1024" height="500" fill="url(#g)"/>
-{balloon(800, 150, "#3D8BE8", "#2465B5")}{balloon(885, 195, "#8FD52B", "#64A010")}{balloon(715, 205, "#E53935", "#A81F1C")}</svg>"""
+</svg>"""
     png = subprocess.run(["rsvg-convert"], input=svg.encode(), capture_output=True, check=True).stdout
     image = Image.open(io.BytesIO(png)).convert("RGB")
+    # the logo's thought bubble without its background
+    logo = make_icon.render(make_icon.svg(""), 440)
+    image.paste(logo, (590, 20), logo)
     draw = ImageDraw.Draw(image)
     draw.text((70, 185), "Birthday Reminder", fill="#FFFFFF", font=font("Bold", 54), anchor="lm")
     draw.multiline_text((70, 240), TAGLINE[lang], fill="#D6E3FF", font=font("Regular", 36), spacing=6)
