@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = 'de.ubuntix.android.birthdayreminder'
+    namespace = 'com.git.amarradi.birthdayreminder'
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "de.ubuntix.android.birthdayreminder"
+        applicationId = "com.git.amarradi.birthdayreminder"
         // last version released on Google Play: versionCode 9 / "1.0.0"
         versionCode = 11
         versionName = "2.1.0"
